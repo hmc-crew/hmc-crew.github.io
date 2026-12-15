@@ -387,6 +387,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-top:8px;line-
       <section style="margin-top:16px" id="pendingSec" hidden><h2>가입 승인 대기</h2><div class="mtlist" id="pendlist"></div></section>
       <section style="margin-top:16px"><h2>크루원 명단 <span id="memOrderHint" hidden>개설자 → 운영진 → 가입순</span></h2>
       <div id="memGuest" hidden></div>
+      <p class="note" id="loginErrBar" hidden style="color:#b35a12;background:#fff1e3;border:1px solid #f2c9a3;border-radius:8px;padding:8px 10px;margin:0 0 8px"></p>
       <div class="mtlist" id="memlist"></div></section>
       <p class="note" style="margin-top:8px">개설자: 가입 승인·운영진 지정·탈퇴 처리·비밀번호 열람 · 운영진: 가입 승인·탈퇴 처리·일정 수정/삭제 · 회원: 일정 등록(본인 주관)·참석 체크</p>
       <div style="margin-top:10px" id="memAddWrap" hidden><button class="btn sm primary" type="button" id="btnMemAdd">+ 회원 추가</button></div>
@@ -781,6 +782,9 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
   // 계정을 명단에서 지울 때: 별칭 제거 + 원래 키 세대 올리기(같은 닉네임으로 새로 가입해도 옛 계정과 겹치지 않게)
   const releaseKey=k=>{const cur=loginOf(k);const alias=Object.assign({},S.crew.alias||{});if(alias[k])delete alias[k];S.crew.alias=alias;const gen=Object.assign({},S.crew.gen||{});gen[cur.key]=(gen[cur.key]||0)+1;S.crew.gen=gen};
   const DAY=24*3600*1000;
+  // 접속 기록 저장 실패 상태(개설자 화면 표시용) — render()보다 먼저 선언
+  let loginErr='',loginErrAt=0,loginErrShown='';
+  const loginErrMsg=c=>/permission-denied/.test(c)?'권한 거부 — Firebase 콘솔의 Firestore 규칙이 저장소 firestore.rules와 다른지 확인':/resource-exhausted/.test(c)?'Firestore 무료 할당량 초과 — 콘솔 사용량 탭 확인(태평양시 자정 초기화)':/unauthenticated/.test(c)?'로그인 만료 — 다시 로그인':/unavailable|network|deadline/.test(c)?'네트워크 오류 — 연결 확인':c;
   const DAYS=['일','월','화','수','목','금','토'];
   const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
@@ -1361,6 +1365,7 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
     const showPend=canEdit&&isStaff();{const oh=$('#memOrderHint');if(oh)oh.hidden=!(canEdit&&isOwner)}const fmtD=iso=>{const d=new Date(iso);return isNaN(d)?'':`${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`};
     const card=m=>{const pd=m.status==='pending';return `<button class="memcard${pd?' pend':''}${m.status==='out'?' out':''}" type="button" data-memview="${m.id}"><span class="mc-nm">${pd?'<span class="tag" style="background:#fff1e3;color:#b35a12;border-color:#f2c9a3;margin-right:4px">대기</span>':m.role==='owner'?CROWN('gold'):m.role==='staff'?CROWN('silver'):''}${canEdit?memLine(m):esc(m.name)}</span>${ownerLevel()&&!pd?`<span class="mc-on">${isOnline(m)?'<b style="color:#1f8f4e">●</b> 접속 중':m.lastLoginAt?'<span style="color:#b9b9b9">●</span> '+fmtD(m.lastLoginAt):'<span style="color:#ddd">●</span> 기록 없음'}</span>`:(m.status!=='active'&&!pd?`<span class="tag off">${STAT[m.status]||''}</span>`:'')}</button>`};
     const listMs=(showPend?pend:[]).concat(ms.filter(m=>m.status!=='pending'));
+    {const eb=$('#loginErrBar');if(eb){const show=ownerLevel()&&!!loginErr;eb.hidden=!show;if(show)eb.textContent=`⚠ 접속 기록(접속 중·마지막 접속)이 저장되지 않고 있어요 — ${loginErrMsg(loginErr)} (오류 코드: ${loginErr}, ${fmtLogin(new Date(loginErrAt).toISOString())}). 저장이 안 되는 동안은 명단의 접속 날짜가 마지막으로 저장된 날에 멈춰 보여요.`}}
     $('#memlist').innerHTML=listMs.length?listMs.map(card).join(''):'<div class="more">아직 크루원이 없어요. 개설자가 본인을 먼저 추가해 주세요.</div>';
     document.querySelectorAll('[data-memview]').forEach(b=>b.addEventListener('click',()=>openMemView(b.dataset.memview)));
     document.querySelectorAll('[data-rankview]').forEach(b=>b.addEventListener('click',()=>openRankView(b.dataset.rankview)));
@@ -1385,7 +1390,7 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
     $('#mv_body').innerHTML=`<div class="tiles"><div class="tile"><span>참여 산행</span><b>${hs2.length} <small style="font-size:14px;font-weight:500">회</small></b></div><div class="tile"><span>가입일</span><b style="font-size:17px">${esc(m.join||'-')}</b></div></div>
       ${canEdit?`<p class="mu" style="color:var(--muted);font-size:13px;margin:8px 0 0">${memLine(m)}${m.status!=='active'?' · '+(STAT[m.status]||''):''}</p>`:''}
       ${m.memo?`<div class="box" style="margin-top:10px"><div class="sec" style="margin:0 0 4px">인사말</div><div style="white-space:pre-line">${esc(m.memo)}</div></div>`:''}
-      ${ownerLevel()?`<p class="mu" style="font-size:13px;margin:8px 0 0;color:var(--pine)">${isOnline(m)?'<b style="color:#1f8f4e">● 접속 중</b> · ':''}접속 ${Number(m.loginCount)||0}회${m.lastLoginAt?' · 마지막 '+esc(fmtLogin(m.lastLoginAt)):''}${PINS[m.id]?` · 🔑${esc(PINS[m.id])}`:''}</p>`:''}
+      ${ownerLevel()?`<p class="mu" style="font-size:13px;margin:8px 0 0;color:var(--pine)">${isOnline(m)?'<b style="color:#1f8f4e">● 접속 중</b> · ':''}접속 ${Number(m.loginCount)||0}회${m.lastLoginAt?' · 마지막 '+esc(fmtLogin(m.lastLoginAt)):''}${m.id===meId&&loginErr?' · <b style="color:#b35a12">저장 실패('+esc(loginErr)+')</b>':''}${PINS[m.id]?` · 🔑${esc(PINS[m.id])}`:''}</p>`:''}
       ${canEdit&&isStaff()&&m.status==='pending'?`<div style="display:flex;gap:8px;margin-top:12px"><button class="btn primary" type="button" data-approve="${m.id}" style="flex:1">가입 승인</button><button class="btn ghost fg" type="button" data-reject="${m.id}" style="flex:1">거절</button></div>`:''}
       ${ownerLevel()&&m.id!==meId&&m.status==='active'?`<button class="btn ghost fg" type="button" data-dmstart="${m.id}" style="width:100%;margin-top:12px">✉️ ${esc(m.name)}님과 1:1 대화</button>`:''}
       ${canEdit&&m.status!=='pending'&&(ownerLevel()||(isStaff()&&m.role==='member'))?`<div style="display:flex;gap:8px;margin-top:12px"><button class="btn ghost fg" type="button" data-mem="${m.id}" style="flex:1">정보 편집</button>${m.status!=='out'&&m.role!=='owner'&&m.id!==meId?`<button class="btn ghost fg" type="button" data-kick="${m.id}" style="flex:1;color:#c0392b;border-color:#e8b4ad">강퇴</button>`:''}</div>`:''}
@@ -1958,7 +1963,11 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
   // 접속 중 표시: 앱이 열려 있는 동안 5분마다 lastLoginAt만 갱신하고, 10분 안에 갱신된 크루원을 '접속 중'으로 본다
   const ONLINE_MS=10*60*1000,BEAT_MS=5*60*1000;let beatTimer=null,tickTimer=null;
   const isOnline=m=>!!m&&m.status!=='out'&&(Date.now()-(Date.parse(m.lastLoginAt||'')||0))<ONLINE_MS;
-  async function beat(){if(!meId||document.visibilityState!=='visible')return;try{const now=new Date().toISOString();await FB.update('members/'+meId,{lastLoginAt:now});const me0=S.members.find(x=>x.id===meId);if(me0)me0.lastLoginAt=now}catch(e){}}
+  // 접속 기록 저장 실패를 조용히 넘기지 않는다: 오류 코드를 기억해 개설자 화면(명단·회원 상세)에 띄우고, 로그인 직후 실패는 한 번 재시도
+  function noteLoginErr(e){const c=(e&&e.code)||(e&&e.message)||String(e);loginErr=c;loginErrAt=Date.now();console.warn('접속 기록 저장 실패',e);if(ownerLevel()&&loginErrShown!==c){loginErrShown=c;toast('접속 기록 저장 실패: '+loginErrMsg(c),6000)}if(lastTab==='members')render()}
+  function clearLoginErr(){if(loginErr){loginErr='';loginErrAt=0;if(lastTab==='members')render()}}
+  async function saveLogin(data){await FB.update('members/'+meId,data);clearLoginErr()}
+  async function beat(){if(!meId||document.visibilityState!=='visible')return;try{const now=new Date().toISOString();await saveLogin({lastLoginAt:now});const me0=S.members.find(x=>x.id===meId);if(me0)me0.lastLoginAt=now}catch(e){noteLoginErr(e)}}
   function startHeartbeat(){if(beatTimer)return;beatTimer=setInterval(beat,BEAT_MS);tickTimer=setInterval(()=>{if(lastTab==='members')render()},60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')beat()})}
   function stopHeartbeat(){if(beatTimer){clearInterval(beatTimer);beatTimer=null}if(tickTimer){clearInterval(tickTimer);tickTimer=null}}
   let welcomeNick='';
@@ -1972,7 +1981,8 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
     if(!m){S.members=[];canEdit=false;render();showTab();return}
     S.members=[m];canEdit=m.status==='active';isOwner=!!(remote.crew&&remote.crew.ownerUid===meId);
     // 접속 기록: loginCount·lastLoginAt 두 필드만 갱신(문서 전체를 덮어쓰면 id 필드가 빠져 규칙의 hasOnly 검사에 걸려 개설자 외에는 저장이 거부됨)
-    try{const now=new Date().toISOString();const last=Date.parse(m.lastLoginAt||'')||0;const fresh=Date.now()-last<60*60*1000;const cnt=(Number(m.loginCount)||0)+(fresh?0:1);await FB.update('members/'+meId,fresh?{lastLoginAt:now}:{loginCount:cnt,lastLoginAt:now});if(!fresh)logAct('로그인');m.loginCount=cnt;m.lastLoginAt=now;S.members=[m]}catch(e){console.warn('접속 기록 저장 실패',e)}
+    {const rec=async()=>{const now=new Date().toISOString();const last=Date.parse(m.lastLoginAt||'')||0;const fresh=Date.now()-last<60*60*1000;const cnt=(Number(m.loginCount)||0)+(fresh?0:1);await saveLogin(fresh?{lastLoginAt:now}:{loginCount:cnt,lastLoginAt:now});if(!fresh)logAct('로그인');m.loginCount=cnt;m.lastLoginAt=now;const me0=S.members.find(x=>x.id===meId);if(me0){me0.loginCount=cnt;me0.lastLoginAt=now}};
+      try{await rec()}catch(e){noteLoginErr(e);setTimeout(()=>{rec().catch(noteLoginErr)},4000)}} // 첫 저장 실패 시 4초 뒤 한 번 더 시도(일시적 네트워크·토큰 갱신 지연 대비)
     startHeartbeat();
     if(canEdit){watchData();watchMembers();if(isOwner&&!unsubPins)unsubPins=FB.listenCol('pins',arr=>{PINS=Object.fromEntries(arr.map(p=>[p.id,p.pin]));render()},()=>{})}
     render();showTab();
