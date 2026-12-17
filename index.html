@@ -528,6 +528,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-top:8px;line-
     </section>
     <section class="fs"><div class="fsh"><span class="fsn">3</span><span id="sec3Title">모임 장소 · 이동</span></div>
     <div class="f"><label for="h_meet" id="meetLabel">모임 장소</label><select id="h_meetSel" hidden><option value="">프리셋 선택 (크루 정보에서 등록)</option></select><div style="display:flex;gap:6px"><input id="h_meet" list="meetList" placeholder="직접 입력 (자주 쓰는 장소는 목록에서 선택)" autocomplete="off" style="flex:1;min-width:0"><datalist id="meetList"></datalist><button class="btn sm ghost fg" type="button" id="placeBtn" style="white-space:nowrap">🔍 장소 검색</button></div><input type="hidden" id="h_meetLat"><input type="hidden" id="h_meetLng"><input type="hidden" id="h_meetAddr"><p class="note" id="meetLine" style="margin-top:4px"></p></div>
+    <div class="f kf-hike" style="margin-top:10px" id="stopWrap"><label for="stopIn">경유지 (중간에 태우고 내려 주는 곳 · 선택)</label><div id="stopList"></div><div style="display:flex;gap:6px;margin-top:6px"><input id="stopIn" list="meetList" placeholder="예: 금왕휴게소" autocomplete="off" style="flex:1;min-width:0"><button class="btn sm ghost fg" type="button" id="stopBtn" style="white-space:nowrap">＋ 경유지 추가</button></div><p class="note" style="margin-top:4px">가는 길에 여기서 태우고, 오는 길에 여기서 내려 줘요. 누가 어디서 타는지는 일정 화면의 '참석 현황 보기 · 관리'에서 정해요. 거리·유류비는 경유지를 거쳐 다시 계산돼요.</p></div>
     <div class="f kf-hike" style="margin-top:10px"><label for="h_dest">도착지 (들머리·주차장)</label><input id="h_dest" placeholder="코스를 고르면 자동으로 채워져요"><p class="note" id="destLine" style="margin-top:4px"></p></div>
     <div class="f kf-sport kf-social" style="margin-top:10px" hidden><label for="h_link">장소 링크 (선택 · 네이버/카카오 공유 링크를 붙여 넣으면 일정에 버튼으로 표시. 위 🔍 장소 검색으로 고르면 자동으로 채워져요)</label><input id="h_link" placeholder="https://naver.me/… 또는 https://place.map.kakao.com/…"></div>
     <div class="f kf-sport kf-social" style="margin-top:10px" hidden><label for="h_fee" id="feeLabel">회비 (원, 1인)</label><input id="h_fee" type="number" min="0" step="1000" inputmode="numeric" placeholder="예: 15000"></div>
@@ -797,13 +798,33 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
   const mapLinks=q=>q?`<div class="maps"><a href="https://map.naver.com/p/search/${encodeURIComponent(q)}" target="_blank" rel="noopener">네이버지도</a><a href="https://map.kakao.com/link/search/${encodeURIComponent(q)}" target="_blank" rel="noopener">카카오맵</a></div>`:'';
   const mtById=id=>S.mountains.find(m=>m.id===id);
   const won=n=>Number(n).toLocaleString('ko-KR')+'원';
+  let curStops=[],curLegs=[],placeMode='';
+  // 경유지(중간 탑승·하차): h.stops [{id,name,lat,lng,addr}] 가는 순서대로, h.board {uid: 경유지id} 없으면 모임 장소에서 탑승, h.legs 편도 구간별 km
+  const stopsOf=h=>(h.stops||[]).filter(s=>s&&s.id&&s.name);
+  const boardOf=(h,u)=>{const sid=(h.board||{})[u];return sid&&stopsOf(h).some(s=>s.id===sid)?sid:''};
+  const viaK=st=>st.map(s=>`${encodeURIComponent(s.name)},${s.lat},${s.lng}/`).join('');
+  const viaN=st=>st.slice(0,5).map((s,i)=>`&v${i+1}lat=${s.lat}&v${i+1}lng=${s.lng}&v${i+1}name=${encodeURIComponent(s.name)}`).join('');
+  const routeText=(r,st)=>`자차 편도 약 ${tm(r.min)} · ${r.km}km${st.length?' (경유 '+st.map(s=>s.name).join('·')+')':''}`;
   function costCalc(h){const f1=Number(h.fuel1)||0,t1=Number(h.toll1)||0;const fuel=f1?f1*2:(Number(h.fuel)||0),toll=t1?t1*2:(Number(h.toll)||0);
     const drivers=Math.max(0,Number(h.drivers)||0),cars=Math.max(1,drivers||1);const people=(h.attendees&&h.attendees.length)?h.attendees.length:(Number(h.people)||0);
     const solo=(h.attendees&&h.attendees.length)?(h.solo||[]).filter(id=>h.attendees.includes(id)).length:0;const carCost=fuel+toll;const total=carCost*cars;const payers=people-drivers-solo;
     if(!carCost)return null;
+    const head=`차 1대 왕복 ${won(carCost)}(편도 유류비 ${won(f1||fuel/2)} + 통행료 ${won(t1||toll/2)} ×2)${cars>1?` × ${cars}대 = ${won(total)}`:''}`;
+    const st=stopsOf(h),att=h.attendees||[],soloS=new Set(h.solo||[]);
+    if(st.length&&payers>0&&att.some(u=>!soloS.has(u)&&boardOf(h,u))){
+      // 경유지 탑승자가 있으면: 각자 탄 거리(왕복) 비율로 나눔. 운전자는 모임 장소에서 출발한 것으로 보고 먼저 뺌
+      const legs=(h.legs||[]).map(Number);const okL=legs.length===st.length+1&&legs.every(x=>x>0);
+      const gs=[{id:'',name:h.meet||'모임 장소',n:0}].concat(st.map(s=>({id:s.id,name:s.name,n:0})));
+      for(const u of att){if(soloS.has(u))continue;const g=gs.find(x=>x.id===boardOf(h,u));if(g)g.n++}
+      let dl=drivers;for(const g of gs){const t=Math.min(g.n,dl);g.n-=t;dl-=t}
+      gs.forEach((g,i)=>{g.km=okL?legs.slice(i).reduce((a,x)=>a+x,0):1});
+      const w=gs.reduce((a,g)=>a+g.n*g.km,0);
+      if(w>0){const pg=gs.filter(g=>g.n);pg.forEach(g=>{g.per=Math.ceil(total*g.km/w/1000)*1000});
+        const how=okL?`각자 탄 거리 비율로 나눔(${pg.map(g=>`${g.name} ${g.n}명 왕복 ${Math.round(g.km*2)}km`).join(' · ')})`:'구간 거리를 아직 몰라 1/N로 나눔 — 자동 계산을 누르면 탄 거리 비율로 바뀌어요';
+        return {per:pg[0].per,total,payers,people,drivers,cars,carCost,groups:pg,basis:`${head} · 운전자 ${drivers}명${solo?`, 개인 이동 ${solo}명`:''} 제외 · ${how}, 천 원 단위 올림`}}}
     if(payers<=0)return {per:0,total,payers:0,people,drivers,cars,carCost,basis:`차 1대 왕복 ${won(carCost)}(편도 유류비 ${won(f1||fuel/2)} + 통행료 ${won(t1||toll/2)} ×2) · 참석 ${people}명, 운전자 ${drivers}명${solo?`, 개인 이동 ${solo}명`:''} — 참석자가 더 모이면 1인 금액이 계산돼요`};
     const per=Math.ceil(total/payers/1000)*1000;
-    return {per,total,payers,people,drivers,cars,carCost,basis:`차 1대 왕복 ${won(carCost)}(편도 유류비 ${won(f1||fuel/2)} + 통행료 ${won(t1||toll/2)} ×2)${cars>1?` × ${cars}대 = ${won(total)}`:''} ÷ ${payers}명(참석 ${people}명 − 운전자 ${drivers}명${solo?` − 개인 이동 ${solo}명`:''}), 천 원 단위 올림`}}
+    return {per,total,payers,people,drivers,cars,carCost,basis:`${head} ÷ ${payers}명(참석 ${people}명 − 운전자 ${drivers}명${solo?` − 개인 이동 ${solo}명`:''}), 천 원 단위 올림`}}
   const bacTag=b=>b==='명산100'?'<span class="tag">명산100</span>':b==='명산100+'?'<span class="tag plus">명산100+</span>':'';
   const KIND={hike:'등산',sport:'운동',social:'친목'};const kindOf=h=>h.kind||'hike';
   const kindTag=h=>{const k=kindOf(h);return `<span class="tag k-${k}">${KIND[k]}</span>`};
@@ -821,12 +842,12 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
     ${ok&&vids.length?`<div class="linkrow" style="margin-top:8px">${vids.map(v=>`<a class="lbtn" href="${esc(v.url)}" target="_blank" rel="noopener">▶ ${esc(v.title||'동영상')}${v.byName?` · ${esc(v.byName)}`:''}</a>${(isStaff()||v.by===meId)?`<button class="btn sm ghost fg" type="button" data-rmp="${esc(v.id)}" data-hid="${esc(h.id)}">×</button>`:''}`).join('')}</div>`:''}
     ${ok?`<div class="linkrow photorow" style="margin-top:8px">${pics.length<10?`<label class="btn sm ghost fg" style="cursor:pointer">사진 올리기<input type="file" accept="image/*" multiple data-upphoto="${esc(h.id)}" hidden></label>`:''}<button class="btn sm ghost fg" type="button" data-upvideo="${esc(h.id)}">동영상 링크 추가</button></div><p class="note" style="margin-top:4px">사진은 길게 눌러(PC는 우클릭) 저장. 동영상은 파일 업로드 대신 유튜브·네이버 MYBOX·카톡 등에 올린 링크를 붙여 넣어요.</p>`:''}`};
   async function placeSearch(q){const key=(S.crew.kakaoKey||(IS_ROOT?window.HMC_KAKAO_KEY:'')||'').trim();if(!key)throw new Error('카카오 키 없음');const r=await fetch('https://dapi.kakao.com/v2/local/search/keyword.json?query='+encodeURIComponent(q)+'&size=10',{headers:{Authorization:'KakaoAK '+key}});const j=await r.json();if(!r.ok)throw new Error(j.message||('응답 '+r.status));return j.documents||[]}
-  $('#placeBtn').addEventListener('click',()=>{$('#ps_q').value=$('#h_meet').value.trim();$('#ps_list').innerHTML='';$('#placeSheet').hidden=false;setTimeout(()=>$('#ps_q').focus(),50);if($('#ps_q').value)$('#ps_go').click()});
-  $('#ps_close').addEventListener('click',()=>$('#placeSheet').hidden=true);
+  $('#placeBtn').addEventListener('click',()=>{placeMode='';$('#ps_q').value=$('#h_meet').value.trim();$('#ps_list').innerHTML='';$('#placeSheet').hidden=false;setTimeout(()=>$('#ps_q').focus(),50);if($('#ps_q').value)$('#ps_go').click()});
+  $('#ps_close').addEventListener('click',()=>{placeMode='';$('#placeSheet').hidden=true});
   $('#ps_q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#ps_go').click()}});
   $('#ps_go').addEventListener('click',async()=>{const q=$('#ps_q').value.trim();if(!q)return;const L=$('#ps_list');L.innerHTML='<div class="more">찾는 중…</div>';
     try{const ds=await placeSearch(q);L.innerHTML=ds.length?ds.map((d,i)=>`<button class="row" type="button" data-ps="${i}"><div><div class="nm">${esc(d.place_name)}</div><div class="sub" style="font-size:12.5px;color:var(--muted)">${esc((d.category_name||'').split('>').pop().trim())}${d.road_address_name||d.address_name?' · '+esc(d.road_address_name||d.address_name):''}</div></div><span class="tag">선택</span></button>`).join(''):'<div class="more">검색 결과가 없어요. 지역명을 붙여 보세요 (예: 오송 ○○)</div>';
-      document.querySelectorAll('[data-ps]').forEach(b=>b.addEventListener('click',()=>{const d=ds[Number(b.dataset.ps)];$('#h_meet').value=d.place_name;$('#h_meetLat').value=d.y;$('#h_meetLng').value=d.x;$('#h_meetAddr').value=d.road_address_name||d.address_name||'';$('#h_meetSel').value='';if(d.place_url&&!$('#h_link').value.trim())$('#h_link').value=d.place_url;$('#placeSheet').hidden=true;routeBtns();autoNav();toast('장소를 넣었어요: '+d.place_name)}))}
+      document.querySelectorAll('[data-ps]').forEach(b=>b.addEventListener('click',()=>{const d=ds[Number(b.dataset.ps)];if(placeMode==='stop'){placeMode='';$('#placeSheet').hidden=true;addStop({name:d.place_name,lat:d.y,lng:d.x,addr:d.road_address_name||d.address_name||''});return}$('#h_meet').value=d.place_name;$('#h_meetLat').value=d.y;$('#h_meetLng').value=d.x;$('#h_meetAddr').value=d.road_address_name||d.address_name||'';$('#h_meetSel').value='';if(d.place_url&&!$('#h_link').value.trim())$('#h_link').value=d.place_url;$('#placeSheet').hidden=true;routeBtns();autoNav();toast('장소를 넣었어요: '+d.place_name)}))}
     catch(e){L.innerHTML=`<div class="more">검색 실패: ${esc(e.message||e)}</div>`}});
   // 탈퇴자 관리: '탈퇴' 상태 크루원 목록 + 영구 삭제(명단·비밀번호 기록 삭제, 닉네임 재사용 가능)
   function renderOutList(){const outs=S.members.filter(m=>m.status==='out').sort((a,b)=>(b.outAt||'').localeCompare(a.outAt||'')||a.name.localeCompare(b.name,'ko'));
@@ -839,11 +860,13 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
   function renderAttSheet(){const h=S.hikes.find(x=>x.id===attCtx);if(!h)return;const q=$('#as_q').value.trim().toLowerCase().replace(/\s/g,'');const mg=mayEdit(h);$('#as_q').hidden=!mg;
     $('#as_title').textContent=`참석 현황 · ${titleOf(h)}`;$('#as_note').textContent=mg?'이름을 누르면 참석 ↔ 미참석으로 바뀝니다 (운영진·주관자)':'참석 여부는 일정 화면의 참석 버튼으로 바꿀 수 있어요';
     const ids=new Set(h.attendees||[]);const RR={owner:0,staff:1};const order=h.attendees||[];const all=S.members.filter(m=>m.status==='active'||ids.has(m.id)).filter(m=>!q||m.name.toLowerCase().replace(/\s/g,'').includes(q)).sort((a,b)=>{const ra=RR[a.role]??2,rb=RR[b.role]??2;if(ra!==rb)return ra-rb;const ia=order.indexOf(a.id),ib=order.indexOf(b.id);if(ia>=0&&ib>=0&&ia!==ib)return ib-ia;return a.name.localeCompare(b.name,'ko')});
-    const solos=new Set(h.solo||[]);const hk=kindOf(h)==='hike';const row=(m,on)=>{const so=on&&solos.has(m.id);return `<div class="asrow" style="display:grid;grid-template-columns:1fr 92px${on&&mg&&hk?' 84px':''};align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)"><button type="button" data-asid="${m.id}" ${mg?'':'disabled'} style="all:unset;cursor:${mg?'pointer':'default'};display:flex;align-items:center;gap:4px;min-width:0;font-weight:700;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.role==='owner'?CROWN('gold'):m.role==='staff'?CROWN('silver'):''}${esc(m.name)}</button><span class="tag${on?'':' off'}" style="text-align:center;justify-self:stretch;${so?'background:#fff1e3;color:#b35a12;border-color:#f2c9a3':''}">${so?'🚗 개인 이동':on?'✓ 참석':'미참석'}</span>${on&&mg&&hk?`<button class="btn sm ghost fg" type="button" data-assolo="${m.id}" style="white-space:nowrap;justify-self:stretch;padding:7px 0;${so?'':'color:var(--muted)'}">${so?'해제':'개인 이동'}</button>`:''}</div>`};
+    const solos=new Set(h.solo||[]);const hk=kindOf(h)==='hike';const stops=stopsOf(h);
+    const brd=m=>{const cur=boardOf(h,m.id);if(mg)return `<label style="grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);margin-top:-2px">탑승·하차<select data-board="${m.id}" style="flex:1;min-width:0">${[['',(h.meet||'모임 장소')+' (출발지)']].concat(stops.map(s=>[s.id,s.name])).map(([v,l])=>`<option value="${v}"${cur===v?' selected':''}>${esc(l)}</option>`).join('')}</select></label>`;return cur?`<span style="grid-column:1/-1;font-size:13px;color:var(--muted)">📍 ${esc(stops.find(s=>s.id===cur).name)}에서 타고 내려요</span>`:''};const row=(m,on)=>{const so=on&&solos.has(m.id);return `<div class="asrow" style="display:grid;grid-template-columns:1fr 92px${on&&mg&&hk?' 84px':''};align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)"><button type="button" data-asid="${m.id}" ${mg?'':'disabled'} style="all:unset;cursor:${mg?'pointer':'default'};display:flex;align-items:center;gap:4px;min-width:0;font-weight:700;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.role==='owner'?CROWN('gold'):m.role==='staff'?CROWN('silver'):''}${esc(m.name)}</button><span class="tag${on?'':' off'}" style="text-align:center;justify-self:stretch;${so?'background:#fff1e3;color:#b35a12;border-color:#f2c9a3':''}">${so?'🚗 개인 이동':on?'✓ 참석':'미참석'}</span>${on&&mg&&hk?`<button class="btn sm ghost fg" type="button" data-assolo="${m.id}" style="white-space:nowrap;justify-self:stretch;padding:7px 0;${so?'':'color:var(--muted)'}">${so?'해제':'개인 이동'}</button>`:''}${on&&hk&&!so&&stops.length?brd(m):''}</div>`};
     const known=new Set(S.members.map(m=>m.id));const ghosts=(h.attendees||[]).filter(u=>!known.has(u)).map(u=>({id:u,name:'(탈퇴·삭제된 회원)',role:'member'}));const a=all.filter(m=>ids.has(m.id)).concat(q?[]:ghosts),b=all.filter(m=>!ids.has(m.id));$('#as_n1').textContent=`${(h.attendees||[]).length}명`;$('#as_n2').textContent=`${S.members.filter(m=>m.status==='active'&&!ids.has(m.id)).length}명`;
     $('#as_list1').innerHTML=a.map(m=>row(m,true)).join('')||`<div class="more">${q?'검색 결과 없음':'아직 참석자가 없어요'}</div>`;$('#as_list2').innerHTML=b.map(m=>row(m,false)).join('')||'<div class="more">없음</div>';
+    if(mg)document.querySelectorAll('[data-board]').forEach(se=>se.addEventListener('change',()=>{const h2=S.hikes.find(x=>x.id===attCtx);if(!h2)return;const b={...(h2.board||{})};if(se.value)b[se.dataset.board]=se.value;else delete b[se.dataset.board];h2.board=b;renderAttSheet();save()}));
     if(mg)document.querySelectorAll('[data-assolo]').forEach(bt=>bt.addEventListener('click',()=>{const h2=S.hikes.find(x=>x.id===attCtx);if(!h2)return;const id=bt.dataset.assolo;h2.solo=(h2.solo||[]).filter(x=>x!==id);if(bt.textContent.trim()!=='해제')h2.solo.push(id);renderAttSheet();save()}));
-    if(mg)document.querySelectorAll('[data-asid]').forEach(bt=>bt.addEventListener('click',()=>{const h2=S.hikes.find(x=>x.id===attCtx);if(!h2)return;h2.attendees=(h2.attendees||[]).slice();const id=bt.dataset.asid;const i=h2.attendees.indexOf(id);if(i>=0){h2.attendees.splice(i,1);h2.solo=(h2.solo||[]).filter(x=>x!==id);autoLeaveHikeRoom(h2,id)}else h2.attendees.push(id);h2.people=String(h2.attendees.length);renderAttSheet();save()}))}
+    if(mg)document.querySelectorAll('[data-asid]').forEach(bt=>bt.addEventListener('click',()=>{const h2=S.hikes.find(x=>x.id===attCtx);if(!h2)return;h2.attendees=(h2.attendees||[]).slice();const id=bt.dataset.asid;const i=h2.attendees.indexOf(id);if(i>=0){h2.attendees.splice(i,1);h2.solo=(h2.solo||[]).filter(x=>x!==id);if(h2.board&&h2.board[id]){const b={...h2.board};delete b[id];h2.board=b}autoLeaveHikeRoom(h2,id)}else h2.attendees.push(id);h2.people=String(h2.attendees.length);renderAttSheet();save()}))}
   $('#as_close').addEventListener('click',()=>$('#attSheet').hidden=true);$('#as_q').addEventListener('input',renderAttSheet);document.querySelectorAll('[data-astab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-astab]').forEach(x=>x.classList.toggle('on',x===b));$('#as_list1').hidden=b.dataset.astab!=='1';$('#as_list2').hidden=b.dataset.astab!=='2';$('.asbox').scrollTop=0}));
   let vidCtx=null;
   $('#vd_close').addEventListener('click',()=>$('#videoSheet').hidden=true);
@@ -855,6 +878,11 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
   const canSeeAcct=h=>mayEdit(h)||(h.status==='done'&&(h.attendees||[]).includes(meId));
   const acctRow=h=>{if(!h.acct)return null;if(!canSeeAcct(h))return ['정산',`<span class="mu">정산 계좌는 산행 완료 후 참석자에게 공개돼요${h.status==='done'?' (참석자만 볼 수 있어요)':''}</span>`];
     const num=String(h.acct).trim();return ['정산',`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div><b>${esc(h.bank||'')}</b> <span style="font-variant-numeric:tabular-nums;letter-spacing:.3px">${esc(num)}</span>${h.acctName?`<div class="mu" style="font-size:12.5px">예금주 ${esc(h.acctName)}</div>`:''}</div><button class="btn sm ghost fg" type="button" data-copy="${esc(num.replace(/[^0-9]/g,''))}">계좌번호 복사</button></div>`]};
+  const viaRow=h=>{const st=stopsOf(h);if(!st.length)return '';const soloS=new Set(h.solo||[]);const who=s=>(h.attendees||[]).filter(u=>!soloS.has(u)&&boardOf(h,u)===s.id).map(u=>(memById(u)||{}).name||'(탈퇴 회원)');
+    const dn=h.dest?h.dest.replace(/\s*\(.*\)$/,''):(h.mountain||'도착지'),mn=h.meet||'모임 장소';
+    const go=[mn].concat(st.map(s=>{const w=who(s);return s.name+(w.length?` (탑승 ${w.length}명: ${w.join(', ')})`:'')}),[dn]);
+    const back=[dn].concat(st.slice().reverse().map(s=>{const w=who(s);return s.name+(w.length?` (하차 ${w.length}명)`:'')}),[mn]);
+    return `<div style="line-height:1.6"><div><b>가는 길</b> ${esc(go.join(' → '))}</div><div><b>오는 길</b> ${esc(back.join(' → '))}</div>${mayEdit(h)?'<div class="note">누가 어디서 타는지는 아래 \'참석 현황 보기 · 관리\'에서 정해요</div>':''}</div>`};
   const attRow=h=>{const n=(h.attendees||[]).length;return ['참석',`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-size:17px">${n}명</b><button class="btn sm ghost fg" type="button" data-attview="${esc(h.id)}">참석 현황 보기${mayEdit(h)?' · 관리':''}</button></div>`]};
   const delBtn=h=>mayDelete(h)?`<button class="btn sm ghost fg" type="button" data-del="${esc(h.id)}" style="color:#c0392b;border-color:#c0392b">삭제</button>`:'';
   const urlIn=t=>{const m=String(t||'').match(/https?:\/\/[^\s"'<>]+/);return m?m[0]:(/^[\w.-]+\.[a-z]{2,}\/\S*/i.test(String(t||'').trim())?'https://'+String(t).trim():'')};
@@ -886,7 +914,7 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
   const parkTag=(m,big)=>{const p=m.park||'일반';const unv=p!=='일반'&&!m.parkV;return `<span class="ptag p${esc(p)}${unv?' unv':''}" title="${p==='일반'?'자연공원(국립·도립·군립 등) 미지정':p+'공원'+(unv?' · 공식 자료 확인 중':'')}"${big?' style="margin-left:10px"':''}>${esc(p)}${unv?'<span style="opacity:.7">·확인중</span>':''}</span>`};
   // ---------- 활동 로그 (개설자 열람) ----------
   const logAct=(text,by,byName)=>{try{const uid=by||meId;if(!uid||!text)return;const id='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);FB.set('logs/'+id,{id,at:new Date().toISOString(),by:uid,byName:byName||(memById(uid)||{}).name||'',staff:isStaff(),text:String(text).slice(0,300)}).catch(()=>{})}catch(e){}};
-  const HLABEL={date:'일자',time:'시간',mountain:'산',title:'제목',meet:'모임 장소',dest:'도착지',route:'코스',course:'코스',dist:'거리',level:'난이도',gear:'준비물',note:'메모',status:'상태',fuel1:'유류비',toll1:'통행료',drivers:'운전자 수',cars:'차량',people:'인원',extra:'추가 비용',bank:'정산 은행',acct:'정산 계좌',acctName:'예금주',link:'링크',fee:'회비',kind:'종류',sport:'종목',bac:'인증',courseNos:'코스 선택',hostId:'주관자',navSrc:'',meetAddr:'',destLat:'',destLng:'',meetLat:'',meetLng:'',mtId:'',hostName:'',photos:'사진',attendees:'',solo:'',id:''};
+  const HLABEL={date:'일자',time:'시간',mountain:'산',title:'제목',meet:'모임 장소',dest:'도착지',route:'코스',course:'코스',dist:'거리',level:'난이도',gear:'준비물',note:'메모',status:'상태',fuel1:'유류비',toll1:'통행료',drivers:'운전자 수',cars:'차량',people:'인원',extra:'추가 비용',bank:'정산 은행',acct:'정산 계좌',acctName:'예금주',link:'링크',fee:'회비',kind:'종류',sport:'종목',bac:'인증',courseNos:'코스 선택',hostId:'주관자',navSrc:'',meetAddr:'',destLat:'',destLng:'',meetLat:'',meetLng:'',mtId:'',hostName:'',photos:'사진',attendees:'',solo:'',id:'',stops:'경유지',board:'탑승 위치',legs:'',mtHist:''};
   const MLABEL={name:'닉네임',birth:'년생',gender:'성별',region:'지역',car:'차량',memo:'인사말',phone:'연락처',role:'권한',status:'상태',join:'가입일',staffSince:'',nameKey:'',id:'',loginCount:'',lastLoginAt:'',rulesAck:'',rulesAckAt:'',_keep:''};
   const STL={open:'모집 중',closed:'마감',done:'완료',cancel:'취소'};
   const sjv=v=>(v===undefined||v===null||v===''||(Array.isArray(v)&&!v.length))?'""':JSON.stringify(v);
@@ -1007,8 +1035,8 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
       const mt=mtById(next.mtId); const sel=(next.courseNos||[]).map(n=>mt&&mt.courses.find(x=>x.no===n)).filter(Boolean);
       const bac=next.bac||(mt&&mt.bac)||'';
       const host=memById(next.hostId);const atts=(next.attendees||[]).map(memById).filter(Boolean);const attN=(next.attendees||[]).length;
-      const rows=[['주관',esc(host?host.name:(next.hostName||''))],['집합',esc([next.meet,next.time].filter(Boolean).join(' · '))+mapLinks(next.meet)],['이동',esc(next.route)],['도착',next.dest?esc(next.dest)+(next.destLat&&next.destLng?`<div class="maps"><a href="${next.meetLat&&next.meetLng?`https://map.kakao.com/link/by/car/${encodeURIComponent(next.meet||'집합')},${next.meetLat},${next.meetLng}/${encodeURIComponent(next.dest.replace(/\s*\(.*\)$/,''))},${next.destLat},${next.destLng}`:`https://map.kakao.com/link/to/${encodeURIComponent(next.dest.replace(/\s*\(.*\)$/,''))},${next.destLat},${next.destLng}`}" target="_blank" rel="noopener">${next.meetLat&&next.meetLng?'카카오맵 길찾기 (집합 → 도착지)':'카카오맵 길찾기 (도착지까지)'}</a>${next.meetLat&&next.meetLng?`<a href="nmap://route/car?slat=${next.meetLat}&slng=${next.meetLng}&sname=${encodeURIComponent(next.meet||'집합')}&dlat=${next.destLat}&dlng=${next.destLng}&dname=${encodeURIComponent(next.dest.replace(/\s*\(.*\)$/,''))}&appname=hmc.hiking">네이버지도 앱 길찾기</a>`:''}<a href="https://map.naver.com/p/search/${encodeURIComponent(next.dest.replace(/\s*\(.*\)$/,''))}" target="_blank" rel="noopener">네이버지도</a></div>`:mapLinks(next.dest.replace(/\s*\(.*\)$/,''))):''],['예상<br>비용',(()=>{const c=costCalc(next);const drv=Math.max(0,Number(next.drivers)||0);const ctl=mayEdit(next)?`<div class="drvrow" style="margin-top:8px"><button class="btn sm primary" type="button" data-nav="${esc(next.id)}" style="flex:1;white-space:normal">🚗 거리·통행료·유류비 자동 계산${next.navSrc?' (다시)':''}</button></div>${next.navSrc?`<div class="note">${esc(next.navSrc)}</div>`:''}<div class="drvrow"><span class="lb">운전자 수</span><button class="btn sm ghost fg" type="button" data-drv="-1" data-hid="${esc(next.id)}">−</button><b>${drv}명</b><button class="btn sm ghost fg" type="button" data-drv="1" data-hid="${esc(next.id)}">+</button></div><div class="note">차량 ${Math.max(1,drv||1)}대 · 운전자는 비용에서 제외</div>`:`<div class="note" style="margin-top:6px">운전자 ${drv}명 · 차량 ${Math.max(1,drv||1)}대</div>`;
-      return c?`<div class="cost">${c.per?`<b>1인 ${won(c.per)}</b>`:`<b style="font-size:15px;color:var(--muted)">1인 금액 대기</b>`}<small>${esc(c.basis)}</small>${next.extra?`<small>${esc(next.extra)}</small>`:''}${ctl}</div>`:(next.extra?esc(next.extra)+ctl:ctl)})()],
+      const rows=[['주관',esc(host?host.name:(next.hostName||''))],['집합',esc([next.meet,next.time].filter(Boolean).join(' · '))+mapLinks(next.meet)],['이동',esc(next.route)],['경유',viaRow(next)],['도착',next.dest?esc(next.dest)+(next.destLat&&next.destLng?`<div class="maps"><a href="${next.meetLat&&next.meetLng?`https://map.kakao.com/link/by/car/${encodeURIComponent(next.meet||'집합')},${next.meetLat},${next.meetLng}/${viaK(stopsOf(next))}${encodeURIComponent(next.dest.replace(/\s*\(.*\)$/,''))},${next.destLat},${next.destLng}`:`https://map.kakao.com/link/to/${encodeURIComponent(next.dest.replace(/\s*\(.*\)$/,''))},${next.destLat},${next.destLng}`}" target="_blank" rel="noopener">${next.meetLat&&next.meetLng?'카카오맵 길찾기 (집합 → 도착지)':'카카오맵 길찾기 (도착지까지)'}</a>${next.meetLat&&next.meetLng?`<a href="nmap://route/car?slat=${next.meetLat}&slng=${next.meetLng}&sname=${encodeURIComponent(next.meet||'집합')}${viaN(stopsOf(next))}&dlat=${next.destLat}&dlng=${next.destLng}&dname=${encodeURIComponent(next.dest.replace(/\s*\(.*\)$/,''))}&appname=hmc.hiking">네이버지도 앱 길찾기</a>`:''}<a href="https://map.naver.com/p/search/${encodeURIComponent(next.dest.replace(/\s*\(.*\)$/,''))}" target="_blank" rel="noopener">네이버지도</a></div>`:mapLinks(next.dest.replace(/\s*\(.*\)$/,''))):''],['예상<br>비용',(()=>{const c=costCalc(next);const drv=Math.max(0,Number(next.drivers)||0);const ctl=mayEdit(next)?`<div class="drvrow" style="margin-top:8px"><button class="btn sm primary" type="button" data-nav="${esc(next.id)}" style="flex:1;white-space:normal">🚗 거리·통행료·유류비 자동 계산${next.navSrc?' (다시)':''}</button></div>${next.navSrc?`<div class="note">${esc(next.navSrc)}</div>`:''}<div class="drvrow"><span class="lb">운전자 수</span><button class="btn sm ghost fg" type="button" data-drv="-1" data-hid="${esc(next.id)}">−</button><b>${drv}명</b><button class="btn sm ghost fg" type="button" data-drv="1" data-hid="${esc(next.id)}">+</button></div><div class="note">차량 ${Math.max(1,drv||1)}대 · 운전자는 비용에서 제외</div>`:`<div class="note" style="margin-top:6px">운전자 ${drv}명 · 차량 ${Math.max(1,drv||1)}대</div>`;
+      return c?`<div class="cost">${c.groups?c.groups.map(g=>`<b style="display:block">${esc(g.name)} ${g.id?'탑승':'출발'} · 1인 ${won(g.per)}</b>`).join(''):c.per?`<b>1인 ${won(c.per)}</b>`:`<b style="font-size:15px;color:var(--muted)">1인 금액 대기</b>`}<small>${esc(c.basis)}</small>${next.extra?`<small>${esc(next.extra)}</small>`:''}${ctl}</div>`:(next.extra?esc(next.extra)+ctl:ctl)})()],
         ['코스',sel.length?`<div class="cchips">${sel.map(k=>`<button class="cchip" type="button" data-mt="${mt.id}" data-no="${k.no}"><b>${k.no}번</b><div>${esc(k.name)}${k.shortest?' <span class="tag">최단</span>':''}<br><span>${k.dist}km · ${tm(k.min)} · 난이도 ${esc(k.lvl)}</span>${k.sec?`<span class="via">경유 ${esc(k.sec)}</span>`:''}</div></button>`).join('')}</div>`:esc(next.course)],
         ['거리',sel.length?'':esc(next.dist)],['난이도',sel.length?'':esc(next.level)],attRow(next),acctRow(next),['준비<br>사항',gearHtml(next.gear)],['하산<br>맛집',next.food?'🍚 '+esc(next.food):'']].filter(r=>r).filter(r=>r[1]);
       return `<div class="top"><span class="dday">${dday(next.date)}</span><span>${kindTag(next)} ${bac?bacTag(bac):''}</span></div>
@@ -1017,7 +1045,7 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
         ${next.note?`<p style="margin:4px 0 0;font-size:13.5px;color:var(--muted);white-space:pre-line">${esc(next.note)}</p>`:''}
         <div class="btns">${next.status==='open'&&c.applyUrl?`<a class="btn primary" href="${esc(c.applyUrl)}" target="_blank" rel="noopener">${esc(c.applyLabel||'참여 신청')}</a>`:next.status==='closed'?'<span class="tag sun" style="align-self:center">모집 마감</span>':''}
         ${mt?`<button class="btn sm ghost fg" type="button" data-mt="${mt.id}">산 정보</button>`:''}
-        ${mayEdit(next)?`<button class="btn sm ghost fg" type="button" data-edit="${esc(next.id)}">편집</button>`:''}${delBtn(next)}</div>${statusBar(next)}${summitSec(next)}${photoSec(next)}${recSec(next)}`;
+        ${mayEdit(next)&&!isPast(next)?`<button class="btn sm ghost fg" type="button" data-chmt="${esc(next.id)}">⛰ 산행지 변경</button>`:''}${mayEdit(next)?`<button class="btn sm ghost fg" type="button" data-edit="${esc(next.id)}">편집</button>`:''}${delBtn(next)}</div>${statusBar(next)}${summitSec(next)}${photoSec(next)}${recSec(next)}`;
     }}
     { const hero=$('#hero'); const cur=S.hikes.find(x=>x.id===curHike); const keepIn=$('#cmtIn'); const keepVal=keepIn?keepIn.value:''; const keepFocus=keepIn&&document.activeElement===keepIn; hero.innerHTML=cur?heroHtml(cur):''; if(keepVal||keepFocus){const ni=$('#cmtIn');if(ni){ni.value=keepVal;if(keepFocus){ni.focus();try{ni.setSelectionRange(keepVal.length,keepVal.length)}catch(e){}}}} if(cur)$('#hkTitle').innerHTML=`${kindTag(cur)} <b style="margin-left:4px">${esc(titleOf(cur))}</b>`; }
     $('#memTools').hidden=!isStaff(); $('#addNote').hidden=canEdit; $('#tabAdd').style.display=canEdit?'':'none';$('#editHint').hidden=canEdit;$('#bootNote').hidden=!(crewLoaded&&!remote.crew);$('#noCrewBox').hidden=IS_ROOT||!(crewLoaded&&!remote.crew);$('#noCrewId').textContent=CID;
@@ -1025,6 +1053,7 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
     const up0=S.hikes.filter(h=>!isPast(h)).length;$('#schedSub').textContent=up0?`예정 ${up0}건`:'예정된 일정 없음';
     renderBook(); renderMembers();
     document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openHike(b.dataset.edit)));
+    document.querySelectorAll('[data-chmt]').forEach(b=>b.addEventListener('click',()=>openChMt(b.dataset.chmt)));
     document.querySelectorAll('[data-mt]').forEach(b=>b.addEventListener('click',()=>openMt(b.dataset.mt,b.dataset.no?Number(b.dataset.no):null)));
     document.querySelectorAll('[data-attview]').forEach(b=>b.addEventListener('click',()=>openAtt(b.dataset.attview)));
     document.querySelectorAll('[data-hroom]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();hikeRoomTap(b.dataset.hroom)}));
@@ -1605,18 +1634,18 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
     const ed=!!$('#h_id').value;$('#addTitle').firstChild.textContent=(k==='hike'?'산행':k==='sport'?'운동 일정':'친목 일정')+(ed?' 편집':' 등록')}
   $('#kindSel').addEventListener('click',e=>{const b=e.target.closest('button');if(b)applyKind(b.dataset.kind)});
   // 이동 자동 계산: 카카오 길찾기(키 있으면, 통행료 포함) 또는 OSRM(OSM 기반, 거리·시간만)
-  async function calcRoute(mlat,mlng,dlat,dlng){const key=(S.crew.kakaoKey||(IS_ROOT?window.HMC_KAKAO_KEY:'')||'').trim();let km=0,min=0,toll=null,src='';
-    if(key){const r=await fetch(`https://apis-navi.kakaomobility.com/v1/directions?origin=${mlng},${mlat}&destination=${dlng},${dlat}&summary=true`,{headers:{Authorization:'KakaoAK '+key}});const j=await r.json();
+  async function calcRoute(mlat,mlng,dlat,dlng,stops){stops=(stops||[]).filter(s=>s&&s.lat&&s.lng).slice(0,5);const key=(S.crew.kakaoKey||(IS_ROOT?window.HMC_KAKAO_KEY:'')||'').trim();let km=0,min=0,toll=null,src='',legs=[];
+    if(key){const r=await fetch(`https://apis-navi.kakaomobility.com/v1/directions?origin=${mlng},${mlat}&destination=${dlng},${dlat}${stops.length?'&waypoints='+encodeURIComponent(stops.map(s=>s.lng+','+s.lat).join('|')):''}&summary=false`,{headers:{Authorization:'KakaoAK '+key}});const j=await r.json();
       if(!r.ok||!j.routes||!j.routes[0]||j.routes[0].result_code!==0)throw new Error((j.msg||(j.routes&&j.routes[0]&&j.routes[0].result_msg))||('카카오 응답 '+r.status));
-      const sm=j.routes[0].summary;km=sm.distance/1000;min=sm.duration/60;toll=sm.fare?sm.fare.toll:null;src='카카오 길찾기'}
-    else{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${mlng},${mlat};${dlng},${dlat}?overview=false`);const j=await r.json();if(j.code!=='Ok')throw new Error('경로 없음');km=j.routes[0].distance/1000;min=j.routes[0].duration/60;src='OSM 경로(참고용·통행료 없음)'}
+      const sm=j.routes[0].summary;km=sm.distance/1000;min=sm.duration/60;toll=sm.fare?sm.fare.toll:null;src='카카오 길찾기';legs=(j.routes[0].sections||[]).map(x=>(Number(x.distance)||0)/1000)}
+    else{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${[[mlng,mlat]].concat(stops.map(s=>[s.lng,s.lat]),[[dlng,dlat]]).map(p=>p.join(',')).join(';')}?overview=false`);const j=await r.json();if(j.code!=='Ok')throw new Error('경로 없음');km=j.routes[0].distance/1000;min=j.routes[0].duration/60;legs=(j.routes[0].legs||[]).map(x=>(Number(x.distance)||0)/1000);src='OSM 경로(참고용·통행료 없음)'}
     const kmR=Math.round(km*10)/10,minR=Math.round(min);const price=Number(S.crew.fuelPrice)||Number(FUEL.price)||0,eff=Number(S.crew.fuelEff)||12;const fuel=price?Math.round(kmR/eff*price/100)*100:null;
-    return {km:kmR,min:minR,toll,src,fuel,price,eff}}
+    return {km:kmR,min:minR,toll,src,fuel,price,eff,legs:legs.length===stops.length+1?legs.map(x=>Math.round(x*10)/10):[]}}
   $('#navCalc').addEventListener('click',async()=>{const mlat=$('#h_meetLat').value,mlng=$('#h_meetLng').value,dlat=$('#h_destLat').value,dlng=$('#h_destLng').value;const line=$('#navLine');
     if(!(mlat&&mlng&&dlat&&dlng)){line.textContent='집합 장소·도착지 좌표가 필요해요';return}
-    line.textContent='계산 중…';try{const r=await calcRoute(mlat,mlng,dlat,dlng);$('#h_route').value=`자차 편도 약 ${tm(r.min)} · ${r.km}km`;if(r.fuel!=null)$('#h_fuel1').value=r.fuel;if(r.toll!=null)$('#h_toll1').value=r.toll;line.textContent=`${r.src}: 편도 ${r.km}km · ${tm(r.min)} · 통행료 ${r.toll!=null?won(r.toll):'확인 불가'}`+(r.fuel==null?' · 유류비는 크루 정보에서 유가·연비를 설정하면 자동 계산돼요':` · 유류비 ${won(r.fuel)} (유가 ${won(Number(S.crew.fuelPrice)||Number(FUEL.price))}/L${Number(S.crew.fuelPrice)?'':' · 오피넷 '+(FUEL.date||'')+' 전국 평균 자동'} · 연비 ${Number(S.crew.fuelEff)||12}km/L)`);previewCost()}catch(e){line.textContent='계산 실패: '+(e.message||e)}});
+    line.textContent='계산 중…';try{const r=await calcRoute(mlat,mlng,dlat,dlng,curStops);curLegs=r.legs;$('#h_route').value=routeText(r,curStops);if(r.fuel!=null)$('#h_fuel1').value=r.fuel;if(r.toll!=null)$('#h_toll1').value=r.toll;line.textContent=`${r.src}: 편도 ${r.km}km · ${tm(r.min)} · 통행료 ${r.toll!=null?won(r.toll):'확인 불가'}`+(r.fuel==null?' · 유류비는 크루 정보에서 유가·연비를 설정하면 자동 계산돼요':` · 유류비 ${won(r.fuel)} (유가 ${won(Number(S.crew.fuelPrice)||Number(FUEL.price))}/L${Number(S.crew.fuelPrice)?'':' · 오피넷 '+(FUEL.date||'')+' 전국 평균 자동'} · 연비 ${Number(S.crew.fuelEff)||12}km/L)`);previewCost()}catch(e){line.textContent='계산 실패: '+(e.message||e)}});
   async function navCalcHike(h){if(!mayEdit(h))return;if(!(h.meetLat&&h.meetLng)){toast('집합 장소 좌표가 없어요 — 편집에서 집합 프리셋을 골라 주세요');return}if(!(h.destLat&&h.destLng)){try{const g=await geocodePlace(((h.mountain||'')+' '+(h.dest||'').replace(/\s*\(.*\)$/,'')).trim());h.destLat=g.lat;h.destLng=g.lng;toast('도착지 좌표: '+g.name)}catch(e){toast('도착지 좌표가 없어요 — 편집에서 도착지(주차장)를 확인해 주세요');return}}
-    toast('경로 계산 중…');try{const r=await calcRoute(h.meetLat,h.meetLng,h.destLat,h.destLng);h.route=`자차 편도 약 ${tm(r.min)} · ${r.km}km`;if(r.fuel!=null)h.fuel1=String(r.fuel);if(r.toll!=null)h.toll1=String(r.toll);h.navSrc=`${r.src} · ${new Date().toISOString().slice(0,10)}${r.price?` · 유가 ${r.price}원/L · 연비 ${r.eff}km/L`:''}`;toast(`${r.src}: 편도 ${r.km}km · ${tm(r.min)}${r.toll!=null?' · 통행료 '+won(r.toll):''}${r.fuel!=null?' · 유류비 '+won(r.fuel):''}`);save()}catch(e){toast('계산 실패: '+(e.message||e))}}
+    toast('경로 계산 중…');try{const r=await calcRoute(h.meetLat,h.meetLng,h.destLat,h.destLng,stopsOf(h));h.route=routeText(r,stopsOf(h));h.legs=r.legs;h.fuel='';h.toll='';if(r.fuel!=null)h.fuel1=String(r.fuel);if(r.toll!=null)h.toll1=String(r.toll);h.navSrc=`${r.src} · ${new Date().toISOString().slice(0,10)}${r.price?` · 유가 ${r.price}원/L · 연비 ${r.eff}km/L`:''}`;toast(`${r.src}: 편도 ${r.km}km · ${tm(r.min)}${r.toll!=null?' · 통행료 '+won(r.toll):''}${r.fuel!=null?' · 유류비 '+won(r.fuel):''}`);save()}catch(e){toast('계산 실패: '+(e.message||e))}}
   const DEFAULT_MEETS=IS_ROOT?[{name:'오송5길 2 (기본 집합지)',lat:'36.6114556609241',lng:'127.32915817025',addr:'충북 청주시 흥덕구 오송읍 오송5길 2',fixed:true}]:[];
   // 프리셋 = 크루 설정 프리셋 + 자주 쓴 출발지(3회 이상, 좌표는 그 일정들에서 가져옴)
   function meetPresets(){const base=(S.crew.meets&&S.crew.meets.length)?S.crew.meets.slice():DEFAULT_MEETS.slice();const names=new Set(base.map(m=>m.name.replace(/\s/g,'')));
@@ -1640,7 +1669,7 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
   $('#pm_add').addEventListener('click',async()=>{const name=$('#pm_name').value.trim(),addr=$('#pm_addr').value.trim();const msg=$('#pm_msg');if(!name){msg.textContent='이름을 적어 주세요';return}if(!addr){msg.textContent='주소(또는 장소명)를 적어 주세요';return}
     msg.textContent='좌표 찾는 중…';try{const g=await geocode(addr);const ps2=(S.crew.meets&&S.crew.meets.length?S.crew.meets:DEFAULT_MEETS).slice();ps2.push({name,lat:g.lat,lng:g.lng,addr:g.addr});S.crew.meets=ps2;msg.textContent=`찾음: ${g.addr} (${g.lat}, ${g.lng})`;$('#pm_name').value='';$('#pm_addr').value='';renderPresets();save()}catch(e){msg.textContent='좌표 찾기 실패: '+(e.message||e)+' — 구글 지도에서 좌표를 복사해 크루 정보의 프리셋 칸에 직접 넣을 수도 있어요'}});
   let FUEL={};fetch('fuel.json?v='+Date.now()).then(r=>r.json()).then(j=>{FUEL=j||{}}).catch(()=>{});
-  let navKey='';function autoNav(){const k=[$('#h_meetLat').value,$('#h_meetLng').value,$('#h_destLat').value,$('#h_destLng').value].join(',');if(!$('#h_meetLat').value||!$('#h_destLat').value||k===navKey||$('#h_kind').value!=='hike')return;navKey=k;$('#navCalc').click()}
+  let navKey='';function autoNav(){const k=[$('#h_meetLat').value,$('#h_meetLng').value,$('#h_destLat').value,$('#h_destLng').value,...curStops.map(s=>s.lat+':'+s.lng)].join(',');if(!$('#h_meetLat').value||!$('#h_destLat').value||k===navKey||$('#h_kind').value!=='hike')return;navKey=k;$('#navCalc').click()}
   function fillOptions(){fillMeets();const sel=$("#h_hostId");const cur=sel.value;sel.innerHTML='<option value="">선택</option>'+S.members.filter(m=>m.status!=='out').map(m=>`<option value="${m.id}">${esc(m.name)} (${ROLE[m.role]})</option>`).join('');sel.value=cur}
   // 산행지 자모 검색 드롭다운
   const sug=$('#mtSug');let sugIdx=-1;
@@ -1648,11 +1677,11 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
     const list=mts().map(m=>[jmatch(m.name,q),m]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).slice(0,12);sugIdx=-1;
     sug.innerHTML=list.map(m=>`<li data-name="${esc(m.name)}"><span>${esc(m.name)}</span><small>${esc(m.bac)} · ${esc(m.height)}${m.courses.length?' · 코스 '+m.courses.length:''}</small></li>`).join('');
     sug.hidden=!list.length||(list.length===1&&list[0].name===q);
-    sug.querySelectorAll('li').forEach(li=>li.addEventListener('mousedown',e=>{e.preventDefault();$('#h_mountain').value=li.dataset.name;sug.hidden=true;curCourseNos=[];syncMt()}))}
+    sug.querySelectorAll('li').forEach(li=>li.addEventListener('mousedown',e=>{e.preventDefault();$('#h_mountain').value=li.dataset.name;sug.hidden=true;curCourseNos=[];syncMt(true)}))}
   $('#h_mountain').addEventListener('focus',showSug);
   $('#h_mountain').addEventListener('blur',()=>setTimeout(()=>sug.hidden=true,150));
   $('#h_mountain').addEventListener('keydown',e=>{const lis=[...sug.querySelectorAll('li')];if(sug.hidden||!lis.length)return;
-    if(e.key==='ArrowDown'){e.preventDefault();sugIdx=Math.min(lis.length-1,sugIdx+1)}else if(e.key==='ArrowUp'){e.preventDefault();sugIdx=Math.max(0,sugIdx-1)}else if(e.key==='Enter'&&sugIdx>=0){e.preventDefault();$('#h_mountain').value=lis[sugIdx].dataset.name;sug.hidden=true;curCourseNos=[];syncMt();return}else return;
+    if(e.key==='ArrowDown'){e.preventDefault();sugIdx=Math.min(lis.length-1,sugIdx+1)}else if(e.key==='ArrowUp'){e.preventDefault();sugIdx=Math.max(0,sugIdx-1)}else if(e.key==='Enter'&&sugIdx>=0){e.preventDefault();$('#h_mountain').value=lis[sugIdx].dataset.name;sug.hidden=true;curCourseNos=[];syncMt(true);return}else return;
     lis.forEach((l,i)=>l.classList.toggle('on',i===sugIdx))});
   function renderAtt(sel){const ms=S.members.filter(m=>m.status!=='out').sort((a,b)=>a.name.localeCompare(b.name,'ko'));const cur=new Set(sel||[]);
     $('#attSel').innerHTML=ms.length?ms.map(m=>`<label><input type="checkbox" name="att" value="${m.id}" ${cur.has(m.id)?'checked':''}>${esc(m.name)} <span style="color:var(--muted)">${ROLE[m.role]}${m.car?' · 🚗':''}</span></label>`).join(''):'<p class="note">회원 탭에서 회원을 추가하면 여기서 체크할 수 있어요</p>';
@@ -1664,7 +1693,7 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
       $('#h_dist').value=`${Math.round(dist*10)/10}km · ${tm(min)}`;$('#h_level').value=lv;$('#manualWrap').hidden=true;$('#autoLine').hidden=false;
       $('#autoLine').textContent=`자동 입력: ${ks.map(k=>k.no+'번 '+k.name).join(' + ')} → ${$('#h_dist').value} · 난이도 ${lv}${ks.length>1?' (합산)':''}`}
     else{$('#manualWrap').hidden=false;$('#autoLine').hidden=true}}
-  function syncMt(){const name=$('#h_mountain').value.trim();const m=S.mountains.find(x=>x.name===name);$('#h_mtId').value=m?m.id:'';$('#courseMemoWrap').hidden=!!(m&&m.courses.length);
+  function syncMt(user){const name=$('#h_mountain').value.trim();const m=S.mountains.find(x=>x.name===name);const prevMt=$('#h_mtId').value;$('#h_mtId').value=m?m.id:'';const mtSwitched=!!user&&!!m&&prevMt!==m.id&&$('#h_kind').value==='hike';if(mtSwitched)curCourseNos=[];$('#courseMemoWrap').hidden=!!(m&&m.courses.length);
     $('#h_bac').value=m?m.bac:'';$('#bacLine').innerHTML=m?`${bacTag(m.bac)} ${esc(m.height)} · 인증 ${esc(m.peak)}`:'';
     const wrap=$('#courseSelWrap');
     if(m&&m.courses.length){wrap.hidden=false;const cur=new Set(curCourseNos);$('#courseSel').innerHTML=m.courses.slice().sort((a,b)=>a.no-b.no).map(k=>`<label><input type="checkbox" value="${k.no}" ${cur.has(k.no)?'checked':''}><span><b>${k.no}번</b> ${esc(k.name)}${k.shortest?' <span class="tag">최단</span>':''} <span style="color:var(--muted)">· ${k.dist}km · ${tm(k.min)} · ${esc(k.lvl)}</span>${k.sec?`<br><span style="color:var(--muted);font-size:12px">경유 ${esc(k.sec)}</span>`:''}</span></label>`).join('');
@@ -1673,11 +1702,11 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
         applyCourseAuto(m,nos);routeBtns();autoNav()}))}
     else{wrap.hidden=true;$('#courseSel').innerHTML=''}
     if(m&&m.courses.length){applyCourseAuto(m,curCourseNos)}else{$('#manualWrap').hidden=false;$('#autoLine').hidden=true}
-    routeBtns()}
+    routeBtns();if(mtSwitched)setDestForMt(m)}
   function routeBtns(){const dest=$('#h_dest').value.trim(),lat=$('#h_destLat').value,lng=$('#h_destLng').value,meet=$('#h_meet').value.trim();const nm=dest.replace(/\s*\(.*\)$/,'');
     const links=[];const mlat=$('#h_meetLat').value,mlng=$('#h_meetLng').value;
-    if(lat&&lng&&mlat&&mlng){links.push(`<a class="btn sm ghost fg" href="https://map.kakao.com/link/by/car/${encodeURIComponent(meet)},${mlat},${mlng}/${encodeURIComponent(nm)},${lat},${lng}" target="_blank" rel="noopener">카카오맵 자동차 길찾기 (집합 → 도착지)</a>`);
-      links.push(`<a class="btn sm ghost fg" href="nmap://route/car?slat=${mlat}&slng=${mlng}&sname=${encodeURIComponent(meet)}&dlat=${lat}&dlng=${lng}&dname=${encodeURIComponent(nm)}&appname=hmc.hiking" rel="noopener">네이버지도 앱 길찾기 (집합 → 도착지)</a>`)}
+    if(lat&&lng&&mlat&&mlng){links.push(`<a class="btn sm ghost fg" href="https://map.kakao.com/link/by/car/${encodeURIComponent(meet)},${mlat},${mlng}/${viaK(curStops)}${encodeURIComponent(nm)},${lat},${lng}" target="_blank" rel="noopener">카카오맵 자동차 길찾기 (집합 → 도착지)</a>`);
+      links.push(`<a class="btn sm ghost fg" href="nmap://route/car?slat=${mlat}&slng=${mlng}&sname=${encodeURIComponent(meet)}${viaN(curStops)}&dlat=${lat}&dlng=${lng}&dname=${encodeURIComponent(nm)}&appname=hmc.hiking" rel="noopener">네이버지도 앱 길찾기 (집합 → 도착지)</a>`)}
     else if(lat&&lng){links.push(`<a class="btn sm ghost fg" href="https://map.kakao.com/link/to/${encodeURIComponent(nm)},${lat},${lng}" target="_blank" rel="noopener">카카오맵 길찾기 (도착지까지)</a>`)}
     else if(dest){links.push(`<a class="btn sm ghost fg" href="https://map.kakao.com/link/search/${encodeURIComponent(nm)}" target="_blank" rel="noopener">카카오맵에서 도착지 찾기</a>`)}
     if(dest){links.push(`<a class="btn sm ghost fg" href="https://map.naver.com/p/search/${encodeURIComponent(nm)}" target="_blank" rel="noopener">네이버지도에서 도착지 찾기</a>`)}
@@ -1687,24 +1716,79 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
   $('#h_acct').addEventListener('input',e=>{const v=e.target.value.replace(/[^0-9]/g,'');if(v!==e.target.value)e.target.value=v});
   $('#h_meet').addEventListener('input',()=>{const v=$('#h_meet').value.trim();const ps=meetPresets();const i=ps.findIndex(m=>m.name===v);if(i>=0&&ps[i].lat){$('#h_meetLat').value=ps[i].lat;$('#h_meetLng').value=ps[i].lng;$('#h_meetAddr').value=ps[i].addr||'';$('#h_meetSel').value=String(i);routeBtns();autoNav();return}$('#h_meetLat').value='';$('#h_meetLng').value='';$('#h_meetAddr').value='';$('#h_meetSel').value='';routeBtns()});
   let curCourseNos=[];
+  function addStop(p){if(curStops.length>=5){toast('경유지는 5곳까지 넣을 수 있어요');return}if(!(p.lat&&p.lng)){toast('좌표가 있는 장소만 경유지로 넣을 수 있어요 — 🔍 검색으로 골라 주세요');return}
+    curStops.push({id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,4),name:p.name,lat:String(p.lat),lng:String(p.lng),addr:p.addr||''});curLegs=[];$('#stopIn').value='';renderStops();routeBtns();autoNav();toast('경유지를 넣었어요: '+p.name)}
+  function renderStops(){const L=$('#stopList');L.innerHTML=curStops.map((s,i)=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1;min-width:0">📍 <b>${esc(s.name)}</b>${s.addr?`<br><span style="color:var(--muted);font-size:12.5px">${esc(s.addr)}</span>`:''}</span><button type="button" class="btn sm ghost fg" data-rmstop="${i}">빼기</button></div>`).join('');
+    L.querySelectorAll('[data-rmstop]').forEach(b=>b.addEventListener('click',()=>{curStops.splice(Number(b.dataset.rmstop),1);curLegs=[];renderStops();routeBtns();autoNav()}))}
+  $('#stopBtn').addEventListener('click',()=>{const q=$('#stopIn').value.trim();if(!q){toast('경유지 이름을 적어 주세요 (예: 금왕휴게소)');$('#stopIn').focus();return}
+    const p=meetPresets().find(m=>m.name===q&&m.lat);if(p){addStop({name:p.name,lat:p.lat,lng:p.lng,addr:p.addr});return}
+    placeMode='stop';$('#ps_q').value=q;$('#ps_list').innerHTML='';$('#placeSheet').hidden=false;$('#ps_go').click()});
+  $('#stopIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#stopBtn').click()}});
+  // 산을 바꾸면 도착지(대표 주차장)·유류비를 새 산 기준으로 다시 잡음 — 예전에는 옛 산의 도착지·유류비가 그대로 남았음
+  function setDestForMt(m){for(const k of ['fuel1','toll1','fuel','toll','route','course','dist'])$('#h_'+k).value='';curLegs=[];previewCost();$('#navLine').textContent='산행지가 바뀌어 도착지·유류비·통행료를 새로 잡아요';
+    if(m.parkRef&&m.parkRef.lat){$('#h_dest').value=m.parkRef.name+(m.parkRef.addr?' ('+m.parkRef.addr+')':'');$('#h_destLat').value=m.parkRef.lat;$('#h_destLng').value=m.parkRef.lng;routeBtns();autoNav();return}
+    $('#h_dest').value='';$('#h_destLat').value='';$('#h_destLng').value='';routeBtns();const id=m.id;
+    geocodePlace(m.name).then(g=>{if($('#h_mtId').value!==id||$('#h_destLat').value)return;$('#h_dest').value=g.name+(g.addr?' ('+g.addr+')':'');$('#h_destLat').value=g.lat;$('#h_destLng').value=g.lng;routeBtns();autoNav()}).catch(()=>{$('#navLine').textContent='새 산의 도착지를 찾지 못했어요 — 코스를 고르거나 도착지를 적은 뒤 자동 계산을 눌러 주세요'})}
+  function courseDest(m,nos){const k=nos.length?m.courses.find(x=>x.no===nos[0]):null;
+    if(k&&(k.park||k.start)){const la=(k.park?k.parkLat:k.startLat)||k.parkLat||k.startLat||'',ln=(k.park?k.parkLng:k.startLng)||k.parkLng||k.startLng||'';const dn=k.park||k.start,da=k.park?(k.parkAddr||''):(k.startAddr||'');if(la)return {dest:dn+(da?' ('+da+')':''),lat:la,lng:ln}}
+    if(m.parkRef&&m.parkRef.lat)return {dest:m.parkRef.name+(m.parkRef.addr?' ('+m.parkRef.addr+')':''),lat:m.parkRef.lat,lng:m.parkRef.lng};
+    return {dest:'',lat:'',lng:''}}
+  function courseSum(m,nos){const ks=nos.map(n=>m.courses.find(x=>x.no===n)).filter(Boolean);if(!ks.length)return null;const dist=ks.reduce((a,k)=>a+(Number(k.dist)||0),0),min=ks.reduce((a,k)=>a+(Number(k.min)||0),0);const order={'하':0,'중':1,'상':2};
+    return {dist:`${Math.round(dist*10)/10}km · ${tm(min)}`,level:ks.map(k=>k.lvl).sort((a,b)=>(order[b]??0)-(order[a]??0))[0]||'중'}}
+  // ---------- 산행지만 변경 (참석자·운전자 수·개인 이동·경유지·탑승 위치는 그대로) ----------
+  async function notifyMtChange(h,from){logAct(`산행지 변경: ${from} → ${h.mountain} (${(h.date||'').slice(5).replace('-','.')})`);const r=hikeRoom(h);if(!r)return;
+    try{if(isStaff()&&r.name!==titleOf(h))await FB.update('rooms/'+r.id,{name:titleOf(h)})}catch(e){}
+    try{if(inRoom(r)){const id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);const m=me();await FB.set('rooms/'+r.id+'/msgs/'+id,{id,room:r.id,text:`⛰ 산행지가 ${from} → ${h.mountain}(으)로 바뀌었어요. 참석은 그대로 유지돼요. 바뀐 도착지·예상 비용은 일정 화면에서 확인해 주세요.`,by:meId,byName:m?m.name:'',sys:true,at:new Date().toISOString()})}}catch(e){}}
+  async function changeMountain(hid,m,name,nos){const h=S.hikes.find(x=>x.id===hid);if(!h||!mayEdit(h))return '바꿀 수 없는 일정이에요';const from=h.mountain||'';
+    let ds=m?courseDest(m,nos):{dest:'',lat:'',lng:''};
+    if(!ds.lat){try{const g=await geocodePlace(name);ds={dest:g.name+(g.addr?' ('+g.addr+')':''),lat:g.lat,lng:g.lng}}catch(e){}}
+    h.mountain=name;h.mtId=m?m.id:'';h.bac=m?m.bac:'';h.courseNos=m?nos:[];h.course='';
+    const cs=m&&nos.length?courseSum(m,nos):null;h.dist=cs?cs.dist:'';if(cs)h.level=cs.level;
+    h.dest=ds.dest||'';h.destLat=String(ds.lat||'');h.destLng=String(ds.lng||'');h.fuel='';h.toll='';
+    let note='';
+    if(h.meetLat&&h.meetLng&&h.destLat){try{const r=await calcRoute(h.meetLat,h.meetLng,h.destLat,h.destLng,stopsOf(h));h.route=routeText(r,stopsOf(h));h.legs=r.legs;h.fuel1=r.fuel!=null?String(r.fuel):'';h.toll1=r.toll!=null?String(r.toll):'';h.navSrc=`${r.src} · ${new Date().toISOString().slice(0,10)}${r.price?` · 유가 ${r.price}원/L · 연비 ${r.eff}km/L`:''}`;note=`편도 ${r.km}km${r.fuel!=null?' · 유류비 '+won(r.fuel):''}${r.toll!=null?' · 통행료 '+won(r.toll):''}`}catch(e){}}
+    if(!note){h.route='';h.fuel1='';h.toll1='';h.legs=[];h.navSrc='';note='유류비·통행료는 자동 계산이 안 돼서 비웠어요. 일정의 자동 계산 버튼으로 다시 넣어 주세요'}
+    h.mtHist=(h.mtHist||[]).concat({from,to:name,at:new Date().toISOString(),by:meId}).slice(-10);
+    await save();notifyMtChange(h,from);return `산행지를 ${name}(으)로 바꿨어요 · 참석 ${(h.attendees||[]).length}명 그대로 · ${note}`}
+  function openChMt(hid){const h=S.hikes.find(x=>x.id===hid);if(!h||!mayEdit(h))return;let pick=null;const st=stopsOf(h);
+    const d=document.createElement('div');d.className='sheet';d.dataset.silent='1';
+    d.innerHTML=`<div><h3>산행지 변경</h3><p style="margin:0;font-size:14.5px">지금 산행지: <b>${esc(h.mountain||'')}</b> · 참석 ${(h.attendees||[]).length}명</p>
+      <div class="f sug"><label for="cm_q">새 산행지</label><input id="cm_q" autocomplete="off" placeholder="산 이름 (초성으로도 찾을 수 있어요)"><ul id="cm_sug" hidden></ul></div>
+      <div class="f" id="cm_cw" hidden><label>코스 (선택 · 안 고르면 대표 주차장 기준으로 계산)</label><div class="sel" id="cm_cs"></div></div>
+      <p class="note" style="margin:0">참석자·운전자 수·개인 이동${st.length?`·경유지(${esc(st.map(s=>s.name).join(', '))})·탑승 위치`:''}는 그대로 두고, 도착지·코스·거리·유류비·통행료만 새 산 기준으로 다시 계산해요. 다시 참석을 받을 필요가 없어요.</p>
+      <p class="note" id="cm_msg" style="margin:0;color:var(--pine)"></p>
+      <div style="display:flex;gap:8px"><button class="btn ghost fg" type="button" data-no style="flex:1">취소</button><button class="btn primary" type="button" data-yes style="flex:1">변경하기</button></div></div>`;
+    document.body.appendChild(d);
+    const q=d.querySelector('#cm_q'),ul=d.querySelector('#cm_sug'),cw=d.querySelector('#cm_cw'),cs=d.querySelector('#cm_cs'),msg=d.querySelector('#cm_msg'),yes=d.querySelector('[data-yes]');
+    const courses=m=>{if(m&&m.courses&&m.courses.length){cw.hidden=false;cs.innerHTML=m.courses.slice().sort((a,b)=>a.no-b.no).map(k=>`<label><input type="checkbox" value="${k.no}"><span><b>${k.no}번</b> ${esc(k.name)}${k.shortest?' <span class="tag">최단</span>':''} <span style="color:var(--muted)">· ${k.dist}km · ${tm(k.min)} · ${esc(k.lvl)}</span></span></label>`).join('')}else{cw.hidden=true;cs.innerHTML=''}};
+    const choose=m=>{pick=m;q.value=m.name;ul.hidden=true;courses(m);msg.textContent=''};
+    q.addEventListener('input',()=>{const v=q.value.trim();const ex=S.mountains.find(x=>x.name===v)||null;if(ex!==pick){pick=ex;courses(ex)}
+      const list=v?mts().map(m=>[jmatch(m.name,v),m]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).slice(0,10):[];
+      ul.innerHTML=list.map(m=>`<li data-n="${esc(m.name)}"><span>${esc(m.name)}</span><small>${esc(m.bac)} · ${esc(m.height)}${m.courses.length?' · 코스 '+m.courses.length:''}</small></li>`).join('');ul.hidden=!list.length||(list.length===1&&list[0].name===v);
+      ul.querySelectorAll('li').forEach(li=>li.addEventListener('mousedown',e=>{e.preventDefault();const m=S.mountains.find(x=>x.name===li.dataset.n);if(m)choose(m)}))});
+    d.querySelector('[data-no]').addEventListener('click',()=>d.remove());
+    yes.addEventListener('click',async()=>{const name=q.value.trim();const nos=[...cs.querySelectorAll('input:checked')].map(i=>Number(i.value));
+      if(!name){msg.textContent='새 산행지를 적어 주세요';q.focus();return}if(name===(h.mountain||'')&&!nos.length){msg.textContent='지금과 같은 산이에요';return}
+      yes.disabled=true;msg.textContent='도착지와 유류비를 새로 계산하는 중…';let t='';try{t=await changeMountain(h.id,pick&&pick.name===name?pick:null,name,nos)}catch(e){t='변경 실패: '+(e.message||e)}d.remove();toast(t,5000)});
+    setTimeout(()=>q.focus(),60)}
   function openHike(id){
     const h=S.hikes.find(x=>x.id===id)||{id:'',date:'',time:'',mountain:'',bac:'',meet:'',route:'',dest:'',fuel:'',toll:'',cars:'1',people:'',drivers:'1',extra:'',course:'',hostId:'',attendees:[],destLat:'',destLng:'',meetLat:'',meetLng:'',dist:'',level:'중',gear:'',note:'',status:'open',mtId:'',courseNos:[],kind:'hike',sport:'',title:'',link:'',fee:'',fuel1:'',toll1:''};
     $('#addTitle').innerHTML=id?'산행 편집<small>수정 후 저장을 누르세요</small>':'산행 등록<small>등록한 사람이 주관자가 됩니다</small>';$('#h_submit').textContent=id?'저장':'등록';
     for(const k of HF) $('#h_'+k).value=h[k]||'';
-    curPhotos=(h.photos||[]).slice();renderPhotos();$('#photoWrap').hidden=!canEdit; curCourseNos=h.courseNos||[]; fillOptions(); $("#h_hostId").value=h.hostId||meId; $("#h_hostId").disabled=!isStaff(); syncMt(); const mi=(S.crew.meets||[]).findIndex(m=>m.name===h.meet);$('#h_meetSel').value=mi>=0?String(mi):'';if(mi>=0&&!h.meetLat){$('#h_meetLat').value=S.crew.meets[mi].lat||'';$('#h_meetLng').value=S.crew.meets[mi].lng||''} routeBtns(); $('#formErr').hidden=true; renderAtt(h.attendees); sug.hidden=true;
+    curPhotos=(h.photos||[]).slice();renderPhotos();$('#photoWrap').hidden=!canEdit; curCourseNos=h.courseNos||[]; curStops=(h.stops||[]).map(s=>({...s}));curLegs=(h.legs||[]).slice();$('#stopIn').value='';renderStops(); fillOptions(); $("#h_hostId").value=h.hostId||meId; $("#h_hostId").disabled=!isStaff(); syncMt(); const mi=(S.crew.meets||[]).findIndex(m=>m.name===h.meet);$('#h_meetSel').value=mi>=0?String(mi):'';if(mi>=0&&!h.meetLat){$('#h_meetLat').value=S.crew.meets[mi].lat||'';$('#h_meetLng').value=S.crew.meets[mi].lng||''} routeBtns(); $('#formErr').hidden=true; renderAtt(h.attendees); sug.hidden=true;
     $('#gearHint').textContent=seasonOf(h.date)?`· ${seasonKo[seasonOf(h.date)]} 기준 자동 제안`:''; previewCost();
     $('#h_delete').hidden=!(id&&mayDelete(h)); $('#h_delete').textContent='삭제'; $('#navLine').textContent=''; applyKind(h.kind||'hike'); hs.hidden=false;
   }
   ['h_fuel1','h_toll1'].forEach(id=>$('#'+id).addEventListener('input',previewCost));
   function previewCost(){const f1=Number($('#h_fuel1').value)||0,t1=Number($('#h_toll1').value)||0;const car=(f1+t1)*2;
     $('#costPreview').className='cost big';$('#costPreview').innerHTML=car?`<b>차 1대 왕복 ${won(car)}</b><small>편도 유류비 ${won(f1)} + 편도 통행료 ${won(t1)} → ×2. 예: 4명 참석·운전자 1명이면 1인 ${won(Math.ceil(car/3/1000)*1000)}</small>`:`<b style="font-size:15px;color:var(--muted)">편도 유류비·통행료를 넣어 주세요</b><small>자동 계산 버튼을 누르면 채워져요</small>`}
-  $('#h_mountain').addEventListener('input',()=>{curCourseNos=[...document.querySelectorAll('#courseSel input:checked')].map(i=>Number(i.value));syncMt();showSug()});
+  $('#h_mountain').addEventListener('input',()=>{curCourseNos=[...document.querySelectorAll('#courseSel input:checked')].map(i=>Number(i.value));syncMt(true);showSug()});
   $('#h_cancel').addEventListener('click',()=>{hs.hidden=true});
   $('#h_delete').addEventListener('click',()=>{const id=$('#h_id').value;if($('#h_delete').textContent!=='정말 삭제'){$('#h_delete').textContent='정말 삭제';return}
     S.hikes=S.hikes.filter(x=>x.id!==id);hs.hidden=true;save()});
   $('#hikeForm').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'){e.preventDefault()}});
   $('#hikeForm').addEventListener('submit',e=>e.preventDefault());
-  $('#h_submit').addEventListener('click',e=>{e.preventDefault();
+  $('#h_submit').addEventListener('click',e=>{e.preventDefault();let mtChanged=null;
     const err=$('#formErr');err.hidden=true;
     const kind=$('#h_kind').value||'hike';
     if(!$('#h_date').value){err.textContent='날짜를 골라 주세요';err.hidden=false;$('#h_date').focus();return}
@@ -1718,10 +1802,15 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
     const h={};for(const k of HF) h[k]=$('#h_'+k).value.trim();h.acct=(h.acct||'').replace(/[^0-9]/g,'');
     if(kind==='hike'&&!h.drivers)h.drivers='1';
     if(kind!=='hike'){for(const k of ['mtId','mountain','bac','route','dest','fuel','toll','course','dist','level','gear','destLat','destLng'])h[k]='';h.cars='';h.drivers=''}
-    h.courseNos=kind==='hike'?[...document.querySelectorAll('#courseSel input:checked')].map(i=>Number(i.value)):[];
+    h.courseNos=kind==='hike'?[...document.querySelectorAll('#courseSel input:checked')].map(i=>Number(i.value)):[];h.stops=kind==='hike'?curStops.map(s=>({...s})):[];h.legs=kind==='hike'?curLegs.slice():[];
     h.attendees=[...document.querySelectorAll('#attSel input:checked')].map(i=>i.value);h.photos=curPhotos.slice();if(!isStaff())h.hostId=h.id?(S.hikes.find(x=>x.id===h.id)||{}).hostId||meId:meId;h.hostName=(memById(h.hostId)||{}).name||'';
-    if(!h.id){h.id='h'+Date.now().toString(36);S.hikes.push(h)}else{const i=S.hikes.findIndex(x=>x.id===h.id);if(i>=0){for(const k of ['recs','solo'])if(S.hikes[i][k]!==undefined)h[k]=S.hikes[i][k];S.hikes[i]=h}else S.hikes.push(h)}
-    hs.hidden=true;$('#h_id').value='';save()});
+    if(!h.id){h.id='h'+Date.now().toString(36);S.hikes.push(h)}else{const i=S.hikes.findIndex(x=>x.id===h.id);if(i>=0){const prev=S.hikes[i];for(const k of ['recs','solo','board','mtHist'])if(prev[k]!==undefined)h[k]=prev[k];
+      // 편집 저장은 참석 명단을 건드리지 않음(폼을 연 뒤 참석·취소한 사람도 그대로)
+      h.attendees=(prev.attendees||[]).slice();if(h.attendees.length)h.people=String(h.attendees.length);
+      if(h.board){const ids=new Set(h.stops.map(s=>s.id));h.board=Object.fromEntries(Object.entries(h.board).filter(([u,sid])=>ids.has(sid)))}
+      if(kindOf(prev)==='hike'&&kind==='hike'&&prev.mountain&&prev.mountain!==h.mountain){h.mtHist=(h.mtHist||[]).concat({from:prev.mountain,to:h.mountain,at:new Date().toISOString(),by:meId}).slice(-10);mtChanged={h,from:prev.mountain}}
+      S.hikes[i]=h}else S.hikes.push(h)}
+    hs.hidden=true;$('#h_id').value='';const done=save();if(mtChanged)done.then(()=>notifyMtChange(mtChanged.h,mtChanged.from))});
   $('#h_cancel').addEventListener('click',()=>{$('#h_id').value=''});
 
 

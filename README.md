@@ -26,6 +26,8 @@
 ## 데이터 구조 (Firestore)
 - `meta/crew` — 크루 정보, `ownerUid`(개설자)
 - `hikes/{id}` — 산행 일정 (attendees: 회원 uid 배열, food: 하산 맛집 한 줄, recs: {uid: {up, down, lvl, park, at}} 참석자가 남기는 실측 기록 — 등산/하산 분, 체감 난이도, 실제 주차한 곳)
+  - 경유지(v2.5.0): stops [{id, name, lat, lng, addr}] 가는 순서대로, board {uid: 경유지 id} 중간 탑승·하차 위치(없으면 모임 장소), legs 편도 구간별 km(모임 장소→경유지…→도착지). 경유지 탑승자가 있으면 유류비·통행료를 각자 탄 거리(왕복) 비율로 나눔, 운전자는 모임 장소 출발로 봄
+  - 산행지 변경 기록: mtHist [{from, to, at, by}] (최근 10건). 산행지만 바꿔도 참석자·운전자 수·개인 이동·경유지는 유지
 - `members/{uid}` — 크루원 (role: owner/staff/member, status: pending/active/rest/out)
 - `pins/{uid}` — 4자리 비밀번호 보관 (개설자만 열람)
 - `mtx/{mtId}` — 산 도감 덧붙임(크루 메모, 직접 추가한 코스)
