@@ -3,7 +3,7 @@
 // 그 밖의 크루는 crews/{크루ID}/… 아래에 같은 구조로 저장합니다.
 import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updatePassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
-import { getFirestore, collection, doc, onSnapshot, getDoc, setDoc, updateDoc, deleteDoc, writeBatch, query, where, deleteField } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+import { getFirestore, collection, doc, onSnapshot, getDoc, getDocsFromServer, setDoc, updateDoc, deleteDoc, writeBatch, query, where, deleteField } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
 export function create(cfg,cid,rootCid){
   const app=initializeApp(cfg);
@@ -32,6 +32,8 @@ export function create(cfg,cid,rootCid){
     listenRange(c,field,from,to,cb,err){return onSnapshot(query(col(c),where(field,'>=',from),where(field,'<',to)),s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>err&&err(e))},
     deleteField(){return deleteField()},
     listenCol(c,cb,err){return onSnapshot(col(c),s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>err&&err(e))},
+    // 컬렉션 전체를 서버에서 한 번 읽기(백업용). 문서 내용(d)을 그대로 돌려준다
+    async list(c){const s=await getDocsFromServer(col(c));return s.docs.map(d=>({id:d.id,d:d.data()}))},
     async get(path){const s=await getDoc(ref(path));return s.exists()?{id:s.id,...s.data()}:null},
     // 다른 크루의 문서 읽기(크루 ID가 비어 있는지 확인할 때)
     async getAt(c,path){const [cc,id]=path.split('/');const s=await getDoc(doc(db,...preOf(c),cc,id));return s.exists()?{id:s.id,...s.data()}:null},

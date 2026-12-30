@@ -3,7 +3,7 @@
 <meta name="theme-color" content="#1f5a3c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="하마크루">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<script src="firebase-config.js?v=2.7.0"></script>
+<script src="firebase-config.js?v=2.8.0"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Black+Han+Sans&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style> .leaflet-pane, .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-tile-container, .leaflet-pane > svg, .leaflet-pane > canvas, .leaflet-zoom-box, .leaflet-image-layer, .leaflet-layer { position: absolute; left: 0; top: 0; } .leaflet-container { overflow: hidden; } .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow { -webkit-user-select: none; -moz-user-select: none; user-select: none; -webkit-user-drag: none; } .leaflet-tile::selection { background: transparent; } .leaflet-safari .leaflet-tile { image-rendering: -webkit-optimize-contrast; } .leaflet-safari .leaflet-tile-container { width: 1600px; height: 1600px; -webkit-transform-origin: 0 0; } .leaflet-marker-icon, .leaflet-marker-shadow { display: block; } .leaflet-container .leaflet-overlay-pane svg { max-width: none !important; max-height: none !important; } .leaflet-container .leaflet-marker-pane img, .leaflet-container .leaflet-shadow-pane img, .leaflet-container .leaflet-tile-pane img, .leaflet-container img.leaflet-image-layer, .leaflet-container .leaflet-tile { max-width: none !important; max-height: none !important; width: auto; padding: 0; } .leaflet-container img.leaflet-tile { mix-blend-mode: plus-lighter; } .leaflet-container.leaflet-touch-zoom { -ms-touch-action: pan-x pan-y; touch-action: pan-x pan-y; } .leaflet-container.leaflet-touch-drag { -ms-touch-action: pinch-zoom; touch-action: none; touch-action: pinch-zoom; } .leaflet-container.leaflet-touch-drag.leaflet-touch-zoom { -ms-touch-action: none; touch-action: none; } .leaflet-container { -webkit-tap-highlight-color: transparent; } .leaflet-container a { -webkit-tap-highlight-color: rgba(51, 181, 229, 0.4); } .leaflet-tile { filter: inherit; visibility: hidden; } .leaflet-tile-loaded { visibility: inherit; } .leaflet-zoom-box { width: 0; height: 0; -moz-box-sizing: border-box; box-sizing: border-box; z-index: 800; } .leaflet-overlay-pane svg { -moz-user-select: none; } .leaflet-pane { z-index: 400; } .leaflet-tile-pane { z-index: 200; } .leaflet-overlay-pane { z-index: 400; } .leaflet-shadow-pane { z-index: 500; } .leaflet-marker-pane { z-index: 600; } .leaflet-tooltip-pane { z-index: 650; } .leaflet-popup-pane { z-index: 700; } .leaflet-map-pane canvas { z-index: 100; } .leaflet-map-pane svg { z-index: 200; } .leaflet-vml-shape { width: 1px; height: 1px; } .lvml { behavior: url(#default#VML); display: inline-block; position: absolute; } .leaflet-control { position: relative; z-index: 800; pointer-events: visiblePainted; pointer-events: auto; } .leaflet-top, .leaflet-bottom { position: absolute; z-index: 1000; pointer-events: none; } .leaflet-top { top: 0; } .leaflet-right { right: 0; } .leaflet-bottom { bottom: 0; } .leaflet-left { left: 0; } .leaflet-control { float: left; clear: both; } .leaflet-right .leaflet-control { float: right; } .leaflet-top .leaflet-control { margin-top: 10px; } .leaflet-bottom .leaflet-control { margin-bottom: 10px; } .leaflet-left .leaflet-control { margin-left: 10px; } .leaflet-right .leaflet-control { margin-right: 10px; } .leaflet-fade-anim .leaflet-popup { opacity: 0; -webkit-transition: opacity 0.2s linear; -moz-transition: opacity 0.2s linear; transition: opacity 0.2s linear; } .leaflet-fade-anim .leaflet-map-pane .leaflet-popup { opacity: 1; } .leaflet-zoom-animated { -webkit-transform-origin: 0 0; -ms-transform-origin: 0 0; transform-origin: 0 0; } svg.leaflet-zoom-animated { will-change: transform; } .leaflet-zoom-anim .leaflet-zoom-animated { -webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1); -moz-transition: -moz-transform 0.25s cubic-bezier(0,0,0.25,1); transition: transform 0.25s cubic-bezier(0,0,0.25,1); } .leaflet-zoom-anim .leaflet-tile, .leaflet-pan-anim .leaflet-tile { -webkit-transition: none; -moz-transition: none; transition: none; } .leaflet-zoom-anim .leaflet-zoom-hide { visibility: hidden; } .leaflet-interactive { cursor: pointer; } .leaflet-grab { cursor: -webkit-grab; cursor: -moz-grab; cursor: grab; } .leaflet-crosshair, .leaflet-crosshair .leaflet-interactive { cursor: crosshair; } .leaflet-popup-pane, .leaflet-control { cursor: auto; } .leaflet-dragging .leaflet-grab, .leaflet-dragging .leaflet-grab .leaflet-interactive, .leaflet-dragging .leaflet-marker-draggable { cursor: move; cursor: -webkit-grabbing; cursor: -moz-grabbing; cursor: grabbing; } .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-image-layer, .leaflet-pane > svg path, .leaflet-tile-container { pointer-events: none; } .leaflet-marker-icon.leaflet-interactive, .leaflet-image-layer.leaflet-interactive, .leaflet-pane > svg path.leaflet-interactive, svg.leaflet-image-layer.leaflet-interactive path { pointer-events: visiblePainted; pointer-events: auto; } .leaflet-container { background: #ddd; outline-offset: 1px; } .leaflet-container a { color: #0078A8; } .leaflet-zoom-box { border: 2px dotted #38f; background: rgba(255,255,255,0.5); } .leaflet-container { font-family: "Helvetica Neue", Arial, Helvetica, sans-serif; font-size: 12px; font-size: 0.75rem; line-height: 1.5; } .leaflet-bar { box-shadow: 0 1px 5px rgba(0,0,0,0.65); border-radius: 4px; } .leaflet-bar a { background-color: #fff; border-bottom: 1px solid #ccc; width: 26px; height: 26px; line-height: 26px; display: block; text-align: center; text-decoration: none; color: black; } .leaflet-bar a, .leaflet-control-layers-toggle { background-position: 50% 50%; background-repeat: no-repeat; display: block; } .leaflet-bar a:hover, .leaflet-bar a:focus { background-color: #f4f4f4; } .leaflet-bar a:first-child { border-top-left-radius: 4px; border-top-right-radius: 4px; } .leaflet-bar a:last-child { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; border-bottom: none; } .leaflet-bar a.leaflet-disabled { cursor: default; background-color: #f4f4f4; color: #bbb; } .leaflet-touch .leaflet-bar a { width: 30px; height: 30px; line-height: 30px; } .leaflet-touch .leaflet-bar a:first-child { border-top-left-radius: 2px; border-top-right-radius: 2px; } .leaflet-touch .leaflet-bar a:last-child { border-bottom-left-radius: 2px; border-bottom-right-radius: 2px; } .leaflet-control-zoom-in, .leaflet-control-zoom-out { font: bold 18px 'Lucida Console', Monaco, monospace; text-indent: 1px; } .leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out { font-size: 22px; } .leaflet-control-layers { box-shadow: 0 1px 5px rgba(0,0,0,0.4); background: #fff; border-radius: 5px; } .leaflet-control-layers-toggle { background-image: url(images/layers.png); width: 36px; height: 36px; } .leaflet-retina .leaflet-control-layers-toggle { background-image: url(images/layers-2x.png); background-size: 26px 26px; } .leaflet-touch .leaflet-control-layers-toggle { width: 44px; height: 44px; } .leaflet-control-layers .leaflet-control-layers-list, .leaflet-control-layers-expanded .leaflet-control-layers-toggle { display: none; } .leaflet-control-layers-expanded .leaflet-control-layers-list { display: block; position: relative; } .leaflet-control-layers-expanded { padding: 6px 10px 6px 6px; color: #333; background: #fff; } .leaflet-control-layers-scrollbar { overflow-y: scroll; overflow-x: hidden; padding-right: 5px; } .leaflet-control-layers-selector { margin-top: 2px; position: relative; top: 1px; } .leaflet-control-layers label { display: block; font-size: 13px; font-size: 1.08333em; } .leaflet-control-layers-separator { height: 0; border-top: 1px solid #ddd; margin: 5px -10px 5px -6px; } .leaflet-default-icon-path { background-image: url(images/marker-icon.png); } .leaflet-container .leaflet-control-attribution { background: #fff; background: rgba(255, 255, 255, 0.8); margin: 0; } .leaflet-control-attribution, .leaflet-control-scale-line { padding: 0 5px; color: #333; line-height: 1.4; } .leaflet-control-attribution a { text-decoration: none; } .leaflet-control-attribution a:hover, .leaflet-control-attribution a:focus { text-decoration: underline; } .leaflet-attribution-flag { display: inline !important; vertical-align: baseline !important; width: 1em; height: 0.6669em; } .leaflet-left .leaflet-control-scale { margin-left: 5px; } .leaflet-bottom .leaflet-control-scale { margin-bottom: 5px; } .leaflet-control-scale-line { border: 2px solid #777; border-top: none; line-height: 1.1; padding: 2px 5px 1px; white-space: nowrap; -moz-box-sizing: border-box; box-sizing: border-box; background: rgba(255, 255, 255, 0.8); text-shadow: 1px 1px #fff; } .leaflet-control-scale-line:not(:first-child) { border-top: 2px solid #777; border-bottom: none; margin-top: -2px; } .leaflet-control-scale-line:not(:first-child):not(:last-child) { border-bottom: 2px solid #777; } .leaflet-touch .leaflet-control-attribution, .leaflet-touch .leaflet-control-layers, .leaflet-touch .leaflet-bar { box-shadow: none; } .leaflet-touch .leaflet-control-layers, .leaflet-touch .leaflet-bar { border: 2px solid rgba(0,0,0,0.2); background-clip: padding-box; } .leaflet-popup { position: absolute; text-align: center; margin-bottom: 20px; } .leaflet-popup-content-wrapper { padding: 1px; text-align: left; border-radius: 12px; } .leaflet-popup-content { margin: 13px 24px 13px 20px; line-height: 1.3; font-size: 13px; font-size: 1.08333em; min-height: 1px; } .leaflet-popup-content p { margin: 17px 0; margin: 1.3em 0; } .leaflet-popup-tip-container { width: 40px; height: 20px; position: absolute; left: 50%; margin-top: -1px; margin-left: -20px; overflow: hidden; pointer-events: none; } .leaflet-popup-tip { width: 17px; height: 17px; padding: 1px; margin: -10px auto 0; pointer-events: auto; -webkit-transform: rotate(45deg); -moz-transform: rotate(45deg); -ms-transform: rotate(45deg); transform: rotate(45deg); } .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: white; color: #333; box-shadow: 0 3px 14px rgba(0,0,0,0.4); } .leaflet-container a.leaflet-popup-close-button { position: absolute; top: 0; right: 0; border: none; text-align: center; width: 24px; height: 24px; font: 16px/24px Tahoma, Verdana, sans-serif; color: #757575; text-decoration: none; background: transparent; } .leaflet-container a.leaflet-popup-close-button:hover, .leaflet-container a.leaflet-popup-close-button:focus { color: #585858; } .leaflet-popup-scrolled { overflow: auto; } .leaflet-oldie .leaflet-popup-content-wrapper { -ms-zoom: 1; } .leaflet-oldie .leaflet-popup-tip { width: 24px; margin: 0 auto; -ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)"; filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678); } .leaflet-oldie .leaflet-control-zoom, .leaflet-oldie .leaflet-control-layers, .leaflet-oldie .leaflet-popup-content-wrapper, .leaflet-oldie .leaflet-popup-tip { border: 1px solid #999; } .leaflet-div-icon { background: #fff; border: 1px solid #666; } .leaflet-tooltip { position: absolute; padding: 6px; background-color: #fff; border: 1px solid #fff; border-radius: 3px; color: #222; white-space: nowrap; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; pointer-events: none; box-shadow: 0 1px 3px rgba(0,0,0,0.4); } .leaflet-tooltip.leaflet-interactive { cursor: pointer; pointer-events: auto; } .leaflet-tooltip-top:before, .leaflet-tooltip-bottom:before, .leaflet-tooltip-left:before, .leaflet-tooltip-right:before { position: absolute; pointer-events: none; border: 6px solid transparent; background: transparent; content: ""; } .leaflet-tooltip-bottom { margin-top: 6px; } .leaflet-tooltip-top { margin-top: -6px; } .leaflet-tooltip-bottom:before, .leaflet-tooltip-top:before { left: 50%; margin-left: -6px; } .leaflet-tooltip-top:before { bottom: 0; margin-bottom: -12px; border-top-color: #fff; } .leaflet-tooltip-bottom:before { top: 0; margin-top: -12px; margin-left: -6px; border-bottom-color: #fff; } .leaflet-tooltip-left { margin-left: -6px; } .leaflet-tooltip-right { margin-left: 6px; } .leaflet-tooltip-left:before, .leaflet-tooltip-right:before { top: 50%; margin-top: -6px; } .leaflet-tooltip-left:before { right: 0; margin-right: -12px; border-left-color: #fff; } .leaflet-tooltip-right:before { left: 0; margin-left: -12px; border-right-color: #fff; } @media print { .leaflet-control { -webkit-print-color-adjust: exact; print-color-adjust: exact; } } </style>
@@ -408,6 +408,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-top:8px;line-
       <div id="memTools" hidden style="margin-bottom:10px">
         <select id="meSel" hidden><option value=""></option></select>
         <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:nowrap"><button class="btn sm ghost fg" id="btnPresets" type="button" hidden style="flex:1;min-width:0;padding:8px 4px;white-space:nowrap">장소 관리</button><button class="btn sm ghost fg" id="btnNickFree" type="button" hidden style="flex:1;min-width:0;padding:8px 4px;white-space:nowrap">탈퇴자 관리</button><button class="btn sm ghost fg" id="btnCrew" type="button" style="flex:1;min-width:0;padding:8px 4px;white-space:nowrap">크루 정보</button><button class="btn sm ghost fg" id="btnLog" type="button" hidden style="flex:1;min-width:0;padding:8px 4px;white-space:nowrap">활동 로그</button></div>
+        <div id="bkWrap" hidden style="margin-top:6px"><button class="btn sm ghost fg" id="btnBackup" type="button" style="width:100%">비밀번호 보관·자료 백업</button><p class="note" id="bkLine" style="margin-top:6px"></p></div>
       </div>
       <section><h2>참여 순위 <label class="sortwrap rankwrap" style="padding-left:8px;text-transform:none;letter-spacing:0"><select id="rankKind"><option value="hike">등산</option><option value="sport">운동</option><option value="social">친목</option></select></label></h2><p class="note" id="rankNote" style="margin:-4px 0 8px"></p><div class="mtlist" id="ranklist"></div></section>
       <section style="margin-top:16px" id="pendingSec" hidden><h2>가입 승인 대기</h2><div class="mtlist" id="pendlist"></div></section>
@@ -672,7 +673,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-top:8px;line-
       <div class="f"><label for="u_join">가입일</label><input id="u_join" type="date"></div>
     </div>
     <div class="f" style="margin-top:10px" id="u_loginWrap" hidden><label for="u_login">접속 횟수 (개설자 보정용)</label><input id="u_login" inputmode="numeric" maxlength="6" autocomplete="off"><p class="note">잘못 초기화됐을 때만 고쳐 주세요. 비워 두면 그대로 유지돼요.</p></div>
-    <div class="f" style="margin-top:10px" id="u_pinWrap"><label for="u_pin" id="u_pinLabel">비밀번호 4자리</label><input id="u_pin" inputmode="numeric" maxlength="4" autocomplete="off"><p class="note" id="u_pinNote"></p></div>
+    <div class="f" style="margin-top:10px" id="u_pinWrap"><label for="u_pin" id="u_pinLabel">비밀번호 4자리</label><input id="u_pin" inputmode="numeric" maxlength="4" autocomplete="off"><p class="note" id="u_pinNote"></p><div id="u_lock" hidden style="display:flex;gap:6px;margin-top:6px"><input id="u_pass" type="password" placeholder="관리 암호" aria-label="관리 암호" autocomplete="off" style="flex:1;min-width:0"><button class="btn sm primary" type="button" id="u_open">열기</button></div></div>
     <div class="f" style="margin-top:10px"><label for="u_status">상태</label><select id="u_status"><option value="pending">가입 대기</option><option value="active">활동</option><option value="rest">휴식</option><option value="out">탈퇴(강퇴)</option></select></div>
     <input type="hidden" id="u_car">
     <div class="f" style="margin-top:10px"><label for="u_memo">메모</label><textarea id="u_memo"></textarea></div>
@@ -773,6 +774,33 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-top:8px;line-
   <div id="sum_body"></div>
 </div></div>
 
+<!-- 비밀번호 보관·자료 백업 (개설자) -->
+<div class="sheet" id="bkSheet" hidden><div>
+  <h3><span>비밀번호 보관·자료 백업</span><button class="x" type="button" id="bk_close" aria-label="닫기">×</button></h3>
+  <div id="bk_setup" class="formcard" hidden>
+    <b style="font-size:15px">관리 암호 정하기</b>
+    <p class="note" style="margin:6px 0 10px">회원 비밀번호와 백업 파일을 잠그는 암호예요. 로그인 비밀번호와 다르게 정해 주세요. 어디에도 저장되지 않아서, 잊으면 개설자를 포함해 아무도 되찾을 수 없어요.</p>
+    <div class="f"><label for="bk_p1">관리 암호 (8글자 이상)</label><input id="bk_p1" type="password" autocomplete="new-password"></div>
+    <div class="f" style="margin-top:10px"><label for="bk_p2">한 번 더</label><input id="bk_p2" type="password" autocomplete="new-password"></div>
+    <div class="f" style="margin-top:10px"><label for="bk_hint">나만 아는 힌트 (선택, 암호를 그대로 적지 마세요)</label><input id="bk_hint" maxlength="60" autocomplete="off"></div>
+    <div class="f" id="bk_oldWrap" style="margin-top:10px" hidden><label for="bk_old">지금 관리 암호</label><input id="bk_old" type="password" autocomplete="off"></div>
+    <button class="btn primary" type="button" id="bk_set" style="margin-top:12px">정하기</button>
+  </div>
+  <div id="bk_main" hidden>
+    <div class="box"><b>백업</b><p class="note" id="bk_last" style="margin:4px 0 10px"></p>
+      <button class="btn primary" type="button" id="bk_make" style="width:100%">백업 파일 만들기</button>
+      <div id="bk_out" hidden style="display:none;gap:8px;margin-top:8px"><button class="btn sm ghost fg" type="button" id="bk_save" style="flex:1">이 기기에 저장</button><button class="btn sm ghost fg" type="button" id="bk_share" style="flex:1">다른 앱으로 보내기</button></div>
+      <p class="note" style="margin-top:8px">일정, 크루원, 채팅, 사진, 기록이 잠긴 파일 하나에 들어가요. 파일은 드라이브처럼 본인만 보는 곳에 두세요.</p></div>
+    <div class="box" style="margin-top:10px"><b>되살리기</b><p class="note" style="margin:4px 0 10px">파일을 열면 없어지거나 달라진 자료를 먼저 보여 드려요. 고른 것만 되살려요.</p>
+      <input id="bk_file" type="file" accept=".txt,text/plain" aria-label="백업 파일 고르기" style="width:100%">
+      <div id="bk_fopen" hidden style="display:none;gap:6px;margin-top:8px"><input id="bk_fpass" type="password" placeholder="관리 암호" aria-label="백업 파일의 관리 암호" autocomplete="off" style="flex:1;min-width:0"><button class="btn sm primary" type="button" id="bk_fgo">열기</button></div>
+      <p class="note" id="bk_fhint" style="margin-top:6px"></p>
+      <div id="bk_plan"></div></div>
+    <div class="linkrow" style="margin-top:12px"><button class="btn sm ghost fg" type="button" id="bk_chg">관리 암호 바꾸기</button><button class="btn sm ghost fg" type="button" id="bk_lost">관리 암호를 잊었어요</button></div>
+  </div>
+  <p class="note" id="bk_msg" role="status"></p>
+</div></div>
+
 <!-- 메모 편집 (운영자) -->
 <div class="sheet" id="memoSheet" hidden><div>
   <h3><span id="memoTitle">메모</span><button class="x" type="button" id="m_cancel" aria-label="닫기">×</button></h3>
@@ -792,7 +820,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-top:8px;line-
 <div class="sheet phview" id="phView" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden><figure class="pvbox" id="pv_box"><img id="pv_img" alt="크게 본 사진" draggable="false"></figure><p class="pvtop"><span id="pv_who"></span><button type="button" id="pv_close" aria-label="닫기">×</button></p><p class="pvmsg" id="pv_msg" hidden></p></div>
 
 <script type="module">
-import {create as fbCreate} from './fb.js?v=2.0.1';
+import {create as fbCreate} from './fb.js?v=2.8.0';
+import {createVault,PASS_MIN} from './vault.js?v=2.8.0';
 (function(){
   const $=s=>document.querySelector(s);
   const S={crew:{},hikes:[],mountains:[],members:[]};
@@ -806,7 +835,8 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
   const CID_BAD=!IS_ROOT&&!CID_OK(CID);
   const crewUrl=id=>location.origin+location.pathname+(ROOT_CID&&id===ROOT_CID?'':'?c='+encodeURIComponent(id));
   const FB=fbCreate(window.HMC_FIREBASE||{},CID,ROOT_CID);
-  let BASE={}, remote={crew:null,hikes:{},members:{},mtx:{}}, PINS={}, crewLoaded=false, mtLoaded=false;
+  const VT=createVault(FB);
+  let BASE={}, remote={crew:null,hikes:{},members:{},mtx:{}}, PINS={}, PENC={}, crewLoaded=false, mtLoaded=false;
   const sj=o=>JSON.stringify(o,(k,v)=>(v&&typeof v==='object'&&!Array.isArray(v))?Object.keys(v).sort().reduce((a,x)=>{if(v[x]!==undefined)a[x]=v[x];return a},{}):v);
   const normKey=n=>String(n||'').replace(/\s/g,'').toLowerCase();
   const hex=t=>[...new TextEncoder().encode(t)].map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -1477,7 +1507,7 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
     if(!n||!v){msg.textContent='닉네임과 비밀번호를 모두 넣어 주세요';return}
     const key=normKey(n);$('#gateBtn').disabled=true;
     try{localStorage.setItem('hmc_login_at',String(Date.now()))}catch(e){}
-    welcomeNick=n;try{await FB.signIn(await emailOf(key),pwOf(key,v));msg.textContent='';$('#gateCode').value=''}
+    welcomeNick=n;try{const su=await FB.signIn(await emailOf(key),pwOf(key,v));keepPinOnce(su,v);msg.textContent='';$('#gateCode').value=''}
     catch(e){welcomeNick='';msg.textContent=authMsg(e);try{localStorage.removeItem('hmc_login_at')}catch(x){}}finally{$('#gateBtn').disabled=false}});
   $('#gateCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#gateBtn').click()}});
   $('#gateBtn2').addEventListener('click',()=>{$('#gateNick').value=$('#gateNick2').value;$('#gateCode').value=$('#gateCode2').value;$('#gateBtn').click()});
@@ -1516,8 +1546,8 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
     root.querySelectorAll('[data-kick]').forEach(b=>b.addEventListener('click',()=>{if(b.textContent!=='정말 강퇴'){b.textContent='정말 강퇴';setTimeout(()=>{if(b.isConnected)b.textContent='강퇴'},4000);return}const m=memById(b.dataset.kick);if(!m||m.role==='owner')return;if(!ownerLevel()&&m.role!=='member'){toast('운영진은 일반 회원만 강퇴할 수 있어요');return}m.status='out';m.outAt=todayISO();save();$('#memViewSheet').hidden=true;toast(`${m.name}님을 강퇴 처리했어요`)}));
     root.querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',()=>{const m=memById(b.dataset.approve);m.status='active';if(!m.join)m.join=new Date().toISOString().slice(0,10);save();$('#memViewSheet').hidden=true;toast(`${m.name}님 가입을 승인했어요`)}));
     root.querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click',()=>{if(b.textContent!=='정말 거절'){b.textContent='정말 거절';return}S.members=S.members.filter(x=>x.id!==b.dataset.reject);save();$('#memViewSheet').hidden=true}));
-    $('#memAddWrap').hidden=!(canEdit&&isStaff());$('#btnPresets').hidden=!ownerLevel();$('#btnNickFree').hidden=!ownerLevel();$('#btnLog').hidden=!(canEdit&&isOwner);
-    root.querySelectorAll('[data-mem]').forEach(b=>b.addEventListener('click',()=>openMem(b.dataset.mem)))}
+    $('#memAddWrap').hidden=!(canEdit&&isStaff());$('#btnPresets').hidden=!ownerLevel();$('#btnNickFree').hidden=!ownerLevel();$('#btnLog').hidden=!(canEdit&&isOwner);$('#bkWrap').hidden=!(canEdit&&isOwner);bkLine();
+    root.querySelectorAll('[data-mem]').forEach(b=>b.addEventListener('click',()=>{openMem(b.dataset.mem);$('#memViewSheet').hidden=true}))}
   let planCtx=null;
   function askPlan(m,no){planCtx={m,no};const k=no?m.courses.find(x=>x.no===no):null;
     $('#plan_body').innerHTML=`<div style="font-size:17px;font-weight:700">${esc(m.name)} ${bacTag(m.bac)}</div>${k?`<div style="margin-top:6px"><b>${k.no}번 ${esc(k.name)}</b><div class="mu" style="color:var(--muted);font-size:13px">${k.dist?k.dist+'km · ':''}${k.min?tm(k.min)+' · ':''}난이도 ${esc(k.lvl||'-')}${k.start?' · 출발 '+esc(k.start):''}</div></div>`:`<div class="mu" style="color:var(--muted);font-size:13px;margin-top:4px">코스는 등록 화면에서 고릅니다</div>`}`;
@@ -1555,10 +1585,13 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
   const us=$('#memSheet');
   function openMem(id){const r=$('#u_role');r.disabled=!ownerLevel();const m=S.members.find(x=>x.id===id)||{id:'',name:'',role:'member',join:new Date().toISOString().slice(0,10),status:'active',car:'',memo:'',birth:'',gender:'',region:''};
     $('#memSheetTitle').textContent=id?'회원 편집':'회원 추가 (운영진이 직접 등록)';$('#u_id').value=m.id;$('#u_name').value=m.name;$('#u_name').readOnly=!!id&&!ownerLevel();$('#u_role').value=m.role;$('#u_join').value=m.join;$('#u_status').value=m.status;$('#u_car').value=m.car||'';$('#u_memo').value=m.memo||'';$('#u_birth').value=m.birth||'';$('#u_gender').value=m.gender||'';$('#u_region').value=m.region||'';$('#u_nickMsg').textContent=id&&ownerLevel()?'닉네임을 바꾸면 그 회원은 새 닉네임으로 로그인해요(참여 기록·비밀번호 유지)':'';$('#u_nickMsg').style.color='var(--muted)';
-    $('#u_loginWrap').hidden=!(id&&ownerLevel());$('#u_login').value=id?String(Number(m.loginCount)||0):'';$('#u_pinWrap').hidden=!!id&&!ownerLevel();$('#u_pin').value=id?(PINS[id]||''):'';$('#u_pin').readOnly=!!id&&!(ownerLevel()&&PINS[id]);$('#u_pinLabel').textContent=id?(ownerLevel()&&PINS[id]?'비밀번호 4자리 (개설자가 바꿀 수 있어요)':'비밀번호 4자리 (열람만 가능)'):'비밀번호 4자리 (회원에게 알려 주세요)';$('#u_pinNote').textContent=id?(ownerLevel()&&PINS[id]?'숫자 4자리를 고쳐서 저장하면 바로 새 비밀번호로 바뀌어요. 회원에게 알려 주세요':'비밀번호 기록이 없어 바꿀 수 없어요'):'';
+    $('#u_loginWrap').hidden=!(id&&ownerLevel());$('#u_login').value=id?String(Number(m.loginCount)||0):'';$('#u_pinWrap').hidden=!!id&&!ownerLevel();$('#u_pin').value=id?(PINS[id]||''):'';$('#u_pin').readOnly=!!id&&!(ownerLevel()&&PINS[id]);$('#u_pinLabel').textContent=id?(ownerLevel()&&PINS[id]?'비밀번호 4자리 (개설자가 바꿀 수 있어요)':'비밀번호 4자리 (열람만 가능)'):'비밀번호 4자리 (회원에게 알려 주세요)';$('#u_pinNote').textContent=id?(ownerLevel()&&PINS[id]?'숫자 4자리를 고쳐서 저장하면 바로 새 비밀번호로 바뀌어요. 회원에게 알려 주세요':PENC[id]?(PENC[id].kv===VT.kv()?'잠겨 있어요. 관리 암호를 넣으면 보고 바꿀 수 있어요':'예전 관리 암호로 잠긴 기록이에요. 이 회원이 다음에 로그인하면 다시 보관돼요'):'보관된 비밀번호가 없어요. 이 회원이 다음에 로그인하면 보관돼요'):'';
+    {const lk=!!(id&&ownerLevel()&&!PINS[id]&&PENC[id]&&PENC[id].kv===VT.kv()&&!VT.unlocked());$('#u_lock').hidden=!lk;$('#u_lock').style.display=lk?'flex':'none';$('#u_pass').value='';$('#u_pin').placeholder=lk?'잠김':'';if(lk)$('#u_pinLabel').textContent='비밀번호 4자리'}
     $('#u_delete').hidden=!id;$('#u_delete').textContent='삭제';us.hidden=false}
   $('#btnMemAdd').addEventListener('click',()=>openMem(''));
   $('#u_cancel').addEventListener('click',()=>us.hidden=true);
+  $('#u_open').addEventListener('click',async()=>{const b=$('#u_open'),v=$('#u_pass').value;if(!v)return;b.disabled=true;try{await VT.unlock(v);await openPins();openMem($('#u_id').value)}catch(e){toast(e.message||String(e))}finally{b.disabled=false}});
+  $('#u_pass').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#u_open').click()}});
   $('#u_delete').addEventListener('click',()=>{if($('#u_delete').textContent!=='정말 삭제'){$('#u_delete').textContent='정말 삭제';return}const id=$('#u_id').value;if(memById(id)&&memById(id).role==='owner'){toast('개설자는 삭제할 수 없어요');return}const mm=memById(id);if(mm)releaseKey(mm.nameKey||normKey(mm.name));S.members=S.members.filter(x=>x.id!==id);us.hidden=true;save();toast('삭제했어요. 같은 닉네임으로 다시 가입할 수 있어요')});
   $('#u_name').addEventListener('input',()=>{const n=$('#u_name').value.trim(),id=$('#u_id').value;const dup=S.members.some(x=>x.id!==id&&x.name.replace(/\s/g,'').toLowerCase()===n.replace(/\s/g,'').toLowerCase());$('#u_nickMsg').textContent=n&&dup?'이미 사용 중인 닉네임이에요':'';$('#u_nickMsg').style.color='var(--sun)'});
   $('#memForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('#u_name').value.trim(),id=$('#u_id').value;
@@ -1574,17 +1607,79 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
       alias[newKey]={key:cur.key,g:cur.g};if(alias[oldKey])delete alias[oldKey];else{const gen=Object.assign({},S.crew.gen||{});gen[oldKey]=(gen[oldKey]||0)+1;S.crew.gen=gen}S.crew.alias=alias;newName=n}
     if(!id){const pin=$('#u_pin').value.trim();if(!/^\d{4}$/.test(pin)){toast('비밀번호는 숫자 4자리');return}
       const key=normKey(n);try{uid=await FB.createUserSecondary(await emailOf(key),pwOf(key,pin))}catch(err){toast(authMsg(err));return}
-      try{await FB.set('pins/'+uid,{pin})}catch(err){}PINS[uid]=pin}
+      await keepPin(uid,pin);PINS[uid]=pin}
     else if(ownerLevel()&&PINS[id]&&!$('#u_pin').readOnly){const pin=$('#u_pin').value.trim();const oldPin=PINS[id];
       if(pin!==oldPin){if(!/^\d{4}$/.test(pin)){toast('비밀번호는 숫자 4자리');return}
         const key=normKey(newName);const btn=document.querySelector('#memForm button[type=submit]');if(btn)btn.disabled=true;
-        try{await FB.changePasswordSecondary(await emailOf(key),pwOf(key,oldPin),pwOf(key,pin));await FB.set('pins/'+id,{pin});PINS[id]=pin;toast(`${prev?prev.name:n}님 비밀번호를 ${pin}(으)로 바꿨어요. 회원에게 알려 주세요`,4000)}
+        try{await FB.changePasswordSecondary(await emailOf(key),pwOf(key,oldPin),pwOf(key,pin));PINS[id]=pin;const kept=await keepPin(id,pin);toast(`${prev?prev.name:n}님 비밀번호를 ${pin}(으)로 바꿨어요. 회원에게 알려 주세요${kept?'':' (보관은 실패했어요)'}`,4000)}
         catch(err){toast('비밀번호 변경 실패: '+authMsg(err));S.crew.alias=snap.alias;S.crew.gen=snap.gen;if(btn)btn.disabled=false;return}
         if(btn)btn.disabled=false}}
     // 기존 문서의 다른 필드(회칙 확인·접속 기록·탈퇴일 등)는 그대로 두고 편집한 값만 덮어쓴다
     const lc=$('#u_login').value.trim();const fixLogin=id&&ownerLevel()&&/^\d+$/.test(lc)&&Number(lc)!==(Number(prev&&prev.loginCount)||0);
     const m={...(prev||{}),...(fixLogin?{loginCount:Number(lc),_keep:['loginCount']}:{}),id:uid,name:newName,nameKey:normKey(newName),role,join:$('#u_join').value,status:$('#u_status').value,car:$('#u_car').value.trim(),memo:$('#u_memo').value.trim(),birth:$('#u_birth').value.trim(),gender:$('#u_gender').value,region:$('#u_region').value.trim(),staffSince:role==='staff'?((prev&&prev.staffSince)||new Date().toISOString().slice(0,10)):''};
     const i=S.members.findIndex(x=>x.id===m.id);if(i>=0)S.members[i]=m;else S.members.push(m);us.hidden=true;save()});
+
+  // ---------- 비밀번호 잠금 보관 · 자료 백업 (개설자) ---------- 자세한 방식은 vault.js
+  // 비밀번호를 잠가서 보관. 관리 암호를 아직 안 정한 크루는 보관하지 않는다(그대로 저장하지 않음)
+  async function keepPin(uid,pin){if(!uid)return false;try{if(!VT.hasKey()&&!await VT.loadPub())return false;const d=await VT.sealPin(uid,pin);await FB.set('pins/'+uid,d);return true}catch(e){return false}}
+  // 로그인할 때 이 기기에서 한 번만 다시 보관(열쇠가 바뀌었거나 기록이 없는 회원이 저절로 채워지게)
+  async function keepPinOnce(uid,pin){try{if(!await VT.loadPub())return;const k='hmc_pk_'+CID+'_'+uid;if(localStorage.getItem(k)===VT.kv())return;if(await keepPin(uid,pin))localStorage.setItem(k,VT.kv())}catch(e){}}
+  async function openPins(){if(!VT.unlocked())return;const n={};for(const id in PENC){const p=await VT.openPin(id,PENC[id]);if(p)n[id]=p}PINS={...PINS,...n}}
+  let migrating=false;
+  async function onPins(arr){const key=arr.find(p=>p.id==='_key');if(key){const {id,...d}=key;VT.setInfo(d)}if(!VT.hasKey())await VT.loadPub();
+    const rows=arr.filter(p=>p.id!=='_key');PENC=Object.fromEntries(rows.filter(p=>p.enc).map(p=>[p.id,{enc:p.enc,kv:p.kv}]));
+    const old=rows.filter(p=>p.pin!==undefined);const keepOpen=VT.unlocked()?PINS:{};PINS={...keepOpen,...Object.fromEntries(old.map(p=>[p.id,p.pin]))};await openPins();render();
+    // 예전 방식으로 그대로 저장된 기록이 있으면 잠근 값으로 바꾼다
+    if(VT.hasKey()&&key&&old.length&&!migrating){migrating=true;let ok=0;for(const p of old){if(await keepPin(p.id,p.pin))ok++}migrating=false;if(ok)toast(`회원 비밀번호 ${ok}개를 잠갔어요`,3500);if(ok<old.length)toast(`비밀번호 ${old.length-ok}개는 잠그지 못했어요. 앱을 다시 열어 주세요`,5000)}}
+  const bkDays=()=>{const t=Date.parse((VT.info()||{}).lastBackup||'');return t?Math.floor((Date.now()-t)/864e5):-1};
+  function bkLine(){const el=$('#bkLine');if(!el||$('#bkWrap').hidden)return;const d=bkDays();el.textContent=!VT.info()?'아직 관리 암호를 정하지 않아 비밀번호가 잠기지 않았고 백업도 없어요':d<0?'아직 백업한 적이 없어요':d===0?'오늘 백업했어요':`마지막 백업은 ${d}일 전이에요${d>=7?'. 새로 백업해 두는 게 좋아요':''}`;el.style.color=(!VT.info()||d<0||d>=7)?'var(--sun)':'var(--muted)'}
+  const bkFlex=(el,on)=>{el.hidden=!on;el.style.display=on?'flex':'none'};
+  let bkMode='new',bkFile=null,bkOpen=null; // bkOpen:{f,data,cur,plan}
+  const bkMsg=(t,bad)=>{const m=$('#bk_msg');m.textContent=t||'';m.style.color=bad?'var(--sun)':'var(--muted)'};
+  function bkForm(mode){bkMode=mode;$('#bk_setup').hidden=!mode;$('#bk_main').hidden=!!mode;$('#bk_oldWrap').hidden=mode!=='change';for(const i of ['bk_p1','bk_p2','bk_hint','bk_old'])$('#'+i).value='';$('#bk_set').textContent=mode==='change'?'바꾸기':'정하기'}
+  function bkDraw(){const c=VT.info(),d=bkDays();$('#bk_last').textContent=c?(d<0?'아직 백업한 적이 없어요':`마지막 백업: ${fmtLogin(c.lastBackup)}`):''}
+  $('#btnBackup').addEventListener('click',()=>{bkFile=null;bkOpen=null;$('#bk_file').value='';$('#bk_plan').innerHTML='';$('#bk_fhint').textContent='';bkFlex($('#bk_fopen'),false);bkFlex($('#bk_out'),false);bkMsg('');bkForm(VT.info()?'':'new');bkDraw();$('#bkSheet').hidden=false});
+  $('#bk_close').addEventListener('click',()=>{$('#bkSheet').hidden=true;bkOpen=null;bkFile=null;$('#bk_plan').innerHTML=''});
+  $('#bk_chg').addEventListener('click',()=>{bkMsg('');bkForm('change')});
+  $('#bk_lost').addEventListener('click',()=>{const b=$('#bk_lost');if(b.dataset.on!=='1'){b.dataset.on='1';b.textContent='새로 정하기';bkMsg('새로 정하면 예전 백업 파일은 예전 암호로만 열려요. 보관된 회원 비밀번호는 회원이 다시 로그인할 때 저절로 채워져요. 계속하려면 한 번 더 눌러 주세요.',true);return}b.dataset.on='';b.textContent='관리 암호를 잊었어요';bkMsg('');bkForm('new')});
+  $('#bk_set').addEventListener('click',async()=>{const p=$('#bk_p1').value,q=$('#bk_p2').value,h=$('#bk_hint').value.trim(),b=$('#bk_set');
+    if(p.length<PASS_MIN)return bkMsg(`관리 암호는 ${PASS_MIN}글자 이상으로 정해 주세요`,true);if(p!==q)return bkMsg('두 번 적은 암호가 서로 달라요',true);if(h&&h.includes(p))return bkMsg('힌트에 암호를 그대로 적지 마세요',true);
+    b.disabled=true;bkMsg('잠그는 중이에요…');
+    try{if(bkMode==='change'){await VT.changePass($('#bk_old').value,p,h);logAct('관리 암호 변경')}
+      else{const known={...PINS};await VT.setup(p,h);logAct('관리 암호 설정');for(const id in known)if(!await keepPin(id,known[id]))throw new Error('일부 비밀번호를 잠그지 못했어요. 앱을 다시 열면 이어서 잠가요')}
+      bkMsg('관리 암호를 정했어요. 잊지 않게 안전한 곳에 적어 두세요.')}catch(e){bkMsg(e.code==='permission-denied'?authMsg(e):(e.message||String(e)),true);if(bkMode==='change'||!VT.info()){b.disabled=false;return}}
+    b.disabled=false;bkForm('');bkDraw();render()});
+  // 만들기 → 저장/보내기(파일을 다 만든 뒤 다시 눌러야 폰에서 저장·공유 창이 막히지 않음)
+  const BKN={meta:'크루 정보·사진',media:'주제곡',hikes:'일정',members:'크루원',mtx:'산 메모',rooms:'채팅방',msgs:'채팅',comments:'댓글',photos:'산행 사진',dms:'1:1 대화',logs:'활동 로그',tracks:'GPS 기록',pins:'비밀번호',seal:'파일 잠그기'};
+  $('#bk_make').addEventListener('click',async()=>{const b=$('#bk_make');b.disabled=true;bkFlex($('#bk_out'),false);
+    try{const f=await VT.makeBackup(k=>bkMsg(`${BKN[k]||k} 모으는 중…`));const d=new Date(),p2=n=>String(n).padStart(2,'0');const name=`${crewShort().replace(/[\\/:*?"<>|\s]/g,'')||'크루'}-백업-${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}.txt`;
+      bkFile={at:f.at,file:new File([JSON.stringify(f)],name,{type:'text/plain'})};const c=f.counts;
+      bkMsg(`다 만들었어요. 크루원 ${c.members}명, 일정 ${c.hikes}개, 채팅 ${c.msgs}개 (${(bkFile.file.size/1048576).toFixed(1)}MB). 아래에서 저장해야 끝나요.`);bkFlex($('#bk_out'),true);
+      $('#bk_share').hidden=!(navigator.canShare&&navigator.canShare({files:[bkFile.file]}))}
+    catch(e){bkMsg('백업을 만들지 못했어요: '+authMsg(e),true)}finally{b.disabled=false}});
+  async function bkDone(){try{await VT.markBackup(bkFile.at)}catch(e){}logAct('자료 백업');bkMsg('백업했어요.');bkDraw();render()}
+  $('#bk_save').addEventListener('click',()=>{if(!bkFile)return;const u=URL.createObjectURL(bkFile.file);const a=document.createElement('a');a.href=u;a.download=bkFile.file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);bkDone()});
+  $('#bk_share').addEventListener('click',async()=>{if(!bkFile)return;try{await navigator.share({files:[bkFile.file]});bkDone()}catch(e){if(e&&e.name!=='AbortError')bkMsg('보내지 못했어요. "이 기기에 저장"을 눌러 주세요',true)}});
+  // 되살리기: 파일 열기 → 견주기 → 고르기 → 쓰기
+  $('#bk_file').addEventListener('change',async e=>{const f=e.target.files[0];bkOpen=null;$('#bk_plan').innerHTML='';bkFlex($('#bk_fopen'),false);$('#bk_fhint').textContent='';if(!f)return;
+    try{const o=VT.parse(await f.text());bkOpen={f:o};bkFlex($('#bk_fopen'),true);$('#bk_fpass').value='';$('#bk_fhint').textContent=`${fmtLogin(o.at)} 백업${o.key.hint?' · 힌트: '+o.key.hint:''}`;bkMsg('')}catch(x){bkMsg(x.message,true)}});
+  $('#bk_fpass').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#bk_fgo').click()}});
+  $('#bk_fgo').addEventListener('click',async()=>{const b=$('#bk_fgo');if(!bkOpen)return;b.disabled=true;bkMsg('파일을 여는 중이에요…');
+    try{bkOpen.data=await VT.openBackup(bkOpen.f,$('#bk_fpass').value);$('#bk_fpass').value='';bkMsg('지금 자료와 견주는 중이에요…');bkOpen.cur=await VT.collect(null,(bkOpen.data.rooms||[]).map(r=>r.id));bkOpen.plan=VT.compare(bkOpen.data,bkOpen.cur);bkPlan();bkMsg('')}
+    catch(e){bkMsg(e.code==='bad-pass'||!e.code?(e.message||String(e)):authMsg(e),true)}finally{b.disabled=false}});
+  function bkPlan(){const it=bkOpen.plan.items;const box=$('#bk_plan');if(!it.length){box.innerHTML='<p class="note" style="margin-top:10px">없어지거나 달라진 자료가 없어요.</p>';return}
+    const name=i=>i.col==='members'?i.d.name:i.col==='hikes'?`${i.d.date||''} ${i.d.mountain||i.d.title||''}`.trim():i.col==='mtx'?((mtById(i.id)||{}).name||i.id):'크루 정보';
+    const row=(v,t,sub,dis)=>`<label style="display:flex;gap:8px;align-items:flex-start;padding:7px 0;font-size:14px;color:var(--fg)"><input type="checkbox" data-bk="${esc(v)}"${dis?' disabled':''} style="width:18px;height:18px;flex:none;margin:1px 0 0"><span>${esc(t)}${sub?`<br><small style="color:var(--muted)">${esc(sub)}</small>`:''}</span></label>`;
+    const single=(k,cols)=>it.map((i,n)=>[i,n]).filter(([i])=>i.kind===k&&(cols.includes(i.col)||k==='changed')).map(([i,n])=>row('i'+n,i.col==='meta'?'크루 정보':`${BKN[i.col]} · ${name(i)}`,i.conflict,!!i.conflict)).join('');
+    const grp=['rooms','msgs','comments','photos','dms','logs','tracks','mtx','meta','media'].map(c=>[c,it.filter(i=>i.kind==='missing'&&i.col===c&&(c!=='msgs'||i.d.at)).length]).filter(x=>x[1]).map(([c,n])=>row('c'+c,`${BKN[c]} ${n}개`)).join('');
+    const A=single('missing',['members','hikes'])+grp,B=single('changed',[]);
+    box.innerHTML=(A?`<p style="margin:12px 0 2px;font-size:14px;font-weight:700">없어진 자료</p><p class="note">일부러 지운 것도 여기 보여요.</p>${A}`:'')+(B?`<p style="margin:12px 0 2px;font-size:14px;font-weight:700">내용이 달라진 자료</p><p class="note">고르면 지금 내용이 백업 때 내용으로 바뀌어요.</p>${B}`:'')+'<button class="btn primary" type="button" id="bk_go" style="width:100%;margin-top:10px" disabled>고른 것 되살리기</button>';
+    const go=$('#bk_go');box.querySelectorAll('[data-bk]').forEach(c=>c.addEventListener('change',()=>{const n=bkSel().filter(i=>i.col!=='msgs'||i.d.at).length;go.disabled=!n;go.textContent=n?`고른 것 ${n}개 되살리기`:'고른 것 되살리기'}));
+    go.addEventListener('click',async()=>{const sel=bkSel();if(!sel.length)return;go.disabled=true;
+      try{const r=await VT.restore(sel,bkOpen.plan,bkOpen.data,bkOpen.cur,(a,t)=>t&&bkMsg(`되살리는 중 ${a}/${t}`));logAct(`백업에서 되살림 ${r.done}개`);const why=r.failed.length?` ${r.failed.length}개는 실패했어요(${[...new Set(r.failed.map(f=>f.code))].join(', ')}).`:'';
+        bkOpen.cur=await VT.collect(null,(bkOpen.data.rooms||[]).map(r=>r.id));bkOpen.plan=VT.compare(bkOpen.data,bkOpen.cur);bkPlan();bkMsg(`${r.done}개를 되살렸어요.${r.skipped?` 일정이 없는 대화처럼 이어 붙일 곳이 없는 ${r.skipped}개는 건너뛰었어요.`:''}${why}`,!!r.failed.length)}
+      catch(e){bkMsg('되살리지 못했어요: '+authMsg(e),true);go.disabled=false}})}
+  const bkSel=()=>{const it=bkOpen.plan.items,out=[];$('#bk_plan').querySelectorAll('[data-bk]:checked').forEach(c=>{const v=c.dataset.bk;if(v[0]==='i')out.push(it[Number(v.slice(1))]);else out.push(...it.filter(i=>i.kind==='missing'&&i.col===v.slice(1)))});return out};
 
   // ---------- 산 상세 ----------
   const mtSheet=$('#mtSheet'); let openNo=null;
@@ -2045,7 +2140,7 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
   $('#c_cancel').addEventListener('click',()=>cs.hidden=true);
   async function sha(t){const b=new TextEncoder().encode('hmc:'+t);const d=await crypto.subtle.digest('SHA-256',b);return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
   $('#crewForm').addEventListener('submit',async e=>{e.preventDefault();const btn=e.target.querySelector('[type=submit]');btn.disabled=true;btn.textContent='저장 중…';
-    const keep=(({ownerUid,gen,authNs,heroVer,heroUrl,bgmVer,bgmN,bgmMime,bgmSize,bgmUrl,created})=>({ownerUid,gen,authNs,heroVer,heroUrl,bgmVer,bgmN,bgmMime,bgmSize,bgmUrl,created}))(S.crew);
+    const keep=(({ownerUid,gen,alias,authNs,heroVer,heroUrl,bgmVer,bgmN,bgmMime,bgmSize,bgmUrl,created})=>({ownerUid,gen,alias,authNs,heroVer,heroUrl,bgmVer,bgmN,bgmMime,bgmSize,bgmUrl,created}))(S.crew);
     const c={...keep,ownerUid:S.crew.ownerUid||'',name:$('#c_name').value.trim(),short:$('#c_short').value.trim(),tagline:$('#c_tag').value.trim(),applyUrl:$('#c_url').value.trim(),
       applyLabel:$('#c_label').value.trim(),contact:$('#c_contact').value.trim(),fuelPrice:$('#c_fuel').value.trim(),fuelEff:$('#c_eff').value.trim(),kakaoKey:$('#c_kakao').value.trim(),rules:$('#c_rules').value,rulesFull:$('#c_rulesFull').value,intro:$('#c_intro').value,joinUrl:$('#c_join').value.trim(),
       meets:$('#c_meets').value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a[0]).map(a=>({name:a[0],lat:a[1]||'',lng:a[2]||'',addr:a[3]||''})),
@@ -2190,7 +2285,7 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
       const boot=crewLoaded&&!remote.crew;
       const m={id:uid,name:n,nameKey:key,role:boot?'owner':'member',status:boot?'active':'pending',join:todayISO(),birth:by,gender:g,region,memo:$('#a_msg').value.trim(),car:'',staffSince:''};
       if(boot){await FB.set('meta/crew',{name:cName,short:cShort,tagline:IS_ROOT?'평일 산행 · 블랙야크 100대 명산':'',applyUrl:'',applyLabel:'참여 신청',contact:'',rules:'',rulesFull:'',intro:'',joinUrl:'',meets:[],regions:[],theme:'pine',mvUrl:'',authNs:IS_ROOT?'':CID,setupDone:false,created:todayISO(),ownerUid:uid})}
-      await FB.set('members/'+uid,m);try{await FB.set('pins/'+uid,{pin})}catch(e){}logAct(boot?'개설자 등록':'가입 신청',uid,n);
+      await FB.set('members/'+uid,m);await keepPin(uid,pin);logAct(boot?'개설자 등록':'가입 신청',uid,n);
       await onUser({uid});
       out.style.color='var(--pine)';out.textContent=boot?'개설자로 등록됐어요. 이제 우리 산악회를 꾸며 볼까요?':'가입 신청이 접수됐어요. 운영자가 승인하면 닉네임과 비밀번호로 로그인할 수 있어요.';out.hidden=false;toast(out.textContent);
       $('#applyForm').reset();$('#dongWrap').hidden=true;renderRegions();suTouched.clear();suCheck();setTimeout(()=>{location.hash='#home';if(boot){setTimeout(()=>{if(me())$('#btnCrew').click()},900)}if(!boot)toast(`${n}님, 가입 신청이 접수됐어요 ⏳
@@ -2206,7 +2301,7 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
     if(!unsubDms){const cb=arr=>{S.dms=arr;dmPop(arr);render()};unsubDms=ownerLevel()?FB.listenCol('dms',cb,()=>{}):FB.listenWhere('dms','with',meId,cb,()=>{})}}
   function stopData(){hikesErr=false;ready.rooms=false;ready.members=false;ready.hikes=false;if(unsubRooms){unsubRooms();unsubRooms=null}S.rooms=[];leaveRoomView();stopUnread();dmSeenIds=null;if(unsubDms){unsubDms();unsubDms=null}S.dms=[];if(unsubCmts){unsubCmts();unsubCmts=null}S.cmts=[];if(unsubPhotos){unsubPhotos();unsubPhotos=null;photoHike=''}S.photos=[];if(unsubHikes){unsubHikes();unsubHikes=null}if(unsubMtx){unsubMtx();unsubMtx=null}remote.hikes={};remote.mtx={};S.hikes=[];applyMtx()}
   function watchMembers(){if(unsubMembers)return;unsubMembers=FB.listenCol('members',arr=>{remote.members=Object.fromEntries(arr.map(m=>[m.id,m]));S.members=arr.map(m=>({...m}));ready.members=true;canEdit=!!(me()&&me().status==='active');if(S.rooms&&S.rooms.length){repairRooms();ensureAllRoom();ensureStaffRoom();syncHikeRooms()}watchUnread();render()},e=>{toast('크루원 명단을 불러오지 못했어요')})}
-  function stopMembers(){if(unsubMembers){unsubMembers();unsubMembers=null}if(unsubPins){unsubPins();unsubPins=null}PINS={};remote.members={}}
+  function stopMembers(){if(unsubMembers){unsubMembers();unsubMembers=null}if(unsubPins){unsubPins();unsubPins=null}PINS={};PENC={};VT.reset();remote.members={}}
   // 접속 기록: 로그인·화면 복귀·주기 점검 때 마지막 저장이 1시간 넘게 지났을 때만 lastLoginAt을 저장(회원당 하루 최대 24회 쓰기 — Firestore 무료 할당량 보호).
   // '접속 중'은 마지막 저장이 65분 안이면 참(1시간 주기 저장이 이어지는 동안 끊기지 않게 5분 여유), 명단의 접속 중 표시는 30분마다 다시 계산
   const SAVE_GAP_MS=60*60*1000,ONLINE_MS=65*60*1000,BEAT_MS=10*60*1000,TICK_MS=30*60*1000;let beatTimer=null,tickTimer=null;
@@ -2234,7 +2329,7 @@ import {create as fbCreate} from './fb.js?v=2.0.1';
     {const rec=async()=>{const now=new Date().toISOString();const last=Date.parse(m.lastLoginAt||'')||0;const fresh=Date.now()-last<SAVE_GAP_MS;if(fresh)return;const cnt=(Number(m.loginCount)||0)+1;await saveLogin({loginCount:cnt,lastLoginAt:now});logAct('로그인');m.loginCount=cnt;m.lastLoginAt=now;const me0=S.members.find(x=>x.id===meId);if(me0){me0.loginCount=cnt;me0.lastLoginAt=now}};
       try{await rec()}catch(e){noteLoginErr(e);setTimeout(()=>{rec().catch(noteLoginErr)},4000)}} // 첫 저장 실패 시 4초 뒤 한 번 더 시도(일시적 네트워크·토큰 갱신 지연 대비)
     startHeartbeat();
-    if(canEdit){watchData();watchMembers();if(isOwner&&!unsubPins)unsubPins=FB.listenCol('pins',arr=>{PINS=Object.fromEntries(arr.map(p=>[p.id,p.pin]));render()},()=>{})}
+    if(canEdit){watchData();watchMembers();if(isOwner&&!unsubPins)unsubPins=FB.listenCol('pins',onPins,()=>{})}
     render();showTab();
     if(canEdit&&!rulesAcked()&&location.hash!=='#rules'){location.hash='#rules'}
     if(welcomeNick){const nm=welcomeNick;welcomeNick='';if(m.status==='active')toast(`${m.name}님, ${crewShort()}와 함께 즐거운 산행 되세요 🏔️`,6000,'big');else if(m.status==='pending')toast(`${m.name}님, 가입 승인을 기다리고 있어요`,3500)}

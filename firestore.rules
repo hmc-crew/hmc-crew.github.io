@@ -26,7 +26,7 @@ service cloud.firestore {
     // 홈 대표 사진 등 공개 꾸미기 자료 — 누구나 읽기, 운영진 쓰기
     match /meta/{docId} {
       allow read: if true;
-      allow write: if docId != 'crew' && isStaff();
+      allow write: if docId == 'pinkey' ? isOwner() : (docId != 'crew' && isStaff());
     }
     // 주제곡(BGM) 조각 등 공개 미디어 — 누구나 읽기, 운영진 쓰기
     match /media/{id} {
@@ -63,17 +63,19 @@ service cloud.firestore {
       allow delete: if isOwner() || (isStaff() && resource.data.role == 'member');
     }
 
-    // 비밀번호(4자리) 보관 — 개설자만 열람. 본인 가입 시 생성, 운영진이 회원 추가 시 생성
+    // 비밀번호 보관 — 개설자의 관리 암호로만 열리게 잠근 값(enc)만 허용, 그대로 적은 비밀번호(pin)는 저장 거부. 열람은 개설자만
+    // _key 는 잠긴 열쇠(개설자 전용), meta/pinkey 는 잠글 때 쓰는 공개키(개설자만 바꿈)
+    // 다른 컬렉션의 restored==true 생성 허용은 개설자가 백업에서 되살릴 때만 쓰며, 되살린 글이라는 표시가 남는다
     match /pins/{uid} {
       allow read: if isOwner();
-      allow create: if (signedIn() && request.auth.uid == uid) || isStaff();
-      allow update, delete: if isOwner() || isStaff();
+      allow create, update: if uid == '_key' ? isOwner() : ((request.auth.uid == uid || isStaff()) && request.resource.data.keys().hasOnly(['enc', 'kv', 'at']));
+      allow delete: if uid == '_key' ? isOwner() : isStaff();
     }
 
     // 산행사진 공유 — 활동 크루원 열람·업로드(본인), 삭제는 본인 또는 운영진
     match /photos/{id} {
       allow read: if isStaff() || (isActive() && request.auth.uid in get(/databases/$(db)/documents/hikes/$(resource.data.hikeId)).data.attendees);
-      allow create: if (isStaff() || (isActive() && request.auth.uid in get(/databases/$(db)/documents/hikes/$(request.resource.data.hikeId)).data.attendees)) && request.resource.data.by == request.auth.uid;
+      allow create: if (isOwner() && request.resource.data.get('restored', false) == true) || (isStaff() || (isActive() && request.auth.uid in get(/databases/$(db)/documents/hikes/$(request.resource.data.hikeId)).data.attendees)) && request.resource.data.by == request.auth.uid;
       allow update: if false;
       allow delete: if isStaff() || (isActive() && resource.data.by == request.auth.uid);
     }
@@ -81,7 +83,7 @@ service cloud.firestore {
     // 일정별 대화(댓글) — 활동 크루원 읽기·작성(본인), 삭제는 본인 또는 운영진
     match /comments/{id} {
       allow read: if isActive() || isOwner();
-      allow create: if isActive() && request.resource.data.by == request.auth.uid && request.resource.data.text is string && request.resource.data.text.size() <= 1000;
+      allow create: if (isOwner() && request.resource.data.get('restored', false) == true) || isActive() && request.resource.data.by == request.auth.uid && request.resource.data.text is string && request.resource.data.text.size() <= 1000;
       allow update: if isActive() && resource.data.by == request.auth.uid && changed().hasOnly(['text', 'edited', 'editedAt', 'del', 'delAt', 'hist']) && request.resource.data.text is string && request.resource.data.text.size() <= 1000;
       allow delete: if isStaff();
     }
@@ -105,7 +107,7 @@ service cloud.firestore {
     // 채팅 메시지(방의 하위 컬렉션) — 방 참여자만 읽기·작성, 본인 글 수정·삭제표시, 완전 삭제는 운영진
     match /rooms/{rid}/msgs/{id} {
       allow read: if isStaff() || (isActive() && request.auth.uid in get(/databases/$(db)/documents/rooms/$(rid)).data.members);
-      allow create: if isActive() && request.resource.data.by == request.auth.uid && request.resource.data.text is string && request.resource.data.text.size() <= 1000
+      allow create: if (isOwner() && request.resource.data.get('restored', false) == true) || isActive() && request.resource.data.by == request.auth.uid && request.resource.data.text is string && request.resource.data.text.size() <= 1000
         && request.auth.uid in get(/databases/$(db)/documents/rooms/$(rid)).data.members;
       allow update: if isActive() && resource.data.by == request.auth.uid && changed().hasOnly(['text', 'edited', 'editedAt', 'del', 'delAt', 'hist']);
       allow delete: if isStaff();
@@ -114,7 +116,7 @@ service cloud.firestore {
     // 개설자와 1:1 대화 — 당사자(with)와 개설자만. 회원끼리는 불가
     match /dms/{id} {
       allow read: if isOwner() || (isActive() && resource.data.with == request.auth.uid);
-      allow create: if request.resource.data.by == request.auth.uid && request.resource.data.text is string && request.resource.data.text.size() <= 1000
+      allow create: if (isOwner() && request.resource.data.get('restored', false) == true) || request.resource.data.by == request.auth.uid && request.resource.data.text is string && request.resource.data.text.size() <= 1000
         && (isOwner() || (isActive() && request.resource.data.with == request.auth.uid));
       allow update: if (isOwner() || isActive()) && resource.data.by == request.auth.uid && changed().hasOnly(['text', 'edited', 'editedAt', 'del', 'delAt', 'hist']);
       allow delete: if isOwner();
@@ -123,7 +125,7 @@ service cloud.firestore {
     // 활동 로그 — 본인 행동만 기록(생성), 개설자만 열람·삭제, 수정 불가
     match /logs/{id} {
       allow read: if isOwner();
-      allow create: if signedIn() && request.resource.data.by == request.auth.uid && request.resource.data.text is string && request.resource.data.text.size() <= 300;
+      allow create: if (isOwner() && request.resource.data.get('restored', false) == true) || signedIn() && request.resource.data.by == request.auth.uid && request.resource.data.text is string && request.resource.data.text.size() <= 300;
       allow update: if false;
       allow delete: if isOwner();
     }
@@ -131,7 +133,7 @@ service cloud.firestore {
     // 산행 GPS 기록 — 활동 크루원 읽기, 본인 기록만 생성, 삭제는 본인·운영진
     match /tracks/{id} {
       allow read: if isActive() || isOwner();
-      allow create: if isActive() && request.resource.data.by == request.auth.uid && request.resource.data.pts is string && request.resource.data.pts.size() <= 60000;
+      allow create: if (isOwner() && request.resource.data.get('restored', false) == true) || isActive() && request.resource.data.by == request.auth.uid && request.resource.data.pts is string && request.resource.data.pts.size() <= 60000;
       allow update: if false;
       allow delete: if isStaff() || (isActive() && resource.data.by == request.auth.uid);
     }
@@ -163,7 +165,7 @@ service cloud.firestore {
       }
       match /meta/{docId} {
         allow read: if true;
-        allow write: if docId != 'crew' && cStaff();
+        allow write: if docId == 'pinkey' ? cOwner() : (docId != 'crew' && cStaff());
       }
       match /media/{id} {
         allow read: if true;
@@ -196,18 +198,18 @@ service cloud.firestore {
       }
       match /pins/{uid} {
         allow read: if cOwner();
-        allow create: if (signedIn() && request.auth.uid == uid) || cStaff();
-        allow update, delete: if cOwner() || cStaff();
+        allow create, update: if uid == '_key' ? cOwner() : ((request.auth.uid == uid || cStaff()) && request.resource.data.keys().hasOnly(['enc', 'kv', 'at']));
+        allow delete: if uid == '_key' ? cOwner() : cStaff();
       }
       match /photos/{id} {
         allow read: if cStaff() || (cActive() && request.auth.uid in get(/databases/$(db)/documents/crews/$(cid)/hikes/$(resource.data.hikeId)).data.attendees);
-        allow create: if (cStaff() || (cActive() && request.auth.uid in get(/databases/$(db)/documents/crews/$(cid)/hikes/$(request.resource.data.hikeId)).data.attendees)) && request.resource.data.by == request.auth.uid;
+        allow create: if (cOwner() && request.resource.data.get('restored', false) == true) || (cStaff() || (cActive() && request.auth.uid in get(/databases/$(db)/documents/crews/$(cid)/hikes/$(request.resource.data.hikeId)).data.attendees)) && request.resource.data.by == request.auth.uid;
         allow update: if false;
         allow delete: if cStaff() || (cActive() && resource.data.by == request.auth.uid);
       }
       match /comments/{id} {
         allow read: if cActive() || cOwner();
-        allow create: if cActive() && request.resource.data.by == request.auth.uid && request.resource.data.text is string && request.resource.data.text.size() <= 1000;
+        allow create: if (cOwner() && request.resource.data.get('restored', false) == true) || cActive() && request.resource.data.by == request.auth.uid && request.resource.data.text is string && request.resource.data.text.size() <= 1000;
         allow update: if cActive() && resource.data.by == request.auth.uid && changed().hasOnly(['text', 'edited', 'editedAt', 'del', 'delAt', 'hist']) && request.resource.data.text is string && request.resource.data.text.size() <= 1000;
         allow delete: if cStaff();
       }
@@ -228,27 +230,27 @@ service cloud.firestore {
       }
       match /rooms/{rid}/msgs/{id} {
         allow read: if cStaff() || (cActive() && request.auth.uid in get(/databases/$(db)/documents/crews/$(cid)/rooms/$(rid)).data.members);
-        allow create: if cActive() && request.resource.data.by == request.auth.uid && request.resource.data.text is string && request.resource.data.text.size() <= 1000
+        allow create: if (cOwner() && request.resource.data.get('restored', false) == true) || cActive() && request.resource.data.by == request.auth.uid && request.resource.data.text is string && request.resource.data.text.size() <= 1000
           && request.auth.uid in get(/databases/$(db)/documents/crews/$(cid)/rooms/$(rid)).data.members;
         allow update: if cActive() && resource.data.by == request.auth.uid && changed().hasOnly(['text', 'edited', 'editedAt', 'del', 'delAt', 'hist']);
         allow delete: if cStaff();
       }
       match /dms/{id} {
         allow read: if cOwner() || (cActive() && resource.data.with == request.auth.uid);
-        allow create: if request.resource.data.by == request.auth.uid && request.resource.data.text is string && request.resource.data.text.size() <= 1000
+        allow create: if (cOwner() && request.resource.data.get('restored', false) == true) || request.resource.data.by == request.auth.uid && request.resource.data.text is string && request.resource.data.text.size() <= 1000
           && (cOwner() || (cActive() && request.resource.data.with == request.auth.uid));
         allow update: if (cOwner() || cActive()) && resource.data.by == request.auth.uid && changed().hasOnly(['text', 'edited', 'editedAt', 'del', 'delAt', 'hist']);
         allow delete: if cOwner();
       }
       match /logs/{id} {
         allow read: if cOwner();
-        allow create: if signedIn() && request.resource.data.by == request.auth.uid && request.resource.data.text is string && request.resource.data.text.size() <= 300;
+        allow create: if (cOwner() && request.resource.data.get('restored', false) == true) || signedIn() && request.resource.data.by == request.auth.uid && request.resource.data.text is string && request.resource.data.text.size() <= 300;
         allow update: if false;
         allow delete: if cOwner();
       }
       match /tracks/{id} {
         allow read: if cActive() || cOwner();
-        allow create: if cActive() && request.resource.data.by == request.auth.uid && request.resource.data.pts is string && request.resource.data.pts.size() <= 60000;
+        allow create: if (cOwner() && request.resource.data.get('restored', false) == true) || cActive() && request.resource.data.by == request.auth.uid && request.resource.data.pts is string && request.resource.data.pts.size() <= 60000;
         allow update: if false;
         allow delete: if cStaff() || (cActive() && resource.data.by == request.auth.uid);
       }
