@@ -10,6 +10,7 @@
 - `firebase-config.js` — Firebase 프로젝트 설정값 (콘솔의 firebaseConfig)
 - `firestore.rules` — Firestore 보안 규칙 (콘솔 > Firestore > 규칙에 붙여넣어 게시)
 - `mountains.json` — 산 도감 자료 (BAC 213곳 + 코스)
+- `trail/산ID.json` — 코스 지도용 등산로와 확인된 지점(지금 30곳). © OpenStreetMap contributors(ODbL). 없는 산은 볼 때 자료 서버에 한 번 묻고 휴대폰에 두 달 담아 둔다
 - `manifest.webmanifest`, `icon-*.png` — 홈 화면 추가(PWA)
 - `hmc-sans.woff2`, `hmc-sans-LICENSE.txt` — 화면 글꼴(Pretendard에서 자주 쓰는 한글 2,351자만 추린 것, SIL OFL 1.1)과 라이선스. 없는 글자는 Noto Sans KR로 보임
 - `mascot.jpg`, `bgm.mp3`, `mv.mp4`, `poster.jpg` — 홈 화면 미디어
