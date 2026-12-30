@@ -3,8 +3,8 @@
 <meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="하마크루">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <style>:root{color-scheme:only light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<script src="firebase-config.js?v=3.5.0" defer></script>
-<link rel="modulepreload" href="fb.js?v=3.5.0"><link rel="modulepreload" href="vault.js?v=3.5.0">
+<script src="firebase-config.js?v=3.5.1" defer></script>
+<link rel="modulepreload" href="fb.js?v=3.5.1"><link rel="modulepreload" href="vault.js?v=3.5.1">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="hmc-sans-1.woff2?v=1" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
@@ -390,7 +390,7 @@ h2 span{font-size:14px;color:var(--muted)}
 .shot{border:0;font:inherit;text-align:left;cursor:pointer;border-radius:var(--r)}.hs .shot{width:min(72%,300px);aspect-ratio:4/5}.shot b{display:block;font-size:21px;font-weight:800;line-height:1.25}.shot small{font-size:14px}
 .herocard{border-radius:var(--r);background:var(--soft)}.herocard .ov{position:static;background:none;color:var(--fg);padding:16px 0 0;display:block}.herocard{overflow:visible;background:none}.herocard img,.herocard .heroph{border-radius:var(--r);overflow:hidden}.herocard img.free{max-height:none}
 .herocard .ov b{font-size:24px;letter-spacing:-.03em;text-shadow:none;white-space:normal;line-height:1.3}.herocard .ov span#homeTag{font-size:16px;font-weight:500;color:var(--muted);text-shadow:none;white-space:normal;opacity:1}
-.herocard .bgm{width:100%;margin-top:14px;min-height:54px;padding:0 18px;border-radius:var(--rb);background:var(--pine);color:var(--pine-ink);font-size:16.5px;justify-content:center;gap:10px}.bgm .eq i,.herocard .bgm .eq i{background:currentColor}
+:is(.herocard,#aboutPage) .bgm{width:100%;margin-top:14px;min-height:54px;padding:0 18px;border-radius:var(--rb);background:var(--pine);color:var(--pine-ink);font-size:16.5px;justify-content:center;gap:10px}.bgm .eq i,:is(.herocard,#aboutPage) .bgm .eq i{background:currentColor}
 #aboutBox{display:flex;flex-direction:column;gap:28px}.mv{border:0;border-radius:var(--r)}
 #homeIntro li::before{background:var(--fg)}
 /* 목록 줄 */
@@ -485,7 +485,7 @@ footer{font-size:12.5px;padding-top:40px}body[data-tab=chat] footer,body[data-ta
 .fl.go span{animation-delay:calc(.75s + var(--e,0ms))}.fl.go s{animation-delay:calc(.45s + var(--e,0ms))}
 .tdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px;background:#c02617}.tdot.t1{background:#2e8b57}.tdot.t2{background:#d9a21b}
 svg.i.on{fill:currentColor}
-.herocard .bgm:not(.on) .eq{display:none}.sec>svg{display:none}
+:is(.herocard,#aboutPage) .bgm:not(.on) .eq{display:none}.sec>svg{display:none}
 body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .formcard [style*="margin-top:10px"],.formcard [style*="margin-top:8px"]{margin-top:18px!important}.formcard .note{margin-top:8px!important}
 .lgrow.staff b{color:var(--fg)}#rk_body .nm{width:100%}
@@ -525,7 +525,7 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 @media(max-width:339px){.dnb svg.i{display:none}}
 /* ===== v3.1.0 1번 시안의 포인트 색: 주황(pt)은 꼭 눌러야 할 곳과 완등, 살구(ap)는 보조 단추와 이름 동그라미, 연한 빨강(wr)은 경고. 화면 바탕과 고른 표시는 검정 그대로 */
 :root{--up:#b9dcfb;--up-f:#0b3c68;--pt:#d1430b;--ap:#fdeee7;--apl:#f1c6b3;--go:var(--pine);--go-ink:var(--pine-ink);--nav:var(--fg);--dn:#ffd9ad;--dn2:#fff3e2;--dn-f:#5f2f00;--me:#d5edda;--pl:#e2edf4;--wr:#fbe0dc;--wrf:#8c1d12}
-.btn.primary,.who .go,.herocard .bgm,.q4 .k0 svg.i{background:var(--go);color:var(--go-ink)}.btn.primary:disabled{background:var(--line);color:var(--muted)}.track i{background:var(--go)}
+.btn.primary,.who .go,:is(.herocard,#aboutPage) .bgm,.q4 .k0 svg.i{background:var(--go);color:var(--go-ink)}.btn.primary:disabled{background:var(--line);color:var(--muted)}.track i{background:var(--go)}
 .btn.ghost,.btn.g,.lbtn,.maps a,.carbar button,.carsave,.btn.dnb{background:var(--ap);color:var(--fg);box-shadow:inset 0 0 0 1px var(--apl)}#bk_out .btn,#bk_chkgo,#bk_make{box-shadow:none}#bk_out .btn.ghost{box-shadow:inset 0 0 0 1px var(--apl)}
 .btn.g0{background:var(--me);color:var(--me-f);box-shadow:none}.lbtn.on{background:var(--pine);color:var(--pine-ink);box-shadow:none}.btn.pt{background:var(--pt);color:#fff;box-shadow:none}
 .pav{background:var(--ap)}.q4 svg.i,.rw>svg.i.ca,.rw>svg.i.cs{background:var(--ap)}
@@ -564,14 +564,15 @@ body:has(:is(#tab-mt,#tab-add,#tab-apply):not([hidden]) .dock){padding-bottom:ca
 .rsec{border-top:1px solid var(--line)}.rsec:last-child{border-bottom:1px solid var(--line)}.rsec summary{display:flex;align-items:center;gap:10px;min-height:60px;cursor:pointer;list-style:none}.rsec summary::-webkit-details-marker{display:none}.rsec summary h3{flex:1;margin:0!important;padding:0!important;border:0!important;font-size:17px}.rsec summary svg.i{width:20px;height:20px;transform:rotate(90deg);color:var(--muted)}.rsec[open] summary svg.i{transform:rotate(-90deg)}.rsec ul{margin-top:0;padding-bottom:16px}
 /* 소개, 로그인 전 */
 .kvr{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:13px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5}.kvr:first-child{border-top:0}.kvr span{color:var(--muted)}.kvr b{font-weight:600}
-.bgm2{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:14px}.herocard .bgm2 .bgm{margin:0;padding:0 8px;font-size:16px;gap:8px}.bgm2 .btn{padding:0 8px;font-size:16px}
+.bgm2{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:14px}:is(.herocard,#aboutPage) .bgm2 .bgm{margin:0;padding:0 8px;font-size:16px;gap:8px}.bgm2 .btn{padding:0 8px;font-size:16px}
 .gform{display:grid;gap:16px}.gform input{background:#fff;border-color:#b5b5b5}.gform input:focus{border-color:var(--fg)}.gform .btn{width:100%}
 /* 가입 승인, 크루 정보 */
 .pcard{background:var(--soft);border-radius:var(--r);padding:16px}.pcard .hdr{display:flex;align-items:center;gap:12px}.pcard .hdr b{display:block;font-size:18px;line-height:1.35}.pcard .hdr small{font-size:14.5px;color:var(--muted)}.pcard p{margin:12px 0 0;font-size:15.5px}.pcard .two{margin-top:14px}.pcard .pav{width:50px;height:50px}
 .cgrp{border-top:1px solid var(--line)}.cgrp:last-of-type{border-bottom:1px solid var(--line)}.cgrp summary,#moreF summary{display:flex;align-items:center;gap:8px;min-height:60px;font-size:17px;font-weight:700;cursor:pointer;list-style:none}:is(.cgrp,#moreF) summary::-webkit-details-marker{display:none}:is(.cgrp,#moreF)>summary svg.i{width:20px;height:20px;margin-left:auto;transform:rotate(90deg);color:var(--muted);flex:none}:is(.cgrp,#moreF)[open]>summary svg.i{transform:rotate(-90deg)}.cgrp[open]{padding-bottom:18px}
 #moreF{margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}#moreF .fs:first-of-type{margin-top:8px}#moreF[open]{padding-bottom:20px}#hikeForm>.fs:first-of-type{margin-top:4px}
 #c_heroPrev img{width:100%!important;height:auto!important;aspect-ratio:16/10;object-fit:cover;object-position:50% 25%;max-height:none!important;max-width:none;border-radius:var(--r);display:block}.savebar{position:sticky;bottom:0;background:var(--bg);padding:10px 0;margin-top:8px;z-index:5}.savebar .btn{width:100%}#crewSheet>div{padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(max-width:339px){#cm_stat b{font-size:18px}.bgm2 .btn,.herocard .bgm2 .bgm{font-size:15px}}
+@media(max-width:339px){#cm_stat b{font-size:18px}.bgm2 .btn,:is(.herocard,#aboutPage) .bgm2 .bgm{font-size:15px}}
+#aboutPage .bgm2{margin:22px 0 0}#aboutPage #introSec{margin-top:18px}#aboutPage .herocard img,#aboutPage .herocard img.free,#aboutPage .heroph{aspect-ratio:1;object-position:center 25%}
 body[data-tab=gate] .who .go{display:none}.mtcv{height:auto!important;aspect-ratio:16/10}#bacLine:empty{display:none}
 body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:calc(206px + env(safe-area-inset-top,0px))}#cmap .leaflet-control-attribution{font-size:10px}
 @media(max-width:339px){.dock .two svg.i{display:none}}
@@ -647,7 +648,7 @@ body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:ca
   </div>
 
   <div id="tab-about" class="view" hidden>
-    <div class="pagebar"><button class="backbtn" type="button" data-back="#members" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>크루 소개와 주제곡</h1></div>
+    <div class="pagebar"><button class="backbtn" type="button" data-back="#members" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>크루 소개</h1></div>
     <div id="aboutPage"></div>
   </div>
 
@@ -705,7 +706,7 @@ body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:ca
       <div style="margin-top:14px">
         <a class="rw" href="#people"><svg class="i ld ca" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM2.5 19.5c.4-3.3 2.9-5 6.5-5s6.1 1.7 6.5 5zM16 6a3 3 0 0 1 0 6M18 14.8c2 .6 3.2 2.2 3.5 4.7"/></svg><span class="tx"><b>크루원과 참여 순위</b><small id="memSub"></small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
         <a class="rw" href="#rules"><svg class="i ld ca" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6zM14 3.5v4h4M9 12h6M9 16h6"/></svg><span class="tx"><b>회칙</b></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-        <a class="rw" href="#about"><svg class="i ld ca" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M6.5 15.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM16.5 13.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg><span class="tx"><b>크루 소개와 주제곡</b></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+        <a class="rw" href="#about"><svg class="i ld ca" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11A1.5 1.5 0 0 1 4.5 5zM8.6 8.4a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM5.6 16c.3-1.6 1.4-2.4 3-2.4s2.7.8 3 2.4M14.5 10h3.5M14.5 14h3.5"/></svg><span class="tx"><b>크루 소개</b></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
       </div>
       <section id="memTools" hidden><div class="hd" style="margin-bottom:0"><h2>운영</h2></div>
         <select id="meSel" hidden><option value=""></option></select>
@@ -1180,8 +1181,8 @@ body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:ca
 </div></div>
 
 <script type="module">
-import {create as fbCreate} from './fb.js?v=3.5.0';
-import {createVault,PASS_MIN} from './vault.js?v=3.5.0';
+import {create as fbCreate} from './fb.js?v=3.5.1';
+import {createVault,PASS_MIN} from './vault.js?v=3.5.1';
 (function(){
   const $=s=>document.querySelector(s);
   const S={crew:{},hikes:[],mountains:[],members:[]};
@@ -1213,7 +1214,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.5.0';
   let loginErr='',loginErrAt=0,loginErrShown='';
   const loginErrMsg=c=>/permission-denied/.test(c)?'권한 거부 — Firebase 콘솔의 Firestore 규칙이 저장소 firestore.rules와 다른지 확인':/resource-exhausted/.test(c)?'Firestore 무료 할당량 초과 — 콘솔 사용량 탭 확인(태평양시 자정 초기화)':/unauthenticated/.test(c)?'로그인 만료 — 다시 로그인':/unavailable|network|deadline/.test(c)?'네트워크 오류 — 연결 확인':c;
   const DAYS=['일','월','화','수','목','금','토'];
-  const PI={pen:'M4 20l1-4.6L16.4 4 20 7.6 8.6 19zM14 6.4L17.6 10',home:'M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z',cal:'M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V7A1.5 1.5 0 0 1 5 5.5zM3.5 10h17M8 3v4M16 3v4',mt:'M2.5 19.5L9 7l4 7 2.5-4 6 9.5zM7.2 10.5l1.8 1.7 1.9-1.7',chat:'M5 4.5h14A1.5 1.5 0 0 1 20.5 6v9a1.5 1.5 0 0 1-1.5 1.5h-7L7 20.5v-4H5A1.5 1.5 0 0 1 3.5 15V6A1.5 1.5 0 0 1 5 4.5zM8 9h8M8 12.5h5',ppl:'M9 5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM2.5 19.5c.4-3.3 2.9-5 6.5-5s6.1 1.7 6.5 5zM16 6a3 3 0 0 1 0 6M18 14.8c2 .6 3.2 2.2 3.5 4.7',plus:'M12 5v14M5 12h14',back:'M15 5l-7 7 7 7',go:'M9 5l7 7-7 7',find:'M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM16 16l4.5 4.5',tune:'M4 7h9M18 7h2M4 17h2M11 17h9M15.5 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM8.5 14.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z',heart:'M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2C20 15 12 20 12 20z',cam:'M4 7.5h3.5L9 5h6l1.5 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1zM12 9.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z',song:'M9 18V6l10-2v12M6.5 15.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM16.5 13.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z',doc:'M6 3.5h8l4 4v13H6zM14 3.5v4h4M9 12h6M9 16h6',dots:'M6 12h.01M12 12h.01M18 12h.01',ok:'M5 12.5l4.5 4.5L19 7.5',flag:'M6 21V4M6 5h12l-3 4 3 4H6',send:'M4 12l16-8-6 16-3-6.5z',link:'M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',calp:'M5 5.5h14v15H5zM5 10h14M9 3v4M15 3v4M12 12.5v5M9.5 15h5',lock:'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',pin:'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21zM12 7.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z',out:'M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9'};
+  const PI={pen:'M4 20l1-4.6L16.4 4 20 7.6 8.6 19zM14 6.4L17.6 10',home:'M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z',cal:'M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V7A1.5 1.5 0 0 1 5 5.5zM3.5 10h17M8 3v4M16 3v4',mt:'M2.5 19.5L9 7l4 7 2.5-4 6 9.5zM7.2 10.5l1.8 1.7 1.9-1.7',chat:'M5 4.5h14A1.5 1.5 0 0 1 20.5 6v9a1.5 1.5 0 0 1-1.5 1.5h-7L7 20.5v-4H5A1.5 1.5 0 0 1 3.5 15V6A1.5 1.5 0 0 1 5 4.5zM8 9h8M8 12.5h5',ppl:'M9 5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM2.5 19.5c.4-3.3 2.9-5 6.5-5s6.1 1.7 6.5 5zM16 6a3 3 0 0 1 0 6M18 14.8c2 .6 3.2 2.2 3.5 4.7',plus:'M12 5v14M5 12h14',back:'M15 5l-7 7 7 7',go:'M9 5l7 7-7 7',find:'M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM16 16l4.5 4.5',tune:'M4 7h9M18 7h2M4 17h2M11 17h9M15.5 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM8.5 14.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z',heart:'M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2C20 15 12 20 12 20z',cam:'M4 7.5h3.5L9 5h6l1.5 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1zM12 9.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z',song:'M9 18V6l10-2v12M6.5 15.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM16.5 13.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z',card:'M4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11A1.5 1.5 0 0 1 4.5 5zM8.6 8.4a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM5.6 16c.3-1.6 1.4-2.4 3-2.4s2.7.8 3 2.4M14.5 10h3.5M14.5 14h3.5',doc:'M6 3.5h8l4 4v13H6zM14 3.5v4h4M9 12h6M9 16h6',dots:'M6 12h.01M12 12h.01M18 12h.01',ok:'M5 12.5l4.5 4.5L19 7.5',flag:'M6 21V4M6 5h12l-3 4 3 4H6',send:'M4 12l16-8-6 16-3-6.5z',link:'M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',calp:'M5 5.5h14v15H5zM5 10h14M9 3v4M15 3v4M12 12.5v5M9.5 15h5',lock:'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',pin:'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21zM12 7.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z',out:'M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9'};
   const I=(n,c)=>`<svg class="i${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true"${n==='dots'?' style="stroke-width:3"':''}><path d="${PI[n]}"/></svg>`;
   const RIDGE='<svg class="rg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#4b4b4b" d="M0 0h400v260H0z"/><path fill="#5d5d5d" d="M0 130l60-34 44 22 58-52 62 48 50-26 60 34 66-30v168H0z"/><path fill="#3a3a3a" d="M0 176l70-46 40 26 78-72 66 62 46-24 100 58v80H0z"/><path fill="#262626" d="M0 214l90-40 70 26 84-42 90 44 66-20v78H0z"/></svg>';
   const ap=t=>{if(!/^\d{1,2}:\d{2}/.test(t||''))return t||'';const [h,m]=t.split(':').map(Number);return `${h<12?'오전':'오후'} ${h%12||12}시${m?` ${m}분`:''}`};
@@ -1536,7 +1537,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.5.0';
       $('#homeIntro').innerHTML=ls.map(l=>{const m=l.match(/^([^:：]{1,14})\s*[:：]\s*(.+)$/);return m?`<div class="kvr"><span>${esc(m[1])}</span><b>${esc(m[2])}</b></div>`:`<p style="margin:8px 0">${esc(l)}</p>`}).join('')}
     renderRules();
     // 홈: 크루원에게는 다음 일정이 맨 위, 그 밖의 방문자에게는 크루 소개와 가입 안내. 크루원의 소개·주제곡은 '크루 소개' 화면으로 옮겨 둔다
-    const mem0=canEdit||((!authReady||authBusy)&&likelyMember());{const to=mem0?$('#aboutPage'):$('#aboutHome');if($('#aboutBox').parentNode!==to)to.append($('#aboutBox'))}
+    const mem0=canEdit||((!authReady||authBusy)&&likelyMember());{const to=mem0?$('#aboutPage'):$('#aboutHome');if($('#aboutBox').parentNode!==to){to.append($('#aboutBox'));const b=$('#aboutBox .bgm2');mem0?$('#introSec').after(b):$('#heroCard').append(b)}}
     renderHome(mem0);
     {const sec=$('#mySec');if(!canEdit||!me()){sec.hidden=true}else{const mineDone=doneHikes().filter(h=>(h.attendees||[]).includes(meId));const hk=mineDone.filter(h=>kindOf(h)==='hike');const ids=new Set(hk.map(h=>h.mtId).filter(Boolean));const cnt=b=>[...ids].filter(id=>(mtById(id)||{}).bac===b).length;const recN=hk.filter(h=>(h.recs||{})[meId]).length;
       $('#myStats').innerHTML=`<div class="tiles four"><div class="tile at0"><span>내 참석</span><b>${mineDone.length}<small>회</small></b></div><div class="tile dn"><span>오른 산</span><b>${ids.size}<small>곳</small></b></div><div class="tile b1"><span>명산100</span><b>${mtLoaded?cnt('명산100'):SKN}<small> / 100곳</small></b></div><div class="tile b1"><span>명산100+</span><b>${mtLoaded?`${cnt('명산100+')}<small> / ${S.mountains.filter(m=>m.bac==='명산100+').length}곳</small>`:SKN}</b></div></div><p class="note" style="margin:8px 0 0">완료 처리된 우리 크루 산행 기준이에요(개인 BAC 인증과 다를 수 있음).${hk.length>recN?` 걸린 시간을 남기지 않은 산행이 ${hk.length-recN}회 있어요. 지난 산행에서 남겨 주세요.`:''}</p>`;sec.hidden=false}}
@@ -1644,8 +1645,8 @@ import {createVault,PASS_MIN} from './vault.js?v=3.5.0';
     if(!nx)hn.innerHTML='<div class="empty"><b>예정된 일정이 없어요</b>다음에 오를 산을 올려 주세요.<a class="btn primary" href="#add">일정 등록</a></div>';
     else{const n=(nx.attendees||[]).length,on=(nx.attendees||[]).includes(meId);
       hn.innerHTML=`<div class="nx" data-open="${esc(nx.id)}">${cover(nx,`<span class="tag big">${leftTag(nx)}</span><h2>${esc(kindOf(nx)==='hike'?cleanMt(nx.mountain):titleOf(nx))}</h2>`)}<div class="bd"><p class="kl">${kindTag(nx)}${nx.status==='closed'?'<span class="tag sun">모집 마감</span>':''}</p><p class="w1">${mk(nx,'date',fmt(nx.date))}${nx.time?' '+mk(nx,'time',esc(ap(nx.time))):''}</p><p class="mut">${whereN(nx,n)}</p><div class="two w">${on?`<span class="btn g0" style="cursor:default">${I('ok')}참석 중</span>`:`<button class="btn primary g1" type="button" data-attj="${esc(nx.id)}">참석하기</button>`}<button class="btn o g2" type="button">자세히</button></div></div></div>`}
-    const v=visitedIds(),n100=S.mountains.filter(m=>m.bac==='명산100'&&v.has(m.id)).length,mine=doneHikes().filter(h=>(h.attendees||[]).includes(meId)).length;const pics=doneHikes().filter(h=>kindOf(h)==='hike'&&donePh(h).length).slice(0,8);const hasBgm=!!(mdef('bgmUrl')||S.crew.bgmVer);
-    el.innerHTML=`<div class="q4"><a class="k0" href="#add">${I('calp')}일정 등록</a><button class="k1" type="button" data-sum>${I('cam')}완등사진</button><a href="#about">${I(hasBgm?'song':'flag')}${hasBgm?'주제곡':'크루 소개'}</a><a href="#rules">${I('doc')}회칙</a></div>
+    const v=visitedIds(),n100=S.mountains.filter(m=>m.bac==='명산100'&&v.has(m.id)).length,mine=doneHikes().filter(h=>(h.attendees||[]).includes(meId)).length;const pics=doneHikes().filter(h=>kindOf(h)==='hike'&&donePh(h).length).slice(0,8);
+    el.innerHTML=`<div class="q4"><a class="k0" href="#add">${I('calp')}일정 등록</a><button class="k1" type="button" data-sum>${I('cam')}완등사진</button><a href="#about">${I('card')}크루 소개</a><a href="#rules">${I('doc')}회칙</a></div>
       <div class="wd"><div><a class="tile dn" href="#book"><span>명산100 완등</span><b class="num">${mtLoaded?n100:SKN}<em> / 100곳</em></b><div class="track"><i style="width:${n100}%"></i></div></a><a class="tile at0" href="#members"><span>내 참석</span><b class="num">${mine}<em> 회</em></b></a></div><a class="tile c" href="#book" data-cone><span>${!mtLoaded?'명산100':n100>=100?'모두 올랐어요':`정상까지 ${100-n100}곳`}</span>${coneArt(n100)}</a></div>
       ${pics.length?`<section><div class="hd"><h2>완등사진</h2><button class="more" type="button" data-sum>모두 보기${I('go')}</button></div><div class="hs">${pics.map(h=>shot(h,donePh(h)[0])).join('')}</div></section>`:''}
       ${up.length>1?`<section><div class="hd"><h2>이어지는 일정</h2>${more('#schedule')}</div>${up.slice(1,4).map(h=>hkRow(h,1)).join('')}</section>`:''}`}
