@@ -3,8 +3,8 @@
 <meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="하마크루">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <style>:root{color-scheme:only light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<script src="firebase-config.js?v=3.6.0" defer></script>
-<link rel="modulepreload" href="fb.js?v=3.6.0"><link rel="modulepreload" href="vault.js?v=3.6.0">
+<script src="firebase-config.js?v=3.6.1" defer></script>
+<link rel="modulepreload" href="fb.js?v=3.6.1"><link rel="modulepreload" href="vault.js?v=3.6.1">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="hmc-sans-1.woff2?v=1" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
@@ -308,6 +308,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding-top:8px;line-
 .car{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-top:8px;height:var(--carh,320px);max-height:64vh;scrollbar-width:none;border-radius:14px}.car::-webkit-scrollbar{display:none}.car:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .car>figure{position:relative;flex:0 0 100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always;border-radius:14px;overflow:hidden;background:var(--soft)}
 .car img{width:100%;height:100%;object-fit:contain;display:block;cursor:pointer;-webkit-touch-callout:default}
+.car>figure:has(.fbx){container-type:size}.car .fbx{position:absolute;inset:0;margin:auto;width:min(100%,80cqh);height:auto;aspect-ratio:var(--phr);overflow:hidden}.car .fbx img{object-fit:cover}
 .car figcaption{position:absolute;left:10px;bottom:10px;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;line-height:1.5;background:rgba(0,0,0,.62);color:#fff;padding:2px 10px;border-radius:9px}
 .carbar{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;margin-top:8px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}.carbar button{min-height:46px;border:0;border-radius:12px;background:var(--moss);color:var(--pine);font:inherit;font-size:22px;font-weight:700;line-height:1;cursor:pointer}.carbar button:disabled{opacity:.4;cursor:default}
 .carsave{display:flex;width:100%;margin-top:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--pine)}
@@ -609,7 +610,7 @@ body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:ca
 .lend{width:100%;margin-top:8px;justify-content:flex-start;text-align:left;gap:12px;padding:8px 12px;height:auto}.lend img{width:60px;height:44px;border-radius:8px;object-fit:cover;flex:none}.lend small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
 .car2{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:8px}.car2 .btn{margin:0;padding:0 8px;min-height:52px;font-size:16px}.vrow{display:flex;gap:8px;align-items:center;margin-top:8px}.vrow .lbtn{flex:1;min-width:0;min-height:48px;display:flex;align-items:center}.vrow .btn{min-height:48px;padding:0 16px;font-size:15px;flex:none}.photorow .btn{min-height:48px}
 .up2{display:grid;grid-template-columns:1fr 2fr;gap:10px}#up_list img{object-fit:contain}.phbar .pi button::after{content:"";position:absolute;inset:-2px -2px -22px -22px}.upx{position:absolute;top:0;right:0;min-width:64px;min-height:48px;border:0;border-radius:0 12px 0 12px;background:rgba(17,17,17,.86);color:#fff;font:700 15px/1 var(--body);cursor:pointer}
-#fitSheet.pre #fit_box{aspect-ratio:10/7;width:100%}#fitSheet.pre .fitw{display:none}
+#fitSheet.af #fit_box{background:var(--soft)}#fitSheet.pre #fit_box{aspect-ratio:10/7;width:100%}#fitSheet.pre .fitw{display:none}
 .ebtn svg.i{width:18px;height:18px}.ebtn{margin-left:auto;gap:7px;min-height:48px;padding:0 16px;font-size:16px;flex:none}.hero .stline{align-items:center}
 #ps_f{display:flex;gap:8px}#ps_f input{flex:1;min-width:0;font-size:17px;min-height:52px}#ps_f .btn{min-height:52px;padding:0 18px}#ps_now{padding:14px 16px}#ps_now small{display:block;font-size:14.5px;color:var(--muted)}#ps_now b{display:block;font-size:18px;line-height:1.35}.plr .tx b{white-space:normal}.plr .ad{color:var(--fg)!important;font-size:15.5px!important}#ps_h{margin:6px 0 0;font-size:15px;font-weight:700}
 /* 고르기 버튼: 고른 쪽은 검정, 안 고른 쪽은 살구색 바탕에 테두리 */
@@ -1186,8 +1187,8 @@ body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:ca
 </div></div>
 
 <script type="module">
-import {create as fbCreate} from './fb.js?v=3.6.0';
-import {createVault,PASS_MIN} from './vault.js?v=3.6.0';
+import {create as fbCreate} from './fb.js?v=3.6.1';
+import {createVault,PASS_MIN} from './vault.js?v=3.6.1';
 (function(){
   const $=s=>document.querySelector(s);
   const S={crew:{},hikes:[],mountains:[],members:[]};
@@ -1308,11 +1309,16 @@ import {createVault,PASS_MIN} from './vault.js?v=3.6.0';
   const goBack=to=>{if(history.state&&history.state.from)history.back();else location.hash=to};
   const statusBar=h=>mayEdit(h)?`<div class="chips">${[['open','모집 중'],['closed','마감'],['done','완료'],['cancel','취소']].map(([v,l])=>`<button class="chip${h.status===v?' on':''}" type="button" data-st="${v}" data-hid="${esc(h.id)}">${l}</button>`).join('')}</div>`:'';
   const hikePhotos=h=>(S.photos||[]).filter(p=>p.hikeId===h.id).sort((a,b)=>(a.at||'').localeCompare(b.at||''));
+  // 다녀온 뒤 사진(photos/{id})은 규칙상 만들기와 지우기만 된다. 보일 부분은 작은 기록 {type:'fit',of,fit}으로 따로 남기고, 받을 때 사진에 합친다(원본 그대로)
+  let fitDocs=[];
+  const joinFits=arr=>{const m={};fitDocs=arr.filter(p=>p.type==='fit').sort((a,b)=>(a.at||'').localeCompare(b.at||''));fitDocs.forEach(f=>{m[f.of]=f});return arr.filter(p=>p.type!=='fit').map(p=>{const f=m[p.id];if(!f)return p;const {fit,...o}=p;return f.fit?{...o,fit:f.fit}:o})};
+  const dropFits=async(pid,keep)=>{for(const f of fitDocs.filter(f=>f.of===pid&&f.id!==keep&&(isStaff()||f.by===meId)))await FB.del('photos/'+f.id).catch(()=>{})};
+  const evW=h=>kindOf(h)==='hike'?'산행':'모임',picW=h=>kindOf(h)==='hike'?'산행사진':'모임 사진';
   const canSeePhotos=h=>isStaff()||(h.attendees||[]).includes(meId);
   const photoSec=h=>{if(!canEdit)return '';const ps=hikePhotos(h);const pics=ps.filter(p=>p.type!=='video'),vids=ps.filter(p=>p.type==='video');const ok=canSeePhotos(h);
-    return `<div class="hd"><h2>산행사진${pics.length?` ${pics.length}장`:''}</h2><span class="mut" style="font-size:14px">참석자만 볼 수 있어요</span></div>
-    ${!ok?`<div class="box"><div class="mu">이 산행 참석자와 운영진만 사진을 볼 수 있어요.${(h.attendees||[]).length?` (사진 ${pics.length}장${vids.length?' · 영상 '+vids.length:''})`:''}</div></div>`:
-    pics.length?`<div class="car" id="car" data-hid="${esc(h.id)}" tabindex="0" role="group" aria-label="산행사진 ${pics.length}장, 옆으로 넘겨 보기">${pics.map((p,i)=>`<figure data-pid="${esc(p.id)}"><img src="${esc(p.data||p.url)}" alt="산행사진 ${i+1}" draggable="false">${p.byName?`<figcaption>${esc(p.byName)}</figcaption>`:''}</figure>`).join('')}</div>${pics.length>1?`<div class="carbar"><button type="button" id="carPrev" aria-label="이전 사진">‹</button><span id="carNo" aria-live="polite"></span><button type="button" id="carNext" aria-label="다음 사진">›</button></div>`:''}<div class="car2"><a class="btn carsave" id="carSave">이 사진 저장</a><button class="btn ghost bad" type="button" id="carDel" data-rmp hidden>이 사진 지우기</button></div>`:'<div class="box"><div class="mu">아직 올린 사진이 없어요. 산행 후 사진을 올려 우리 산행을 기록해요.</div></div>'}
+    return `<div class="hd"><h2>${picW(h)}${pics.length?` ${pics.length}장`:''}</h2><span class="mut" style="font-size:14px">참석자만 볼 수 있어요</span></div>
+    ${!ok?`<div class="box"><div class="mu">이 ${evW(h)} 참석자와 운영진만 사진을 볼 수 있어요.${(h.attendees||[]).length?` (사진 ${pics.length}장${vids.length?' · 영상 '+vids.length:''})`:''}</div></div>`:
+    pics.length?`<div class="car" id="car" data-hid="${esc(h.id)}" tabindex="0" role="group" aria-label="${picW(h)} ${pics.length}장, 옆으로 넘겨 보기">${pics.map((p,i)=>{const im=`<img src="${esc(p.data||p.url)}" alt="${picW(h)} ${i+1}" draggable="false"${fitSt(p)}>`;return `<figure data-pid="${esc(p.id)}">${p.fit?`<span class="fbx">${im}</span>`:im}${p.byName?`<figcaption>${esc(p.byName)}</figcaption>`:''}</figure>`}).join('')}</div>${pics.length>1?`<div class="carbar"><button type="button" id="carPrev" aria-label="이전 사진">‹</button><span id="carNo" aria-live="polite"></span><button type="button" id="carNext" aria-label="다음 사진">›</button></div>`:''}<div class="car2"><a class="btn carsave" id="carSave">이 사진 저장</a><button class="btn ghost fg" type="button" id="carEd" hidden>사진 수정</button></div>`:'<div class="box"><div class="mu">아직 올린 사진이 없어요. ${evW(h)} 후 사진을 올려 우리 ${evW(h)}을 기록해요.</div></div>'}
     ${ok&&vids.length?`<div style="margin-top:8px">${vids.map(v=>`<div class="vrow"><a class="lbtn" href="${esc(v.url)}" target="_blank" rel="noopener">▶ ${esc(v.title||'동영상')}${v.byName?` · ${esc(v.byName)}`:''}</a>${(isStaff()||v.by===meId)?`<button class="btn ghost bad" type="button" data-rmp="${esc(v.id)}" aria-label="${esc(v.title||'동영상')} 링크 지우기">지우기</button>`:''}</div>`).join('')}</div>`:''}
     ${ok?`<div class="linkrow photorow" style="margin-top:10px">${pics.length<10?`<label class="btn sm ghost fg" style="cursor:pointer">${I('plus')}사진 올리기<input type="file" accept="image/*" multiple data-upphoto="${esc(h.id)}" hidden></label>`:''}<button class="btn sm ghost fg" type="button" data-upvideo="${esc(h.id)}">동영상 링크 추가</button></div><p class="note" style="margin-top:4px">${pics.length?"저장 버튼이 안 되면 사진을 길게 눌러(PC는 우클릭) 저장해요. ":""}동영상은 파일 업로드 대신 유튜브·네이버 MYBOX·카톡 등에 올린 링크를 붙여 넣어요.</p>`:''}`};
   // 장소 찾기: 크루 근처(20km 안)에서 먼저 찾고, 이어서 전국 결과를 붙인다. 같은 이름의 다른 지점을 잘못 고르지 않게 주소와 거리를 함께 보여 준다
@@ -1388,9 +1394,19 @@ import {createVault,PASS_MIN} from './vault.js?v=3.6.0';
     try{await addPhoto(vidCtx,{type:'video',url:u,title:$('#vd_title').value.trim()||'동영상',by:meId,byName:(me()||{}).name||'',at:new Date().toISOString()});$('#videoSheet').hidden=true;toast('동영상 링크를 추가했어요')}catch(e){msg.textContent='실패: '+(e.message||e)}});
   async function shrinkPhoto(file){const b=await createImageBitmap(file);return encPic(b,b.width,b.height,1600,480000)} // 산행사진은 한 장이 문서 하나. 내려받기 쉽게 JPEG
   async function addPhoto(h,p){const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);try{await FB.set('photos/'+id,{id,hikeId:h.id,...p});logAct(`${p.type==='video'?'동영상 링크 추가':'사진 올림'}: ${titleOf(h)}`)}catch(e){toast(authMsg(e));throw e}}
-  async function removePhoto(id){const ph=(S.photos||[]).find(x=>x.id===id);const hh=ph&&S.hikes.find(x=>x.id===ph.hikeId);try{await FB.del('photos/'+id);logAct(`${ph&&ph.type==='video'?'동영상 링크 삭제':'사진 삭제'}${hh?': '+titleOf(hh):''}${ph&&ph.by&&ph.by!==meId?' ('+((memById(ph.by)||{}).name||'')+' 올린 것)':''}`);toast(ph&&ph.type==='video'?'동영상 링크를 지웠어요':'사진을 지웠어요')}catch(e){toast(authMsg(e))}}
+  // 다녀온 뒤 사진 한 장 수정: 크기 조절, 바꾸기, 삭제
+  async function editPhoto(id){const p=(S.photos||[]).find(x=>x.id===id),h=p&&S.hikes.find(x=>x.id===p.hikeId);if(!h||!(isStaff()||p.by===meId))return;
+    const n=await fitPhotos([p],'완료',{own:true,af:true,who:p.by&&p.by!==meId?`${p.byName||'다른 크루원'}님이 올린 `:''});if(!n)return;if(n.del)return removePhoto(id);
+    const q=n[0],who={by:meId,byName:(me()||{}).name||''},rid=c=>c+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    try{if(q.nw){const k=rid('p');carAt={hid:h.id,i:carAt.i,pid:k};await FB.set('photos/'+k,{id:k,hikeId:h.id,data:q.data,...who,at:p.at||new Date().toISOString(),...(q.fit?{fit:q.fit}:{})});
+        try{await FB.del('photos/'+id);dropFits(id)}catch(e){toast('새 사진은 올렸는데 예전 사진이 남았어요. 예전 사진에서 삭제해 주세요');return}
+        logAct('사진 바꿈: '+titleOf(h)+(p.by&&p.by!==meId?` (${p.byName||''} 올린 것)`:''));toast('사진을 바꿨어요');return}
+      if(JSON.stringify(q.fit||null)===JSON.stringify(p.fit||null))return;
+      const k=rid('f');await FB.set('photos/'+k,{id:k,hikeId:h.id,type:'fit',of:id,fit:q.fit||null,...who,at:new Date().toISOString()});dropFits(id,k);toast('사진 크기를 맞췄어요')}catch(e){toast(authMsg(e))}}
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#carEd');if(b&&b.dataset.pid)editPhoto(b.dataset.pid)});
+  async function removePhoto(id){const ph=(S.photos||[]).find(x=>x.id===id);const hh=ph&&S.hikes.find(x=>x.id===ph.hikeId);try{await FB.del('photos/'+id);dropFits(id);logAct(`${ph&&ph.type==='video'?'동영상 링크 삭제':'사진 삭제'}${hh?': '+titleOf(hh):''}${ph&&ph.by&&ph.by!==meId?' ('+((memById(ph.by)||{}).name||'')+' 올린 것)':''}`);toast(ph&&ph.type==='video'?'동영상 링크를 지웠어요':'사진을 지웠어요')}catch(e){toast(authMsg(e))}}
   const canSeeAcct=h=>mayEdit(h)||(h.status==='done'&&(h.attendees||[]).includes(meId));
-  const acctRow=h=>{if(!h.acct)return null;if(!canSeeAcct(h))return ['정산',`<span class="mu">정산 계좌는 산행 완료 후 참석자에게 공개돼요${h.status==='done'?' (참석자만 볼 수 있어요)':''}</span>`];
+  const acctRow=h=>{if(!h.acct)return null;if(!canSeeAcct(h))return ['정산',`<span class="mu">정산 계좌는 ${evW(h)} 완료 후 참석자에게 공개돼요${h.status==='done'?' (참석자만 볼 수 있어요)':''}</span>`];
     const num=String(h.acct).trim();return ['정산',`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div><b>${esc(h.bank||'')}</b> <span style="font-variant-numeric:tabular-nums;letter-spacing:.3px">${esc(num)}</span>${h.acctName?`<div class="mu" style="font-size:12.5px">예금주 ${esc(h.acctName)}</div>`:''}</div><button class="btn sm ghost fg" type="button" data-copy="${esc(num.replace(/[^0-9]/g,''))}">계좌번호 복사</button></div>`]};
   const viaRow=h=>{const st=stopsOf(h);if(!st.length)return '';const soloS=new Set(h.solo||[]);const who=s=>(h.attendees||[]).filter(u=>!soloS.has(u)&&boardOf(h,u)===s.id).map(u=>(memById(u)||{}).name||'(탈퇴 회원)');
     const dn=h.dest?h.dest.replace(/\s*\(.*\)$/,''):(h.mountain||'도착지'),mn=h.meet||'모임 장소';
@@ -1578,7 +1594,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.6.0';
         ${hike?fold(fk('gear'),'준비물',(must.length?`<b class="must">꼭 챙기기 ${esc(must.join(', '))}</b> · `:'')+`모두 ${gear.length}가지`,gearHtml(next.gear)):''}
         ${fold(fk('who'),`참석 ${ids.length}명`,names.length?esc(names.slice(0,3).join(', '))+(ids.length>3?` 외 ${ids.length-3}명`:'')+(host||next.hostName?` · 주관 ${esc(host?host.name:next.hostName)}`:''):host||next.hostName?`주관 ${esc(host?host.name:next.hostName)}`:'아직 없어요',`${who.length?`<div class="avs">${who.slice(0,24).map(([u,m])=>`<span>${pav(m)}<small>${esc(m?m.name:'탈퇴 회원')}</small></span>`).join('')}${who.length>24?`<span><i class="pav" style="font-style:normal">+${who.length-24}</i></span>`:''}</div>`:'<div class="mu">아직 참석한 사람이 없어요.</div>'}${ids.length||mayEdit(next)?`<button class="btn ghost" type="button" data-attview="${esc(next.id)}" style="width:100%;margin-top:14px">${hike?'참석과 타는 곳':'참석한 사람'}${mayEdit(next)?' 관리':' 보기'}</button>`:''}${may&&on?`${hike?`<button class="btn ghost" type="button" data-solo="${esc(next.id)}" aria-pressed="${solo}" style="width:100%;margin-top:10px">${solo?'함께 타고 가기':'내 차로 따로 가기'}</button>${solo?'<p class="note" style="margin:8px 0 0">내 차로 따로 가는 것으로 표시했어요. 비용 분담에서 빠져요.</p>':''}`:''}<div class="outrow"><span>못 가게 됐다면</span><button class="btn ghost bad" type="button" data-attj="${esc(next.id)}">참석 취소</button></div>`:''}`)}
         ${hike&&next.status==='done'&&canEdit?fold(fk('rec'),'산행 실측 기록',recsOf(next).length?`${recsOf(next).length}명이 남겼어요`:'걸린 시간과 주차한 곳을 남겨 주세요',recSec(next)):''}
-        ${!past&&(hikePhotos(next).length||next.date<=todayISO())?fold(fk('pic'),'산행사진',hikePhotos(next).length?`${hikePhotos(next).length}장`:'오늘 찍은 사진을 올려 주세요',photoSec(next)):''}`)}
+        ${!past&&(hikePhotos(next).length||next.date<=todayISO())?fold(fk('pic'),picW(next),hikePhotos(next).length?`${hikePhotos(next).length}장`:'오늘 찍은 사진을 올려 주세요',photoSec(next)):''}`)}
         ${may&&!on?`<div class="dock"><button class="btn primary" type="button" data-attj="${esc(next.id)}">참석하기</button></div>`:''}`}
     // 산행 관리(⋯): 주관자와 운영진에게만
     const hkMenu=h=>!h||!mayEdit(h)?'':`<h4>상태</h4>${statusBar(h)}<div style="margin-top:14px">${kindOf(h)==='hike'&&!isPast(h)?`<button class="rw" type="button" data-chmt="${esc(h.id)}"><span class="tx"><b>산행지 변경</b><small>참석자는 그대로, 도착지와 유류비만 새로 계산해요</small></span>${I('go')}</button>`:''}</div>${mayDelete(h)?`<button class="btn ghost bad" type="button" data-del="${esc(h.id)}" style="width:100%;margin-top:12px">이 일정 삭제</button>`:''}`;
@@ -1660,7 +1676,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.6.0';
   let unsubPhotos=null,photoHike='';
   let unsubCmts=null;
   function onOpenHike(id){if(photoHike===id&&unsubPhotos)return;if(unsubPhotos){unsubPhotos();unsubPhotos=null}if(unsubCmts){unsubCmts();unsubCmts=null}photoHike=id;S.photos=(S.photos||[]).filter(p=>p.hikeId!==id);S.cmts=(S.cmts||[]).filter(c=>c.hikeId!==id);
-    unsubPhotos=FB.listenWhere('photos','hikeId',id,arr=>{S.photos=(S.photos||[]).filter(p=>p.hikeId!==id).concat(arr);render()},()=>{});
+    unsubPhotos=FB.listenWhere('photos','hikeId',id,arr=>{S.photos=(S.photos||[]).filter(p=>p.hikeId!==id).concat(joinFits(arr));render()},()=>{});
     unsubCmts=FB.listenWhere('comments','hikeId',id,arr=>{S.cmts=(S.cmts||[]).filter(c=>c.hikeId!==id).concat(arr);render()},()=>{})}
   const hikeCmts=h=>(S.cmts||[]).filter(c=>c.hikeId===h.id).sort((a,b)=>(a.at||'').localeCompare(b.at||''));
   const seenKey=h=>'hmc_seen_'+h.id;const seenAt=h=>{try{return localStorage.getItem(seenKey(h))||''}catch(e){return ''}};const markSeen=h=>{const cs=hikeCmts(h);if(cs.length){try{localStorage.setItem(seenKey(h),cs[cs.length-1].at||'')}catch(e){}}};
@@ -2184,7 +2200,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.6.0';
       bkMsg('관리 암호를 정했어요. 잊지 않게 안전한 곳에 적어 두세요.')}catch(e){bkMsg(e.code==='permission-denied'?authMsg(e):(e.message||String(e)),true);if(bkMode==='change'||!VT.info()){b.disabled=false;return}}
     b.disabled=false;bkForm('');bkDraw();render()});
   // 만들기 → 저장/보내기(파일을 다 만든 뒤 다시 눌러야 폰에서 저장·공유 창이 막히지 않음)
-  const BKN={meta:'크루 정보·사진',media:'주제곡',hikes:'일정',members:'크루원',mtx:'산 메모',rooms:'채팅방',msgs:'채팅',comments:'댓글',photos:'산행 사진',dms:'1:1 대화',logs:'활동 로그',tracks:'GPS 기록',pins:'비밀번호',seal:'파일 잠그기'};
+  const BKN={meta:'크루 정보·사진',media:'주제곡',hikes:'일정',members:'크루원',mtx:'산 메모',rooms:'채팅방',msgs:'채팅',comments:'댓글',photos:'산행·모임 사진',dms:'1:1 대화',logs:'활동 로그',tracks:'GPS 기록',pins:'비밀번호',seal:'파일 잠그기'};
   // 저장: 저장 창(결과를 바로 확인할 수 있음) → 공유 창 → 내려받기. 뒤의 둘은 저장됐는지 앱이 알 수 없어, 저장한 파일을 다시 골라 확인해야만 백업한 것으로 적는다
   const bkCanShare=f=>{try{return !!(navigator.canShare&&navigator.canShare({files:[f||new File(['x'],'a.txt',{type:'text/plain'})]}))}catch(e){return false}};
   // 카카오톡 같은 앱 안 브라우저(웹뷰)는 blob 내려받기가 안 된다
@@ -2249,18 +2265,19 @@ import {createVault,PASS_MIN} from './vault.js?v=3.6.0';
     if(r&&r.w&&r.h){picDim.set(key,r);return r}
     if(later){const im=new Image();im.onload=()=>{if(!im.naturalWidth)return;picDim.set(key,{w:im.naturalWidth,h:im.naturalHeight});later()};im.src=src}return null}
   let carAt={hid:'',i:0,pid:''}; // 화면을 다시 그려도 보던 사진에 머문다
+  const carR=(fs,later)=>Math.max(...fs.map(f=>{if(f.querySelector('.fbx'))return 1.25;const d=picSize(f.querySelector('img').getAttribute('src'),later);return d?d.h/d.w:.75}));
   function bindCar(){const c=$('#car');if(!c)return;const hid=c.dataset.hid,fs=[...c.children],n=fs.length;const h=S.hikes.find(x=>x.id===hid);if(!h)return;const src=i=>fs[i].querySelector('img').getAttribute('src');
     if(carAt.hid!==hid)carAt={hid,i:0,pid:fs[0].dataset.pid};
-    const fit=()=>{if(!c.isConnected||!c.clientWidth)return;const ds=fs.map((_,i)=>picSize(src(i),fit));const r=Math.max(...ds.map(d=>d?d.h/d.w:.75));c.style.setProperty('--carh',Math.round(Math.max(200,c.clientWidth*Math.min(r,1.34)))+'px')};
+    const fit=()=>{if(!c.isConnected||!c.clientWidth)return;const r=carR(fs,fit);c.style.setProperty('--carh',Math.round(Math.max(200,c.clientWidth*Math.min(r,1.34)))+'px')};
     const step=()=>n>1?fs[1].offsetLeft-fs[0].offsetLeft:1;
-    const show=i=>{carAt={hid,i,pid:fs[i].dataset.pid};if(n>1){$('#carNo').textContent=`${i+1} / ${n}`;$('#carPrev').disabled=i===0;$('#carNext').disabled=i===n-1}const p=(S.photos||[]).find(x=>x.id===carAt.pid)||{};const dl=$('#carDel'),can=isStaff()||p.by===meId;dl.hidden=!can;dl.dataset.rmp=can?p.id:'';const a=$('#carSave');a.href=src(i);a.download=`${CID}-${h.date}-${(p.byName||'').slice(0,6)}${n>1?'-'+(i+1):''}.jpg`};
+    const show=i=>{carAt={hid,i,pid:fs[i].dataset.pid};if(n>1){$('#carNo').textContent=`${i+1} / ${n}`;$('#carPrev').disabled=i===0;$('#carNext').disabled=i===n-1}const p=(S.photos||[]).find(x=>x.id===carAt.pid)||{};const ed=$('#carEd'),can=isStaff()||p.by===meId;ed.hidden=!can;ed.dataset.pid=can?p.id:'';const a=$('#carSave');a.href=src(i);a.download=`${CID}-${h.date}-${(p.byName||'').slice(0,6)}${n>1?'-'+(i+1):''}.jpg`};
     const go=i=>{i=Math.max(0,Math.min(n-1,i));c.scrollTo({left:i*step(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
     fit();const k=fs.findIndex(f=>f.dataset.pid===carAt.pid);const at=k>=0?k:Math.min(carAt.i,n-1);if(at&&c.clientWidth)c.scrollLeft=at*step();show(at);
     c.addEventListener('scroll',()=>{if(!c.clientWidth)return;const i=Math.max(0,Math.min(n-1,Math.round(c.scrollLeft/step())));if(i!==carAt.i||carAt.hid!==hid)show(i)},{passive:true});
     c.addEventListener('keydown',e=>{if(e.target!==c)return;if(e.key==='ArrowRight'){e.preventDefault();go(carAt.i+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(carAt.i-1)}});
     if(n>1){$('#carPrev').addEventListener('click',()=>go(carAt.i-1));$('#carNext').addEventListener('click',()=>go(carAt.i+1))}
     fs.forEach((f,i)=>f.querySelector('img').addEventListener('click',e=>{const p=(S.photos||[]).find(x=>x.id===f.dataset.pid)||{};viewPic(src(i),titleOf(h),[p.byName,fmt(h.date)].filter(Boolean).join(' · '),e.currentTarget)}))}
-  window.addEventListener('resize',()=>{const c=$('#car');if(c&&c.clientWidth){const n=c.children.length;const d=[...c.children].map(f=>picSize(f.querySelector('img').getAttribute('src')));const r=Math.max(...d.map(x=>x?x.h/x.w:.75));c.style.setProperty('--carh',Math.round(Math.max(200,c.clientWidth*Math.min(r,1.34)))+'px');if(n>1)c.scrollLeft=carAt.i*(c.children[1].offsetLeft-c.children[0].offsetLeft)}});
+  window.addEventListener('resize',()=>{const c=$('#car');if(c&&c.clientWidth){const n=c.children.length;const r=carR([...c.children]);c.style.setProperty('--carh',Math.round(Math.max(200,c.clientWidth*Math.min(r,1.34)))+'px');if(n>1)c.scrollLeft=carAt.i*(c.children[1].offsetLeft-c.children[0].offsetLeft)}});
 
   // ---------- 완등 축하 ----------
   // 등산 일정을 '완료'로 저장한 순간 한 번만(산행마다 기기에 기록해 다시 완료로 바꿔도 되풀이하지 않음). 숫자는 완료 처리된 산행에서만 센다
@@ -2779,13 +2796,15 @@ ${isStaff()?`<button class="btn sm ghost fg" type="button" id="mtMemoBtn" style=
   // ---------- 보일 부분 맞추기: 끌어서 옮기고, 두 손가락·막대·단추로 키운다. 맞춘 목록을 돌려주고, 뒤로 가면 null ----------
   let fitS=null;
   // ed를 주면 이미 넣은 사진 한 장의 수정 화면: {own 내가 바꿀 수 있는 사진, first 지금 메인, main 메인으로 정할 수 있음, pre}
-  function fitPhotos(list,label,ed){return new Promise(res=>{fitS={list:list.map(p=>({...p})),i:0,res,f:null,w:0,h:0,ed,mk:false};$('#fit_t').textContent=ed?'사진 수정':'보일 부분 맞추기';$('#fit_ed').hidden=!ed;$('#fitSheet').classList.toggle('ed',!!ed);$('#fitSheet').classList.toggle('ro',!!ed&&!ed.own);if(ed){$('#fit_chg').hidden=$('#fit_del').hidden=!ed.own;$('#fit_main').hidden=!ed.main;$('#fit_main').setAttribute('aria-pressed','false');$('#fit_main').textContent='메인으로 정하기'}$('#fit_ok').textContent=label;fitShow();$('#fitSheet').hidden=false;requestAnimationFrame(fitPaint)})}
-  function fitShow(){const p=fitS.list[fitS.i];fitS.f=p.fit?{...p.fit}:{x:.5,y:.5,z:1};fitS.w=fitS.h=0;$('#fitSheet').classList.toggle('pre',!!p.pre);const im=$('#fit_img');im.onload=()=>{if(!fitS)return;fitS.w=im.naturalWidth;fitS.h=im.naturalHeight;fitPaint()};im.src=srcOf(p);$('#fit_wide').src=im.src;
+  function fitPhotos(list,label,ed){return new Promise(res=>{fitS={list:list.map(p=>({...p})),i:0,res,f:null,w:0,h:0,ed,mk:false};$('#fit_t').textContent=ed?'사진 수정':'보일 부분 맞추기';$('#fit_ed').hidden=!ed;$('#fitSheet').classList.toggle('ed',!!ed);$('#fitSheet').classList.toggle('ro',!!ed&&!ed.own);{const a=!!(ed&&ed.af);$('#fitSheet').classList.toggle('af',a);$('#fit_z').min=a?.8:1;$('#fit_mid').textContent=a?'전체 보이기':'처음으로';$('#fit_how').textContent=a?'+를 누르면 틀에 꽉 차요. 끌어서 보일 부분을 옮겨요.':'끌어서 옮기고, 두 손가락이나 막대로 키워요.';$('#fit_del').textContent=a?'이 사진 삭제':'이 사진 지우기'}if(ed){$('#fit_chg').hidden=$('#fit_del').hidden=!ed.own;$('#fit_main').hidden=!ed.main;$('#fit_main').setAttribute('aria-pressed','false');$('#fit_main').textContent='메인으로 정하기'}$('#fit_ok').textContent=label;fitShow();$('#fitSheet').hidden=false;requestAnimationFrame(fitPaint)})}
+  function fitShow(){const p=fitS.list[fitS.i];fitS.f=p.fit?{...p.fit}:{x:.5,y:.5,z:fitS.ed&&fitS.ed.af?.8:1};fitS.w=fitS.h=0;$('#fitSheet').classList.toggle('pre',!!p.pre);const im=$('#fit_img');im.onload=()=>{if(!fitS)return;fitS.w=im.naturalWidth;fitS.h=im.naturalHeight;fitPaint()};im.src=srcOf(p);$('#fit_wide').src=im.src;
     const n=fitS.list.length;$('#fit_tabs').hidden=n<2;$('#fit_tabs').innerHTML=n<2?'':fitS.list.map((q,i)=>`<button type="button" class="t45" data-fi="${i}" aria-pressed="${i===fitS.i}" aria-label="${i+1}번 사진 맞추기"><img src="${esc(srcOf(q))}" alt=""${fitSt(q)}></button>`).join('');fitPaint()}
-  function fitKeep(){const f=fitS.f,p=fitS.list[fitS.i],o={x:+f.x.toFixed(3),y:+f.y.toFixed(3),z:+f.z.toFixed(2)};if(o.x===.5&&o.y===.5&&o.z===1)delete p.fit;else p.fit=o}
-  function fitPaint(){if(!fitS)return;const c=fitCss(fitS.f);$('#fit_img').style.cssText=c;$('#fit_wide').style.cssText=c;{const B=$('#fit_box'),W=B.clientWidth,k=fitS.w?Math.max(W/fitS.w,B.clientHeight/fitS.h)*fitS.f.z*Math.min(3,devicePixelRatio||1):0;$('#fit_warn').hidden=k<1.7}const z=$('#fit_z');z.value=fitS.f.z;z.setAttribute('aria-valuetext',Math.round(fitS.f.z*100)+'%')}
+  const fitAll=()=>fitS.f.z<.97; // 다녀온 뒤 사진에서만: 틀에 맞추지 않고 전체를 보인다
+  function fitKeep(){const f=fitS.f,p=fitS.list[fitS.i],o={x:+f.x.toFixed(3),y:+f.y.toFixed(3),z:+f.z.toFixed(2)};if(fitS.ed&&fitS.ed.af?fitAll():o.x===.5&&o.y===.5&&o.z===1)delete p.fit;else p.fit=o}
+  function fitPaint(){if(!fitS)return;const c=fitAll()?'object-fit:contain':fitCss(fitS.f);$('#fit_img').style.cssText=c;$('#fit_wide').style.cssText=c;{const B=$('#fit_box'),W=B.clientWidth,k=fitS.w?Math.max(W/fitS.w,B.clientHeight/fitS.h)*fitS.f.z*Math.min(3,devicePixelRatio||1):0;$('#fit_warn').hidden=fitAll()||k<1.7}const z=$('#fit_z');z.value=fitS.f.z;z.setAttribute('aria-valuetext',fitAll()?'사진 전체':Math.round(fitS.f.z*100)+'%')}
   // 틀 안에서 dx,dy만큼 옮기고 (cx,cy)를 붙잡은 채 배율을 바꾼다
-  function fitMove(dx,dy,z2,cx,cy){const B=$('#fit_box'),W=B.clientWidth,H=B.clientHeight,f=fitS.f;if(!fitS.w||!W)return;const k=Math.max(W/fitS.w,H/fitS.h),iw=fitS.w*k,ih=fitS.h*k;z2=Math.min(3,Math.max(1,z2||f.z));if(cx==null){cx=W/2;cy=H/2}
+  function fitMove(dx,dy,z2,cx,cy){const B=$('#fit_box'),W=B.clientWidth,H=B.clientHeight;let f=fitS.f;if(!fitS.w||!W)return;
+    if(fitS.ed&&fitS.ed.af){z2=Math.max(.8,z2||f.z);if(z2<.97){fitS.f={x:.5,y:.5,z:z2};fitPaint();return}if(f.z<1)f={x:.5,y:.5,z:1};z2=Math.max(1,z2)}const k=Math.max(W/fitS.w,H/fitS.h),iw=fitS.w*k,ih=fitS.h*k;z2=Math.min(3,Math.max(1,z2||f.z));if(cx==null){cx=W/2;cy=H/2}
     const ax=(L,l,p,c,d)=>{const o=p*(L-l*f.z),no=c+d-(c-o)/f.z*z2,room=L-l*z2;return room>-.5?p:Math.min(1,Math.max(0,no/room))};fitS.f={x:ax(W,iw,f.x,cx,dx),y:ax(H,ih,f.y,cy,dy),z:z2};fitPaint()}
   (()=>{const B=$('#fit_box'),P=new Map();const mid=()=>{const v=[...P.values()];return v.length>1?{x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2,d:Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)}:{x:v[0].x,y:v[0].y,d:0}};
     B.addEventListener('pointerdown',e=>{P.set(e.pointerId,{x:e.clientX,y:e.clientY});try{B.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
@@ -2794,13 +2813,13 @@ ${isStaff()?`<button class="btn sm ghost fg" type="button" id="mtMemoBtn" style=
     B.addEventListener('wheel',e=>{if(!fitS)return;e.preventDefault();const q=B.getBoundingClientRect();fitMove(0,0,fitS.f.z*(e.deltaY<0?1.08:.926),e.clientX-q.left,e.clientY-q.top)},{passive:false});
     B.addEventListener('keydown',e=>{const d={ArrowLeft:[12,0],ArrowRight:[-12,0],ArrowUp:[0,12],ArrowDown:[0,-12]}[e.key];if(d&&fitS){e.preventDefault();fitMove(d[0],d[1])}});
     $('#fit_z').addEventListener('input',e=>fitS&&fitMove(0,0,+e.target.value));document.querySelectorAll('[data-fz]').forEach(b=>b.addEventListener('click',()=>fitS&&fitMove(0,0,fitS.f.z+ +b.dataset.fz)));
-    $('#fit_mid').addEventListener('click',()=>{if(fitS){fitS.f={x:.5,y:.5,z:1};fitPaint()}});
+    $('#fit_mid').addEventListener('click',()=>{if(fitS){fitS.f={x:.5,y:.5,z:fitS.ed&&fitS.ed.af?.8:1};fitPaint()}});
     $('#fit_tabs').addEventListener('click',e=>{const b=e.target.closest('[data-fi]');if(b&&fitS){fitKeep();fitS.i=+b.dataset.fi;fitShow()}});
     $('#fit_close').addEventListener('click',()=>{$('#fitSheet').hidden=true});
     $('#fit_ok').addEventListener('click',()=>{if(!fitS||phAdd)return;fitKeep();const q=fitS;fitS=null;$('#fitSheet').hidden=true;q.list.main=q.mk;q.res(q.list)});
     $('#fit_main').addEventListener('click',()=>{if(!fitS)return;fitS.mk=!fitS.mk;const b=$('#fit_main');b.setAttribute('aria-pressed',String(fitS.mk));b.textContent=fitS.mk?'메인으로 정했어요':'메인으로 정하기'});
-    $('#fit_file').addEventListener('change',async e=>{const f=e.target.files[0],q=fitS;e.target.value='';if(!f||!q)return;const t=$('#fit_chgT');t.textContent='사진을 여는 중';let n=null;try{n=await newPhoto(f,q.ed&&q.ed.pre)}catch(x){toast('이 사진은 열 수 없어요. 다른 사진으로 해 주세요')}t.textContent='다른 사진으로 바꾸기';if(n&&fitS===q){q.list=[n];fitShow()}});
-    $('#fit_del').addEventListener('click',()=>{const q=fitS;if(!q)return;const p=q.list[0],yes=()=>{if(fitS!==q)return;fitS=null;$('#fitSheet').hidden=true;q.res({del:true})};if(p.by&&p.by!==meId)openConfirm(`${p.byName||'다른 크루원'}님이 올린 사진이에요. 지울까요?`,yes,null,'지우기');else yes()});
+    $('#fit_file').addEventListener('change',async e=>{const f=e.target.files[0],q=fitS;e.target.value='';if(!f||!q)return;const t=$('#fit_chgT');t.textContent='사진을 여는 중';let n=null;try{if(q.ed&&q.ed.af){phAdd++;try{n={data:await shrinkPhoto(f),nw:true}}finally{phAdd--}}else n=await newPhoto(f,q.ed&&q.ed.pre)}catch(x){toast('이 사진은 열 수 없어요. 다른 사진으로 해 주세요')}t.textContent='다른 사진으로 바꾸기';if(n&&fitS===q){q.list=[n];fitShow()}});
+    $('#fit_del').addEventListener('click',()=>{const q=fitS;if(!q)return;const p=q.list[0],yes=()=>{if(fitS!==q)return;fitS=null;$('#fitSheet').hidden=true;q.res({del:true})};if(q.ed.af)openConfirm(`${q.ed.who||'이 '}사진을 삭제할까요? 삭제하면 되돌릴 수 없어요.`,yes,null,'삭제');else if(p.by&&p.by!==meId)openConfirm(`${p.byName||'다른 크루원'}님이 올린 사진이에요. 지울까요?`,yes,null,'지우기');else yes()});
     new MutationObserver(()=>{if($('#fitSheet').hidden&&fitS){const q=fitS;fitS=null;P.clear();q.res(null)}}).observe($('#fitSheet'),{attributes:true,attributeFilter:['hidden']})})();
   function renderPhotos(){drawPhEd($('#photoList'),()=>curPhotos,a=>{curPhotos=a;phDirty=true},()=>$('#h_status').value!=='done',p=>canPh({hostId:$('#h_hostId').value||meId,id:$('#h_id').value},p)||!p.by||p.by===meId,true,()=>{const h=S.hikes.find(x=>x.id===$('#h_id').value);const c=h&&!isPast(h)&&coverOf({...h,photos:[]},true);return c&&c.p?c:null})}
   // 등록된 일정의 사진만 바꾸기(주관자·운영진)
