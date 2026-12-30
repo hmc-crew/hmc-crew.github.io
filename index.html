@@ -434,8 +434,6 @@ span.chip{cursor:default;min-height:40px}.chips{gap:8px}
 .sheet{background:rgba(0,0,0,.45);backdrop-filter:none}.sheet>div{border-radius:24px 24px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px))}.sheet h3{font-size:20px;font-weight:800;letter-spacing:-.02em}.sheet h3 .x{width:48px;height:48px;margin:-8px -10px -8px 0;background:none;font-size:28px;font-weight:300}
 .sheet h4{margin:10px 0 0;font-size:15px}.stline{display:flex;flex-wrap:wrap;gap:8px}
 /* 완등사진은 한 화면 가득 */
-#sumSheet{background:var(--bg);align-items:stretch}#sumSheet>div{max-height:none;height:100dvh;border-radius:0;padding:0 20px 40px;max-width:560px;gap:14px}#sumSheet h3{position:sticky;top:0;z-index:4;background:var(--bg);margin:0 -14px;padding:6px 0;min-height:60px;justify-content:flex-start;gap:0;font-size:19px;font-weight:700;flex:none}#sumSheet h3 .x{margin:0;display:grid;place-items:center}#sumSheet .seg{flex:none}
-@media(prefers-reduced-motion:no-preference){#sumSheet>div{animation:vin .22s}}
 .mas .cap{font-size:15px}.mas button{border-radius:12px}
 /* 완등 축하 */
 .cele{padding:0;background:#111;align-items:stretch}.cele>div{width:100%;max-width:560px;border-radius:0;background:#111;max-height:none;height:100dvh;padding:28px 24px calc(36px + env(safe-area-inset-bottom,0px));justify-content:flex-end;text-align:left;align-items:stretch;overflow:hidden;isolation:isolate;animation:none}.cele .bg{position:absolute;inset:0;z-index:-1}.cele .bg img,.cele .bg svg{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.cele .bg::after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.86) 62%)}
@@ -492,7 +490,6 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
    dn 다녀온 산·완등 / me 내 참석 / pl 장소·길찾기 / l1~l3 난이도(진할수록 어려움) / kd 운동·친목 / b1·b2 명산100·100+ / ca 모두 보는 메뉴 / cs 운영진 메뉴
    초록·노랑·빨강 작은 표시(tier)는 코스 정확도, 채팅방 색은 방 종류로 그대로 둔다 */
 :root{--ln:#c4c4c4;--dn:#ffdcbd;--dn2:#fff2e6;--dn-f:#6b3200;--me:#dcf0e0;--me-f:#1b5a34;--pl:#e8f3fa;--l1:#e6e8f8;--l1f:#2f3a8f;--l2:#c3c9f0;--l2f:#232d78;--l3:#4a55ad;--l3f:#fff;--kd:#f6e0f2;--kd-f:#77206a;--b1:#e2e8f0;--b1f:#2b3f59;--b2:#4d6280;--b2f:#fff;--ca:#e1ebf8;--cs:#f2e9da;--wr:#fdeeea}
-:root[data-tone=b]{--ln:#111;--dn:#ffb870;--dn2:#ffe3c7;--dn-f:#4a2200;--me:#a9dfb8;--me-f:#0c4021;--pl:#c9e5f6;--l1:#ccd1f5;--l1f:#232d78;--l2:#8c97e0;--l2f:#0d1450;--l3:#2a3591;--l3f:#fff;--kd:#efb8e4;--kd-f:#570f4c;--b1:#c5d3e6;--b1f:#1a2f4a;--b2:#2f4868;--b2f:#fff;--ca:#bcd5f5;--cs:#ecd3a6;--wr:#fbd3ca}
 .btn.ghost,.btn.g,.lbtn,.maps a,.carbar button,.carsave,.roomform .phbtn{background:#fff;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--ln)}.lbtn.on{background:var(--pine);color:var(--pine-ink);box-shadow:none}.roomform .phbtn{box-shadow:none}.btn.ghost:disabled{background:var(--line);box-shadow:none}#bk_out .btn,#bk_chkgo,#bk_make{box-shadow:none}#bk_out .btn.ghost,#bk_main:has(#bk_out:not([hidden])) #bk_make,#bk_main:has(#bk_chk:not([hidden])) :is(#bk_make,#bk_out .btn){box-shadow:inset 0 0 0 1.5px var(--ln)}
 :is(.kindsel,.astabs) button:not(.on),.sel label,.cchip{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ln)}
 .btn.g0{background:var(--me);color:var(--me-f)}.tag.at0{background:var(--me);color:var(--me-f);flex:none;font-size:14px;padding:6px 10px}
@@ -513,8 +510,74 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .cts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.cts>*{margin:0;font-size:12.5px;padding:3px 8px;border-radius:7px;line-height:1.5}.dchip{background:#ebebeb}.kstats div{background:var(--soft)}
 .lv{font-size:13px;font-weight:700;padding:3px 9px;border-radius:8px;white-space:nowrap}.lv,.course .lv{background:#ebebeb;color:var(--fg)}.lv.l하,.course .lv.l하{background:var(--l1);color:var(--l1f)}.lv.l중,.course .lv.l중{background:var(--l2);color:var(--l2f)}.lv.l상,.course .lv.l상{background:var(--l3);color:var(--l3f)}
 /* 회색 상자 안의 입력 칸은 흰색 */
-:is(#gate,#gateBox,#tab-gate) input{background:#fff;border-color:#b5b5b5}:is(#gate,#gateBox,#tab-gate) input:focus{border-color:var(--fg)}
+#gate input{background:#fff;border-color:#b5b5b5}#gate input:focus{border-color:var(--fg)}
 @media(max-width:339px){.dnb svg.i{display:none}}
+/* ===== v3.1.0 1번 시안의 포인트 색: 주황(pt)은 꼭 눌러야 할 곳과 완등, 살구(ap)는 보조 단추와 이름 동그라미, 연한 빨강(wr)은 경고. 화면 바탕과 고른 표시는 검정 그대로
+   data-tone=b 는 큰 단추와 아래 메뉴까지 주황을 쓴 비교용 */
+:root{--pt:#d1430b;--ap:#fdeee7;--apl:#f1c6b3;--go:var(--pine);--go-ink:var(--pine-ink);--nav:var(--fg);--dn:#ffd9ad;--dn2:#fff3e2;--dn-f:#5f2f00;--me:#d5edda;--pl:#e2edf4;--wr:#fbe0dc;--wrf:#8c1d12}
+:root[data-tone=b]{--go:var(--pt);--go-ink:#fff;--nav:var(--pt)}
+.btn.primary,.who .go,.herocard .bgm,.q4 .k0 svg.i{background:var(--go);color:var(--go-ink)}.btn.primary:disabled{background:var(--line);color:var(--muted)}.track i{background:var(--go)}
+.btn.ghost,.btn.g,.lbtn,.maps a,.carbar button,.carsave,.btn.dnb{background:var(--ap);color:var(--fg);box-shadow:inset 0 0 0 1px var(--apl)}#bk_out .btn,#bk_chkgo,#bk_make{box-shadow:none}#bk_out .btn.ghost{box-shadow:inset 0 0 0 1px var(--apl)}
+.btn.g0{background:var(--me);color:var(--me-f);box-shadow:none}.lbtn.on{background:var(--pine);color:var(--pine-ink);box-shadow:none}.btn.pt{background:var(--pt);color:#fff;box-shadow:none}
+.pav{background:var(--ap)}.q4 svg.i,.rw>svg.i.ca,.rw>svg.i.cs{background:var(--ap)}
+.tabbar a.on{color:var(--nav)}
+.tag.sun,.banner,.warn,#loginErrBar{background:var(--wr)!important;color:var(--wrf)!important;border-color:transparent!important}.rules em.hl{color:var(--wrf);background:var(--wr);padding:0 4px;border-radius:4px}.rules em.hl2{color:var(--pt)}.btn.bad{color:var(--bad)}
+/* 남은 날 */
+.nx .cv .tag.big,.hero .cv .tag.big{font-size:20px;font-weight:800;letter-spacing:-.02em;padding:7px 16px;line-height:1.35}
+/* 한 화면으로 열리는 창 */
+.sheet.pg{background:var(--bg);align-items:stretch}.sheet.pg>div{max-height:none;height:100dvh;border-radius:0;padding:0 20px calc(40px + env(safe-area-inset-bottom,0px));max-width:560px;gap:14px}.sheet.pg h3:first-child{position:sticky;top:0;z-index:1100;background:var(--bg);margin:0 -14px;padding:6px 0;min-height:60px;justify-content:flex-start;gap:0;font-size:19px;font-weight:700;flex:none}.sheet.pg h3:first-child .x{margin:0;display:grid;place-items:center;order:-1}.sheet.pg .seg{flex:none}
+@media(prefers-reduced-motion:no-preference){.sheet.pg>div{animation:vin .22s}}
+.pgt{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.35}.pgt+.mut{margin:2px 0 0;font-size:15px}
+.grid2.g2{grid-template-columns:1fr 1fr!important}.g2>*{min-width:0}.g2 input,.g2 select{padding:0 12px;width:100%;min-width:0}
+/* 산 정보 */
+.t4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.t4 .tile{cursor:default}.t4 .tile b{display:block;font-size:19px;line-height:1.4;letter-spacing:-.02em}.t4 .tile small{font-size:13px;font-weight:500;color:var(--muted)}.t4 .dn small{color:#3c3c3c}
+.dock>.two{grid-template-columns:1fr 1.75fr;max-width:560px;margin:0 auto}.dock .two .btn{padding:0 8px;gap:6px}.dock .two svg.i{width:21px;height:21px}
+body:has(:is(#tab-mt,#tab-add,#tab-apply):not([hidden]) .dock){padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}body:has(:is(#tab-mt,#tab-add,#tab-apply):not([hidden]) .dock) .toast:not(.big){bottom:calc(158px + env(safe-area-inset-bottom,0px))}.dock .note{margin:0 0 8px;text-align:center;font-size:15px;font-weight:600}.dock .need{background:var(--line);color:#4d4d4d}
+/* 도감 지도 */
+.tt .sg{width:148px;flex:none}.tt .sg button{min-height:44px}
+#map{background:#e2edf4}#map .leaflet-tile-pane{transition:opacity .2s}#map.far .leaflet-tile-pane{opacity:0}.mapcard{background:#e2edf4}
+.cl.on{box-shadow:0 1px 6px rgba(0,0,0,.28),inset 0 0 0 4px var(--pt)}.pt1.on i{background:var(--pt);border-color:var(--pt)}.lgd i.on{background:var(--pt);border-color:var(--pt)}.lgd{color:var(--fg)}
+/* 코스 지도 */
+#cmapSheet>div{gap:10px}#cmapSheet .pgt{display:inline}#cm_sub{display:inline;margin:0 0 0 8px;font-size:15px}#cmap{height:calc(100dvh - 478px);max-height:460px;min-height:210px;margin:0 -20px;flex:none;background:#e9ece6}#cm_ks{margin-top:0;flex:none}#cm_ks button{min-height:44px;font-size:14.5px}
+#cm_stat{display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:var(--r);padding:14px 6px;text-align:center;flex:none}#cm_stat b{display:block;font-size:21px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}#cm_stat span{font-size:14px;color:var(--muted)}
+#cm_rec{width:100%;flex:none}#cmapSheet .two{flex:none}#cmapSheet .cmwarn{margin:0;background:var(--wr);color:var(--wrf);border:0;font-weight:700}
+.cmlg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;font-size:14px}.cmlg i{display:inline-block;width:24px;height:0;border-top:4px solid var(--pt);margin-right:7px;vertical-align:4px}.cmlg .o i{border-top:3px solid #7b4fb0}.cmlg .d i{border-top:3px dashed #555}
+.cmflag{color:#111}.cmflag svg{width:34px;height:34px;display:block;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff)}.leaflet-tooltip.cmdir{background:rgba(255,255,255,.9);border:0;box-shadow:none;font:600 12px/1.4 var(--body);color:#333;padding:2px 7px;border-radius:7px}.leaflet-tooltip.cmdir::before{display:none}
+.cmme{width:34px;height:34px;border-radius:50%;background:rgba(209,67,11,.25);display:grid;place-items:center}.cmme i{width:18px;height:18px;border-radius:50%;background:var(--pt);border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+/* 참석과 타는 곳 */
+.asg{margin-top:12px}.asg h4,.asg summary{margin:0 0 2px;font-size:17px;font-weight:800;letter-spacing:-.02em}.asg h4 small{font-size:14px;font-weight:500;color:var(--muted);margin-left:4px}.asg summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:4px;list-style:none;border-top:1px solid var(--line)}.asg summary::-webkit-details-marker{display:none}.asg summary svg.i{width:20px;height:20px;transform:rotate(90deg);margin-left:auto;color:var(--muted)}.asg[open] summary svg.i{transform:rotate(-90deg)}
+.asrow{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 0;border-top:1px solid var(--line)}.asrow:first-of-type{border-top:0}.asrow>b{flex:1;min-width:0;font-size:16.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.asrow .pav{width:44px;height:44px}.asrow .aspick{position:relative;overflow:hidden}.asrow select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.asrow .aspick:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.asdrv{display:flex;align-items:center;gap:10px;margin-top:4px;padding:10px 14px;background:var(--soft);border-radius:var(--r)}.asdrv span{flex:1;font-size:15px}.asdrv span small{display:block;color:var(--muted);font-size:13.5px}.asdrv b{min-width:38px;text-align:center;font-size:18px}.asdrv .btn{min-width:48px;padding:0}
+/* 채팅 목록, 순위 */
+.rw .rend{flex:none;display:grid;justify-items:end;gap:4px;align-self:flex-start;padding-top:5px}.rw .rend small{font-size:13px;white-space:nowrap}.rw .tx .one{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank{gap:12px}.rank .medal,.medal.m1,.medal.m2,.medal.m3,.medal.mn{background:none;box-shadow:none;width:24px;font-size:18px;font-weight:800;color:var(--muted)}.rank .medal:is(.m1,.m2,.m3){color:var(--pt)}.rank .rk{flex:1;min-width:0}.rank .rk b{display:block;line-height:1.35}.rank .rk small{font-size:14px;color:var(--muted);font-weight:500}
+/* 회칙 묶음 */
+.rsec{border-top:1px solid var(--line)}.rsec:last-child{border-bottom:1px solid var(--line)}.rsec summary{display:flex;align-items:center;gap:10px;min-height:60px;cursor:pointer;list-style:none}.rsec summary::-webkit-details-marker{display:none}.rsec summary h3{flex:1;margin:0!important;padding:0!important;border:0!important;font-size:17px}.rsec summary svg.i{width:20px;height:20px;transform:rotate(90deg);color:var(--muted)}.rsec[open] summary svg.i{transform:rotate(-90deg)}.rsec ul{margin-top:0;padding-bottom:16px}
+/* 소개, 로그인 전 */
+.kvr{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:13px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5}.kvr:first-child{border-top:0}.kvr span{color:var(--muted)}.kvr b{font-weight:600}
+.bgm2{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:14px}.herocard .bgm2 .bgm{margin:0;padding:0 8px;font-size:16px;gap:8px}.bgm2 .btn{padding:0 8px;font-size:16px}
+.gform{display:grid;gap:16px}.gform input{background:#fff;border-color:#b5b5b5}.gform input:focus{border-color:var(--fg)}.gform .btn{width:100%}
+/* 가입 승인, 크루 정보 */
+.pcard{background:var(--soft);border-radius:var(--r);padding:16px}.pcard .hdr{display:flex;align-items:center;gap:12px}.pcard .hdr b{display:block;font-size:18px;line-height:1.35}.pcard .hdr small{font-size:14.5px;color:var(--muted)}.pcard p{margin:12px 0 0;font-size:15.5px}.pcard .two{margin-top:14px}.pcard .pav{width:50px;height:50px}
+.cgrp{border-top:1px solid var(--line)}.cgrp:last-of-type{border-bottom:1px solid var(--line)}.cgrp summary,#moreF summary{display:flex;align-items:center;gap:8px;min-height:60px;font-size:17px;font-weight:700;cursor:pointer;list-style:none}:is(.cgrp,#moreF) summary::-webkit-details-marker{display:none}:is(.cgrp,#moreF)>summary svg.i{width:20px;height:20px;margin-left:auto;transform:rotate(90deg);color:var(--muted);flex:none}:is(.cgrp,#moreF)[open]>summary svg.i{transform:rotate(-90deg)}.cgrp[open]{padding-bottom:18px}
+#moreF{margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}#moreF .fs:first-of-type{margin-top:8px}#moreF[open]{padding-bottom:20px}#hikeForm>.fs:first-of-type{margin-top:4px}
+#c_heroPrev img{width:100%!important;height:auto!important;aspect-ratio:16/10;object-fit:cover;object-position:50% 25%;max-height:none!important;max-width:none;border-radius:var(--r);display:block}.savebar{position:sticky;bottom:0;background:var(--bg);padding:10px 0;margin-top:8px;z-index:5}.savebar .btn{width:100%}#crewSheet>div{padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(max-width:339px){#cm_stat b{font-size:18px}.bgm2 .btn,.herocard .bgm2 .bgm{font-size:15px}}
+body[data-tab=gate] .who .go{display:none}.mtcv{height:auto!important;aspect-ratio:16/10}#bacLine:empty{display:none}
+body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:calc(206px + env(safe-area-inset-top,0px))}#cmap .leaflet-control-attribution{font-size:10px}
+@media(max-width:339px){.dock .two svg.i{display:none}}
+@media(max-width:359px){.g2 input,.g2 select{padding:0 9px;font-size:15.5px}}
+/* 간단히 보이고 눌러서 펼치기. 살구색은 누르는 곳, 흰 바탕에 가는 테두리는 표시 */
+.folds{margin-top:22px;border-bottom:1px solid var(--line)}.fold{border-top:1px solid var(--line)}.fold>summary{display:flex;align-items:center;gap:8px;min-height:68px;padding:10px 0;cursor:pointer;list-style:none}.fold>summary::-webkit-details-marker{display:none}.fold>summary .tx{flex:1;min-width:0}.fold>summary b{font-size:17px;line-height:1.35}.fold>summary small{display:block;font-size:14.5px;line-height:1.45;color:var(--muted);margin-top:1px;word-break:keep-all;overflow-wrap:anywhere}.fold>summary .must{font-size:14.5px;color:var(--wrf)}
+.fold .fw{flex:none;font-size:14px;font-weight:600;color:#4d4d4d}.fold .fw::before{content:"자세히"}.fold[open] .fw::before{content:"접기"}.fold>summary svg.i{width:20px;height:20px;transform:rotate(90deg);color:#4d4d4d;margin-left:-2px}.fold[open]>summary svg.i{transform:rotate(-90deg)}
+.fb{padding:2px 0 20px}.fb>:is(.sec,.hd):first-child{display:none}.fb>.sec{margin-top:22px!important}.fb .sec{font-size:17px}
+.hero .key dl.kv{margin-top:6px}.hero .key dl.kv dd{font-size:17px;font-weight:700}.hero .key dl.kv dd .mu{font-size:14.5px;font-weight:400}.hero .fb dl.kv{margin-top:0}.hero .fb dl.kv>:nth-child(-n+2){padding-top:4px}
+.notebox{margin-top:10px;padding:14px 16px;border-radius:var(--r);background:var(--wr);white-space:pre-line;font-size:15.5px}.notebox b{display:block;font-size:14px;color:var(--wrf);margin-bottom:2px}
+.tag,.dchip,.gearlist .gl span,span.chip,.lv{box-shadow:inset 0 0 0 1px #cfcfcf;background:#fff}.tag:is(.big,.dn,.at0,.b1,.b2,.sun,.k-sport,.k-social),.lv:is(.l하,.l중,.l상){box-shadow:none}.tag.big{background:#111}.tag.big.dn{background:var(--dn)}.tag.b1{background:var(--b1)}.tag.b2{background:var(--b2)}.tag.dn{background:var(--dn)}.tag.at0{background:var(--me)}.tag:is(.k-sport,.k-social){background:var(--kd)}.lv.l하{background:var(--l1)}.lv.l중{background:var(--l2)}.lv.l상{background:var(--l3)}.gearlist .gl b{background:none;padding:0 4px 0 0}
+.zn button,button.chip,:is(.kindsel) button:not(.on),.sel label,.btn.o,.nx .btn.o{background:var(--ap);box-shadow:inset 0 0 0 1px var(--apl);color:var(--fg)}.zn [aria-pressed=true],button.chip.on{background:var(--pine);color:var(--pine-ink);box-shadow:none}.t4 .tile:not(.dn){background:#fff;box-shadow:inset 0 0 0 1px #d6d6d6}
+@media(max-width:480px){.t4 .tile{padding:9px 14px}#tab-hk .cv{height:228px;min-height:0;aspect-ratio:auto}}
+.dock .need{box-shadow:inset 0 0 0 1px #767676}
+#mapLgd{margin:0 0 10px}#mapLgd i.ring{width:14px;height:14px;background:#fff;border:3px solid var(--pt)}#mapcard #map{height:calc(100dvh - 422px);min-height:300px;max-height:560px}#whoChip:has(.go){margin-right:8px}
 </style>
 
 </head><body>
@@ -533,8 +596,9 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
     <div class="box" id="noCrewBox" hidden style="margin-top:16px"><b>아직 개설되지 않은 크루예요</b><div class="mu" style="margin-top:4px">크루 ID <code id="noCrewId"></code>로 처음 가입하는 사람이 개설자가 됩니다. 이 크루를 만드는 분이라면 아래에서 가입해 주세요. 링크를 받은 분이라면 ID가 맞는지 보낸 분께 확인해 주세요.</div><div class="linkrow" style="margin-top:10px"><a class="lbtn on" href="#apply">개설(첫 가입)</a></div></div>
     <section id="setupSec" hidden><div class="hd"><h2>개설자 할 일</h2></div><div class="box"><b>우리 산악회 꾸미기</b><div class="mu" style="margin-top:4px">크루 이름·대표 사진·주제곡·회칙·가입 지역을 우리 산악회에 맞게 채워 주세요. 저장하면 이 안내는 사라집니다.</div><div class="linkrow" style="margin-top:10px"><button class="btn sm primary" type="button" id="setupBtn">꾸미기 시작</button><button class="btn sm ghost fg" type="button" id="shareBtn">크루 링크 복사</button></div></div></section>
     <div id="aboutHome"><div id="aboutBox">
-      <div class="herocard" id="heroCard"><img id="heroImg" src="" alt="크루 대표 사진" hidden><div class="heroph" id="heroPh"></div><div class="ov"><b id="homeName">평일 산행</b><span id="homeTag">블야 100대 명산</span></div><button class="bgm" type="button" id="bgmBtn" hidden><span class="eq"><i></i><i></i><i></i></span><span id="bgmLbl">주제곡 듣기</span></button></div>
+      <div class="herocard" id="heroCard"><img id="heroImg" src="" alt="크루 대표 사진" hidden><div class="heroph" id="heroPh"></div><div class="ov"><b id="homeName">평일 산행</b><span id="homeTag">블야 100대 명산</span></div><div class="bgm2"><button class="bgm" type="button" id="bgmBtn" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M6.5 15.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM16.5 13.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg><span class="eq"><i></i><i></i><i></i></span><span id="bgmLbl">주제곡 듣기</span></button><button class="btn ghost" type="button" id="mvBtn" hidden>뮤직비디오</button></div></div>
       <section id="introSec"><h2>소개</h2><div class="info rules" id="homeIntro"></div></section>
+      <a class="btn primary" href="#apply" id="joinBtn" hidden>가입 신청하기</a>
       <section id="mvSec" hidden><h2>뮤직비디오</h2><div class="mv" id="mvWrap"><video id="mv" controls playsinline preload="none"></video></div></section>
     </div></div>
     <div class="box" id="installBox" hidden style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:32px"><div style="flex:1 1 200px"><b>홈 화면에 앱처럼 꺼내 두기</b><div class="mu" id="installText" style="margin-top:2px"></div></div><button class="btn sm primary" type="button" id="installBtn">설치</button></div>
@@ -542,7 +606,7 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   </div>
 
   <div id="tab-about" class="view" hidden>
-    <div class="pagebar"><button class="backbtn" type="button" data-back="#members" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>크루 소개</h1></div>
+    <div class="pagebar"><button class="backbtn" type="button" data-back="#members" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>크루 소개와 주제곡</h1></div>
     <div id="aboutPage"></div>
   </div>
 
@@ -561,21 +625,21 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
     <p class="note" style="margin:0 0 20px;font-size:15px">신청하면 바로 접수되고, 운영진이 승인하면 로그인할 수 있어요.</p>
     <div class="box" id="bootNote" hidden style="margin-bottom:10px;border-color:var(--pine)"><b>아직 개설자가 없어요.</b><div class="mu" style="margin-top:4px">지금 첫 번째로 가입하는 사람이 <b>개설자</b>로 바로 등록되고, 크루 이름·대표 사진·주제곡·회칙을 직접 꾸밀 수 있어요. 크루를 만드는 분이 먼저 가입해 주세요.</div><div class="f" style="margin-top:10px"><label for="a_crewName">크루(산악회) 이름</label><input id="a_crewName" placeholder="예: 두물머리 산악회"></div><div class="f" style="margin-top:8px"><label for="a_crewShort">약칭 (2~6자, 화면 모서리 표시)</label><input id="a_crewShort" maxlength="6" placeholder="예: 두산"></div></div>
     <div class="formcard"><form id="applyForm" novalidate>
-      <div class="f"><label for="a_name">닉네임 <b style="color:var(--sun)">*</b> (2~4글자 · 중복 불가 · 로그인 아이디)</label><input id="a_name" autocomplete="off" placeholder="예: 하마대장" maxlength="4"><p class="note" id="nickMsg" style="margin-top:4px"></p></div>
-      <div class="grid2" style="margin-top:10px"><div class="f"><label for="a_pin">비밀번호 4자리 (숫자) <b style="color:var(--sun)">*</b></label><input id="a_pin" inputmode="numeric" maxlength="4" type="password" autocomplete="new-password"></div><div class="f"><label for="a_pin2">비밀번호 확인 <b style="color:var(--sun)">*</b></label><input id="a_pin2" inputmode="numeric" maxlength="4" type="password" autocomplete="new-password"></div></div><p class="note" id="w_pin" style="margin-top:4px" hidden></p>
-      <p class="note">닉네임과 비밀번호로 로그인합니다. 다른 곳에서 쓰는 비밀번호는 쓰지 마세요. 비밀번호를 잊으면 개설자에게 문의하세요.</p>
+      <div class="f"><label for="a_name">닉네임 <span class="mut" style="font-weight:500">2~4글자</span></label><input id="a_name" autocomplete="off" placeholder="예: 하마대장" maxlength="4"><p class="note" id="nickMsg" style="margin-top:4px"></p></div>
+      <div class="grid2 g2" style="margin-top:18px"><div class="f"><label for="a_pin">비밀번호</label><input id="a_pin" placeholder="숫자 4자리" inputmode="numeric" maxlength="4" type="password" autocomplete="new-password"></div><div class="f"><label for="a_pin2">한 번 더</label><input id="a_pin2" placeholder="숫자 4자리" inputmode="numeric" maxlength="4" type="password" autocomplete="new-password"></div></div><p class="note" id="w_pin" style="margin-top:4px" hidden></p>
+      <p class="note">닉네임과 비밀번호로 로그인해요. 다른 곳에서 쓰는 비밀번호는 쓰지 마세요.</p>
+      <div class="grid2 g2" style="margin-top:18px">
+        <div class="f"><label for="a_birth">태어난 해</label><input id="a_birth" inputmode="numeric" maxlength="2" placeholder="예: 81"><p class="note" id="w_birth" style="margin-top:4px" hidden></p></div>
+        <div class="f"><label for="a_gender">성별</label><select id="a_gender"><option value="">선택</option><option>남</option><option>여</option></select><p class="note" id="w_gender" style="margin-top:4px" hidden></p></div>
+      </div><p class="note" style="margin-top:4px">태어난 해는 주민등록 기준 두 자리예요. 빠른 생일은 따로 치지 않아요.</p>
       <div class="grid2" style="margin-top:10px">
-        <div class="f"><label for="a_birth">년생 <b style="color:var(--sun)">*</b> (두 자리)</label><input id="a_birth" inputmode="numeric" maxlength="2" placeholder="예: 81 (주민등록 기준)"><p class="note" id="w_birth" style="margin-top:4px" hidden></p></div>
-        <div class="f"><label for="a_gender">성별 <b style="color:var(--sun)">*</b></label><select id="a_gender"><option value="">선택</option><option>남</option><option>여</option></select><p class="note" id="w_gender" style="margin-top:4px" hidden></p></div>
-      </div><p class="note" style="margin-top:4px">년생은 주민등록상 연도 두 자리 · 빠른 생일 미적용</p>
-      <div class="grid2" style="margin-top:10px">
-        <div class="f"><label for="a_region">지역 <b style="color:var(--sun)">*</b></label><select id="a_region"><option value="">선택</option></select><p class="note" id="w_region" style="margin-top:4px" hidden></p></div>
+        <div class="f"><label for="a_region">지역</label><select id="a_region"><option value="">선택</option></select><p class="note" id="w_region" style="margin-top:4px" hidden></p></div>
         <div class="f" id="dongWrap" hidden><label for="a_dong" id="dongLabel">청주 동 이름</label><input id="a_dong" placeholder="예: 복대동"><p class="note" id="w_dong" style="margin-top:4px" hidden></p></div>
       </div>
       <input type="hidden" id="a_phone">
-      <div class="f" style="margin-top:10px"><label for="a_msg">가입 인사 <span style="font-weight:500;color:var(--muted)">(선택)</span></label><textarea id="a_msg" placeholder="간단한 인사와 함께 신청해 주세요"></textarea></div>
-      <p class="note" id="w_all" style="margin-top:10px;color:var(--sun)">필수 항목(<b>*</b>)을 모두 입력하면 가입 신청 버튼이 켜져요</p><div class="acts" style="margin-top:12px"><button class="btn primary" type="button" id="a_copy" style="flex:1" disabled>가입 신청</button><a class="btn ghost fg" id="a_chat" href="#" target="_blank" rel="noopener" hidden>운영자에게 보내기</a></div>
-      <p class="note" id="a_msgOut" style="margin-top:10px;color:var(--sun)" hidden></p>
+      <div class="f" style="margin-top:10px"><label for="a_msg">가입 인사 <span class="mut" style="font-weight:500">안 적어도 돼요</span></label><textarea id="a_msg" placeholder="간단한 인사와 함께 신청해 주세요"></textarea></div>
+      <div class="dock"><p class="note" id="w_all" style="font-weight:500">가입 인사 말고는 모두 채워 주세요</p><button class="btn primary" type="button" id="a_copy" disabled>가입 신청</button></div><div class="acts" style="margin-top:12px"><a class="btn ghost fg" id="a_chat" href="#" target="_blank" rel="noopener" hidden>운영자에게 보내기</a></div>
+      <p class="note" id="a_msgOut" role="alert" style="margin-top:10px;color:var(--wrf);font-weight:600" hidden></p>
     </form></div>
   </div>
 
@@ -604,11 +668,12 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
       </div>
       <section id="memTools" hidden><div class="hd" style="margin-bottom:0"><h2>운영</h2></div>
         <select id="meSel" hidden><option value=""></option></select>
-        <a class="rw" href="#people"><svg class="i ld cs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="tx"><b>가입 승인</b><small id="pendSub"></small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+        <button class="rw" type="button" id="btnPend"><svg class="i ld cs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="tx"><b>가입 승인</b><small id="pendSub"></small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <button class="rw" type="button" id="btnCrew"><svg class="i ld cs" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5L9 7l4 7 2.5-4 6 9.5zM7.2 10.5l1.8 1.7 1.9-1.7"/></svg><span class="tx"><b>크루 정보 꾸미기</b></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        <button class="rw" type="button" id="btnPresets" hidden><svg class="i ld cs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21zM12 7.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg><span class="tx"><b>모임 장소 관리</b></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="rw" type="button" id="btnMng" hidden><svg class="i ld cs" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h12l-3 4 3 4H6"/></svg><span class="tx"><b>장소, 탈퇴자, 활동 기록</b></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div hidden><button class="rw" type="button" id="btnPresets" hidden><svg class="i ld cs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21zM12 7.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg><span class="tx"><b>모임 장소 관리</b></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <button class="rw" type="button" id="btnNickFree" hidden><svg class="i ld cs" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM2.5 19.5c.4-3.3 2.9-5 6.5-5s6.1 1.7 6.5 5zM16 6a3 3 0 0 1 0 6M18 14.8c2 .6 3.2 2.2 3.5 4.7"/></svg><span class="tx"><b>탈퇴자 관리</b></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        <button class="rw" type="button" id="btnLog" hidden><svg class="i ld cs" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h12l-3 4 3 4H6"/></svg><span class="tx"><b>활동 로그</b></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="rw" type="button" id="btnLog" hidden><svg class="i ld cs" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h12l-3 4 3 4H6"/></svg><span class="tx"><b>활동 로그</b></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div id="bkWrap" hidden style="border-top:1px solid var(--line)"><button class="rw" type="button" id="btnBackup"><svg class="i ld cs" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg><span class="tx"><b>비밀번호 보관·자료 백업</b></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><p class="note" id="bkLine" style="margin-top:6px"></p></div>
       </section>
       <section id="guideSec"><div class="hd"><h2>크루 안내</h2></div><div class="info"><p id="rules" style="margin:0;white-space:pre-line"></p><div id="contactRow" hidden style="margin-top:8px"><span class="mut">문의</span> <b id="contact"></b></div></div></section>
@@ -619,7 +684,6 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   <div id="tab-people" class="view" hidden>
     <div class="pagebar"><button class="backbtn" type="button" data-back="#members" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>크루원과 참여 순위</h1></div>
     <p class="note" id="memCount" style="margin:0 0 4px"></p>
-    <section style="margin-top:16px" id="pendingSec" hidden><h2>가입 승인 대기</h2><div class="mtlist" id="pendlist"></div></section>
     <section><div class="hd" style="margin-top:16px"><h2>참여 순위</h2><label class="sortwrap rankwrap" style="padding-left:4px"><select id="rankKind" aria-label="순위 종류"><option value="hike">등산</option><option value="sport">운동</option><option value="social">친목</option></select></label></div><p class="note" id="rankNote" style="margin:-6px 0 8px"></p><div class="mtlist" id="ranklist"></div></section>
     <section><div class="hd"><h2>크루원 명단</h2><span id="memOrderHint" class="note" hidden>개설자, 운영진, 가입순</span></div>
       <div id="memGuest" hidden></div>
@@ -630,17 +694,17 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   </div>
 
   <div id="tab-book" class="view" hidden>
-    <div class="tt"><h1 class="pt">산 도감</h1></div>
+    <div class="tt"><h1 class="pt">산 도감</h1><div class="sg" id="viewSeg" role="group" aria-label="보는 방법"><i></i><button type="button" data-vw="0" aria-pressed="true">목록</button><button type="button" data-vw="1" aria-pressed="false">지도</button></div></div>
     <section id="bookSec">
       <div class="qwrap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM16 16l4.5 4.5"/></svg><input id="q" type="search" placeholder="산 이름이나 지역 찾기" aria-label="산 이름이나 지역" autocomplete="off" enterkeyhint="search"><button class="ib" type="button" id="fltBtn" aria-label="조건 고르기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9M15.5 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM8.5 14.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg><em id="fltN" hidden></em></button></div>
       <div class="zn" id="zones"></div>
     <div class="sg" id="bacSeg" style="margin-top:14px" role="group" aria-label="명산 목록 고르기"><i></i><button type="button" data-bac="명산100" aria-pressed="true">명산100</button><button type="button" data-bac="명산100+" aria-pressed="false">명산100+</button></div>
     <div id="bookPics"></div>
     <div id="prog" hidden></div>
-      <div class="hd" id="bookHd"><p class="mut" id="listCount"></p><div class="sg" id="viewSeg" role="group" aria-label="보는 방법" style="width:152px"><i></i><button type="button" data-vw="0" aria-pressed="true">목록</button><button type="button" data-vw="1" aria-pressed="false">지도</button></div></div>
+      <div class="hd" id="bookHd"><p class="mut" id="listCount"></p></div>
       <p class="note" id="sortNote" hidden style="margin:0 0 8px"></p>
+      <p class="lgd" id="mapLgd" hidden><span><i class="ring"></i>다녀온 산이 있는 묶음</span><span><i class="on"></i>다녀온 산</span><span><i></i>아직 안 간 산</span><span id="mapNo"></span></p>
       <div class="mapcard" id="mapcard" hidden><div id="map"></div><button class="fit" type="button" id="fitKr">전국 보기</button></div>
-      <p class="lgd" id="mapLgd" hidden><span><i class="on"></i>완등한 산</span><span><i></i>아직 안 간 산</span><span id="mapNo"></span></p>
       <div class="mtlist" id="mtlist"></div>
     </section>
   </div>
@@ -657,12 +721,12 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
     <p class="note" style="margin-top:14px">앱 자체의 구성·코드 저작권은 하이마운틴크루(HMC)에 있으며, 각 크루가 올린 사진·글·음원의 권리와 책임은 해당 크루에 있습니다.</p>
   </div>
   <div id="tab-gate" class="view" hidden>
-    <h2 style="font-size:26px;margin:12px 0 6px">크루원 로그인</h2><p class="note" style="margin:0 0 16px;font-size:15px">이 메뉴는 가입 승인된 크루원만 볼 수 있어요</p>
-    <div class="box" id="gateBox"><div style="font-size:15px;line-height:1.6"><b><span id="gateCrewName">크루</span> 크루원이신가요?</b><br>닉네임과 비밀번호로 로그인하면 일정·회칙·산 도감·크루원 정보가 열립니다.</div>
-      <div class="grid2" style="margin-top:12px"><input id="gateNick2" placeholder="닉네임" autocomplete="username"><input id="gateCode2" type="password" inputmode="numeric" maxlength="4" placeholder="비밀번호 4자리" autocomplete="current-password"></div>
-      <button class="btn primary" type="button" id="gateBtn2" style="width:100%;margin-top:8px">로그인</button><p class="note" id="gateMsg2"></p>
-      <div class="linkrow" style="margin-top:12px"><a class="lbtn" href="#apply">가입 신청</a><a class="lbtn" href="#home">홈으로</a></div>
-      <p class="note" style="margin-top:10px">가입 신청 후 운영자가 승인하면 로그인할 수 있어요. 승인 전에는 홈 화면(크루 소개·주제곡)만 볼 수 있습니다.</p></div>
+    <div id="gateBox"><h2 style="font-size:26px;line-height:1.35;margin:12px 0 20px">닉네임과 비밀번호를<br>넣어 주세요</h2>
+      <div class="gform"><div class="f"><label for="gateNick2">닉네임</label><input id="gateNick2" placeholder="예: 하마대장" autocomplete="username"></div>
+      <div class="f"><label for="gateCode2">비밀번호 4자리</label><input id="gateCode2" type="password" inputmode="numeric" maxlength="4" placeholder="숫자 4자리" autocomplete="current-password"></div>
+      <p class="note" style="margin:0">이 기기에서 하루 동안 로그인이 유지돼요.</p><p class="note" id="gateMsg2" role="alert" style="margin:0"></p>
+      <button class="btn primary" type="button" id="gateBtn2">로그인</button><a class="btn ghost" href="#apply">아직 회원이 아니에요</a></div>
+      <p class="note" style="margin-top:16px">가입 승인된 <span id="gateCrewName">크루</span> 크루원만 일정, 도감, 채팅을 볼 수 있어요.</p></div>
     <div class="box" id="gatePending" hidden style="border-color:var(--sun)"><div style="font-size:15px;line-height:1.7"><b><span id="gpName"></span>님, 가입 승인 대기 중이에요</b><br>운영진이 승인하면 로그인 때 회칙 안내로 이어지고, 회칙 확인 후 일정·도감·크루원 메뉴가 열립니다.<br><span class="mu">승인 전에는 홈 화면만 볼 수 있어요. 승인 소식은 카톡방에서 알려 드릴게요.</span></div>
       <div class="linkrow" style="margin-top:12px"><a class="lbtn" href="#home">홈으로</a><button class="lbtn" type="button" id="gpLogout" style="border:0;cursor:pointer">로그아웃</button></div></div>
     <div class="box" id="gateWait" hidden><div class="mu">로그인 상태를 확인하는 중…</div></div>
@@ -684,14 +748,18 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
       <form class="cmtform roomform" id="roomForm"><div id="replyBar" class="replybar" hidden></div><div id="phBar" class="phbar" hidden></div><button class="phbtn" type="button" id="roomPhoto" aria-label="사진 올리기" title="사진 올리기"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.5" cy="9.8" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 5 4"/></svg></button><input type="file" id="roomFile" accept="image/*" multiple hidden><input id="roomIn" placeholder="메시지 입력" aria-label="메시지 입력" autocomplete="off" maxlength="500" enterkeyhint="send"><button class="btn primary" type="submit" aria-label="보내기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-6.5z"/></svg></button></form></div>
     <div id="roomJoinBox" hidden class="box" style="margin-top:12px"></div>
   </div>
-  <div class="sheet" id="cmapSheet" hidden><div>
-    <h3><span id="cm_title">코스 지도</span><button class="x" type="button" id="cm_close" aria-label="닫기">×</button></h3>
-    <div id="cmap" style="height:58vh;min-height:300px;border-radius:12px;overflow:hidden;background:#e9ece6"></div>
-    <div id="cm_warn" class="cmwarn" hidden></div>
-    <div class="linkrow" style="margin-top:8px"><button class="btn sm primary" type="button" id="cm_me">내 위치 표시</button><button class="btn sm ghost fg" type="button" id="cm_rec">기록 시작</button><button class="btn sm ghost fg" type="button" id="cm_fit">코스 전체</button></div>
-    <div id="cm_stat" class="cmstat" hidden></div>
-    <div id="cm_tracks" class="mu" style="margin-top:8px;font-size:13px"></div>
-    <p class="note" id="cm_note" style="margin-top:6px">보라 실선은 OpenStreetMap에 등록된 등산로·소로, 주황 점선은 들머리→정상 <b>직선</b>이에요. 내 위치·기록은 폰 GPS 기준이며 <b>화면을 켜 둔 동안만</b> 갱신·기록돼요(화면이 꺼지면 멈춤). 등산로에서 120m 이상 벗어나면 경고가 떠요.</p>
+  <div class="sheet pg" id="cmapSheet" hidden><div>
+    <h3><span>코스 지도</span><button class="x" type="button" id="cm_close" aria-label="뒤로">×</button></h3>
+    <div><p class="pgt" id="cm_title"></p><p class="mut" id="cm_sub"></p></div>
+    <div class="zn" id="cm_ks" hidden></div>
+    <div id="cmap"></div>
+    <div id="cm_warn" class="cmwarn" role="alert" hidden></div>
+    <div id="cm_stat"></div>
+    <button class="btn pt" type="button" id="cm_rec">기록 시작</button>
+    <div class="two"><button class="btn ghost" type="button" id="cm_me">내 위치</button><button class="btn ghost" type="button" id="cm_fit">코스 전체</button></div>
+    <div id="cm_tracks" class="mu" style="font-size:14px"></div>
+    <p class="cmlg"><span><i></i>걸은 길</span><span class="o"><i></i>등록된 등산로</span><span class="d"><i></i>정상 방향(길 아님)</span></p>
+    <p class="note" id="cm_note" style="margin:0">보라색 선은 OpenStreetMap에 등록된 등산로와 소로이고, 점선은 들머리에서 정상까지 <b>곧게 그은 선</b>이라 실제 길이 아니에요. 내 위치와 기록은 휴대폰 GPS 기준이고 <b>화면을 켜 둔 동안만</b> 기록돼요(화면이 꺼지면 멈춤). 높이는 휴대폰이 알려 줄 때만 보여요. 등산로에서 120m 이상 벗어나면 경고가 떠요.</p>
   </div></div>
   <div class="sheet" id="msgSheet" hidden><div>
     <div class="mspre" id="ms_pre"></div>
@@ -731,28 +799,29 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 <div id="hikeSheet" hidden>
   <form id="hikeForm" novalidate>
     <span id="hikeSheetTitle" hidden></span><input type="hidden" id="h_id"><input type="hidden" id="h_mtId"><input type="hidden" id="h_bac"><input type="hidden" id="h_destLat"><input type="hidden" id="h_destLng"><input type="hidden" id="h_kind" value="hike">
-    <section class="fs"><div class="fsh"><span class="fsn">1</span>기본 정보</div>
+    <section class="fs">
     <div class="f"><label>일정 종류</label><div class="kindsel" id="kindSel"><button type="button" class="on" data-kind="hike">등산</button><button type="button" data-kind="sport">운동</button><button type="button" data-kind="social">친목</button></div></div>
-    <div class="grid2" style="margin-top:10px">
-      <div class="f"><label for="h_date" id="dateLabel">산행 일자</label><input type="date" id="h_date" required></div>
-      <div class="f"><label for="h_time" id="timeLabel">모임 시간</label><input type="time" id="h_time"></div>
-    </div>
     <div class="f kf-sport" style="margin-top:10px" hidden><label for="h_sport">운동 종류</label><input id="h_sport" list="sportList" placeholder="예: 볼링, 배드민턴"><datalist id="sportList"><option value="볼링"><option value="배드민턴"><option value="탁구"><option value="러닝"><option value="자전거"><option value="풋살"><option value="수영"><option value="골프"><option value="클라이밍"></datalist></div>
     <div class="f kf-social" style="margin-top:10px" hidden><label for="h_title">모임 제목</label><input id="h_title" placeholder="예: 11월 저녁 식사 모임"></div>
+    <div class="f sug kf-hike" style="margin-top:18px"><label for="h_mountain">어느 산으로 갈까요?</label><input id="h_mountain" required placeholder="산 이름, 초성도 돼요" autocomplete="off"><ul id="mtSug" hidden></ul><p class="note" id="bacLine" style="margin-top:4px"></p></div>
+    <div class="f kf-hike" style="margin-top:10px" id="courseSelWrap" hidden><label>코스 고르기 <span class="mut" style="font-weight:500;font-size:14px">여러 개 돼요. 도착지와 거리는 자동으로 채워져요</span></label><div class="sel" id="courseSel"></div></div>
+    <p class="note kf-hike" id="autoLine" hidden style="margin-top:8px"></p>
+    <div class="grid2 g2" style="margin-top:18px">
+      <div class="f"><label for="h_date" id="dateLabel">날짜</label><input type="date" id="h_date" required></div>
+      <div class="f"><label for="h_time" id="timeLabel">모이는 시간</label><input type="time" id="h_time"></div>
+    </div>
+    <div class="f" style="margin-top:18px"><label for="h_meet" id="meetLabel">모이는 곳</label><select id="h_meetSel" hidden><option value="">프리셋 선택 (크루 정보에서 등록)</option></select><div style="display:flex;gap:6px"><input id="h_meet" list="meetList" placeholder="적거나 목록에서 고르기" autocomplete="off" style="flex:1;min-width:0"><datalist id="meetList"></datalist><button class="btn sm ghost fg" type="button" id="placeBtn" style="white-space:nowrap">찾기</button></div><input type="hidden" id="h_meetLat"><input type="hidden" id="h_meetLng"><input type="hidden" id="h_meetAddr"><p class="note" id="meetLine" style="margin-top:4px"></p></div>
     </section>
-    <section class="fs kf-hike"><div class="fsh"><span class="fsn">2</span>산행지 · 코스</div>
-    <div class="f sug"><label for="h_mountain">산행지</label><input id="h_mountain" required placeholder="예: 속리산" autocomplete="off"><ul id="mtSug" hidden></ul><p class="note" id="bacLine" style="margin-top:4px"></p></div>
-    <div class="f" style="margin-top:10px" id="courseSelWrap" hidden><label>코스 선택 (여러 개 가능 · 고르면 도착지·거리·시간·난이도가 자동으로 채워져요)</label><div class="sel" id="courseSel"></div></div>
-    <div class="f" style="margin-top:10px" id="courseMemoWrap"><label for="h_course">코스 직접 입력 (도감에 코스가 없는 산만)</label><input id="h_course" placeholder="예: 법주사 → 문장대 (왕복)"></div>
-    <div class="grid2" style="margin-top:10px" id="manualWrap">
+    <details id="moreF"><summary><span id="moreT"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <section class="fs kf-hike">
+    <div class="f kf-hike" id="courseMemoWrap"><label for="h_course">코스 직접 입력 (도감에 코스가 없는 산만)</label><input id="h_course" placeholder="예: 법주사 → 문장대 (왕복)"></div>
+    <div class="grid2 kf-hike" style="margin-top:10px" id="manualWrap">
       <div class="f"><label for="h_dist">거리·시간</label><input id="h_dist" placeholder="예: 약 13km · 6시간"></div>
       <div class="f"><label for="h_level">난이도</label><select id="h_level"><option>하</option><option selected>중</option><option>상</option></select></div>
     </div>
-    <p class="note" id="autoLine" hidden style="margin-top:8px"></p>
     </section>
-    <section class="fs"><div class="fsh"><span class="fsn">3</span><span id="sec3Title">모임 장소 · 이동</span></div>
-    <div class="f"><label for="h_meet" id="meetLabel">모임 장소</label><select id="h_meetSel" hidden><option value="">프리셋 선택 (크루 정보에서 등록)</option></select><div style="display:flex;gap:6px"><input id="h_meet" list="meetList" placeholder="직접 입력 (자주 쓰는 장소는 목록에서 선택)" autocomplete="off" style="flex:1;min-width:0"><datalist id="meetList"></datalist><button class="btn sm ghost fg" type="button" id="placeBtn" style="white-space:nowrap">장소 검색</button></div><input type="hidden" id="h_meetLat"><input type="hidden" id="h_meetLng"><input type="hidden" id="h_meetAddr"><p class="note" id="meetLine" style="margin-top:4px"></p></div>
-    <div class="f kf-hike" style="margin-top:10px" id="stopWrap"><label for="stopIn">경유지 (중간에 태우고 내려 주는 곳 · 선택)</label><div id="stopList"></div><div style="display:flex;gap:6px;margin-top:6px"><input id="stopIn" list="meetList" placeholder="예: 금왕휴게소" autocomplete="off" style="flex:1;min-width:0"><button class="btn sm ghost fg" type="button" id="stopBtn" style="white-space:nowrap">＋ 경유지 추가</button></div><p class="note" style="margin-top:4px">가는 길에 여기서 태우고, 오는 길에 여기서 내려 줘요. 누가 어디서 타는지는 일정 화면의 '참석 현황 보기 · 관리'에서 정해요. 거리·유류비는 경유지를 거쳐 다시 계산돼요.</p></div>
+    <section class="fs"><div class="fsh"><span class="fsn">3</span><span id="sec3Title">이동</span></div>
+    <div class="f kf-hike" style="margin-top:10px" id="stopWrap"><label for="stopIn">경유지 (중간에 태우고 내려 주는 곳 · 선택)</label><div id="stopList"></div><div style="display:flex;gap:6px;margin-top:6px"><input id="stopIn" list="meetList" placeholder="예: 금왕휴게소" autocomplete="off" style="flex:1;min-width:0"><button class="btn sm ghost fg" type="button" id="stopBtn" style="white-space:nowrap">＋ 경유지 추가</button></div><p class="note" style="margin-top:4px">가는 길에 여기서 태우고, 오는 길에 여기서 내려 줘요. 누가 어디서 타는지는 산행 안내의 '참석과 타는 곳 관리'에서 정해요. 거리·유류비는 경유지를 거쳐 다시 계산돼요.</p></div>
     <div class="f kf-hike" style="margin-top:10px"><label for="h_dest">도착지 (들머리·주차장)</label><input id="h_dest" placeholder="코스를 고르면 자동으로 채워져요"><p class="note" id="destLine" style="margin-top:4px"></p></div>
     <div class="f kf-sport kf-social" style="margin-top:10px" hidden><label for="h_link">장소 링크 (선택 · 네이버/카카오 공유 링크를 붙여 넣으면 일정에 버튼으로 표시. 위 장소 검색으로 고르면 자동으로 채워져요)</label><input id="h_link" placeholder="https://naver.me/… 또는 https://place.map.kakao.com/…"></div>
     <div class="f kf-sport kf-social" style="margin-top:10px" hidden><label for="h_fee" id="feeLabel">회비 (원, 1인)</label><input id="h_fee" type="number" min="0" step="1000" inputmode="numeric" placeholder="예: 15000"></div>
@@ -783,52 +852,63 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
     <div class="f kf-hike" style="margin-top:10px"><label for="h_food">하산 맛집 (선택)</label><input id="h_food" maxlength="60" placeholder="예: 들머리 앞 OO식당 — 산채비빔밥"></div>
     <div class="f" style="margin-top:10px"><label for="h_note" id="noteLabel">안내 문구</label><textarea id="h_note" placeholder="차량 배정, 식사 등"></textarea></div>
     </section>
+    </details>
     <section class="fs" hidden id="sec7"><div class="fsh"><span class="fsn" id="sec7n">7</span>상태 · 사진</div>
     <div class="f"><label for="h_status">상태</label><select id="h_status"><option value="open">모집 중</option><option value="closed">마감</option><option value="done">완료</option><option value="cancel">취소</option></select></div>
     <div class="f kf-hike" style="margin-top:10px" id="photoWrap" hidden><label>인증사진 (최대 3장 · 자동으로 작게 줄여 저장돼요)</label><input type="file" id="h_photo" accept="image/*" multiple><div class="photos" id="photoList"></div></div>
     </section>
-    <p class="note" id="formErr" style="margin-top:10px;color:var(--sun)" hidden></p>
-    <div class="acts" style="margin-top:14px">
-      <span style="display:flex;gap:8px"><button class="btn sm ghost fg" type="button" id="h_delete">삭제</button><button class="btn sm ghost fg" type="button" id="h_cancel">취소</button></span>
-      <button class="btn primary" type="button" id="h_submit" style="flex:1">등록</button>
-    </div>
+    <div class="acts" style="margin-top:18px"><button class="btn sm ghost bad" type="button" id="h_delete">이 일정 삭제</button><button class="btn sm ghost fg" type="button" id="h_cancel">취소</button></div>
+    <div class="dock"><p class="note" id="formErr" role="alert" style="color:var(--wrf)" hidden></p><button class="btn primary" type="button" id="h_submit">등록</button></div>
   </form>
 </div>
 
 <!-- 크루 정보 -->
-<div class="sheet" id="crewSheet" hidden><div>
-  <h3>크루 정보<button class="x" type="button" id="c_cancel" aria-label="닫기">×</button></h3>
+<div class="sheet pg" id="crewSheet" hidden><div>
+  <h3><span>크루 정보 꾸미기</span><button class="x" type="button" id="c_cancel" aria-label="닫기">×</button></h3>
   <form id="crewForm">
-    <div class="grid2">
+    <div class="f" style="margin-top:10px">
+      <div id="c_heroPrev"></div><label class="btn ghost" style="cursor:pointer;gap:8px;width:100%"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3.5L9 5h6l1.5 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1zM12 9.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/></svg>대표 사진 바꾸기<input type="file" accept="image/*" id="c_heroFile" hidden></label>
+      
+      <details style="margin-top:6px"><summary class="note" style="cursor:pointer">사진을 빼거나 주소로 넣기</summary><button class="btn sm ghost" type="button" id="c_heroDel" style="margin-top:8px">사진 없이 기본 배경 쓰기</button><input id="c_heroUrl" placeholder="https://… .jpg (직접 올린 사진이 있으면 그게 우선)" style="margin-top:6px"></details></div>
+    <div class="grid2" style="margin-top:18px">
       <div class="f"><label for="c_name">크루 이름</label><input id="c_name"></div>
       <div class="f"><label for="c_short">약칭</label><input id="c_short"></div>
     </div>
     <div class="f" style="margin-top:10px"><label for="c_tag">한 줄 소개</label><input id="c_tag"></div>
     <div class="f" style="margin-top:10px"><label for="c_theme">테마색 (버튼·강조색)</label><select id="c_theme"></select></div>
-    <div class="f" style="margin-top:10px"><label>홈 대표 사진 (산악회 단체 사진·마스코트 등)</label>
-      <div class="linkrow"><label class="btn sm ghost fg" style="cursor:pointer">사진 올리기<input type="file" accept="image/*" id="c_heroFile" hidden></label><button class="btn sm ghost fg" type="button" id="c_heroDel">사진 없음(기본 배경)</button></div>
-      <div id="c_heroPrev" style="margin-top:8px"></div>
-      <p class="note">올리면 가로 1280px·350KB 이하로 줄여 저장합니다. 글자가 들어간 이미지보다 사진 자체가 잘 보이는 것을 권해요.</p>
-      <details style="margin-top:6px"><summary class="note" style="cursor:pointer">사진을 주소(URL)로 넣기</summary><input id="c_heroUrl" placeholder="https://… .jpg (직접 올린 사진이 있으면 그게 우선)" style="margin-top:6px"></details></div>
+    <div style="margin-top:20px">
+    <details class="cgrp"><summary>주제곡과 뮤직비디오<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
     <div class="f" style="margin-top:10px"><label>주제곡(BGM) — 크루 소개 화면에서 재생</label>
       <div class="linkrow"><label class="btn sm ghost fg" style="cursor:pointer">mp3 올리기 (4MB 이하)<input type="file" accept="audio/mpeg,audio/mp3,.mp3,audio/mp4,.m4a" id="c_bgmFile" hidden></label><button class="btn sm ghost fg" type="button" id="c_bgmDel">주제곡 없음</button></div>
       <p class="note" id="c_bgmInfo" style="margin-top:6px"></p>
       <details style="margin-top:6px"><summary class="note" style="cursor:pointer">음원 주소(URL)로 넣기</summary><input id="c_bgmUrl" placeholder="https://… .mp3" style="margin-top:6px"></details>
       <p class="note">저작권이 있는 음원은 권리자 허락이 있는 것만 올려 주세요.</p></div>
     <div class="f" style="margin-top:10px"><label for="c_mv">뮤직비디오·소개 영상 — 유튜브 주소 (비워 두면 숨겨짐)</label><input id="c_mv" placeholder="https://youtu.be/… 또는 https://www.youtube.com/watch?v=…"><p class="note">유튜브에 올린 영상 주소를 붙여 넣으면 크루 소개 화면에 재생창이 생깁니다. 유튜브 '공개' 또는 '일부 공개'로 올려야 재생됩니다.</p></div>
-    <div class="f" style="margin-top:10px"><label for="c_regions">가입 지역 선택지 — 한 줄에 하나 (끝에 * 를 붙이면 '동 이름' 등 세부 입력을 받음, 예: 청주*)</label><textarea id="c_regions" style="min-height:80px" placeholder="오송&#10;세종&#10;청주*"></textarea><p class="note">비워 두면 가입 신청 때 지역을 직접 적게 됩니다. '기타(직접 입력)'는 항상 포함돼요.</p></div>
+    </details>
+    <details class="cgrp"><summary>크루 소개<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
     <div class="f" style="margin-top:10px"><label for="c_intro">크루 소개 (홈 화면)</label><textarea id="c_intro" style="min-height:110px"></textarea></div>
-    <div class="f" style="margin-top:10px"><label for="c_join">회원등록 문의 링크 (오픈채팅·밴드 등)</label><input id="c_join" type="url" placeholder="https://"></div>
-    <div class="f" style="margin-top:10px"><label for="c_url">참여 신청 링크 (밴드 글·오픈채팅·구글폼)</label><input id="c_url" type="url" placeholder="https://"></div>
-    <div class="f" style="margin-top:10px"><label for="c_label">버튼 문구</label><input id="c_label" placeholder="참여 신청"></div>
-    <div class="f" style="margin-top:10px"><label for="c_contact">문의 (연락처·오픈채팅 등)</label><input id="c_contact"></div>
+    </details>
+    <details class="cgrp"><summary>회칙<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <div class="f" style="margin-top:10px"><label for="c_rulesFull">회칙 전문 — 이모지+번호로 시작하는 줄은 제목으로 표시</label><textarea id="c_rulesFull" style="min-height:160px"></textarea></div>
+    <div class="f" style="margin-top:10px"><label for="c_rules">크루 규칙 요약 (크루 탭 아래)</label><textarea id="c_rules" style="min-height:120px"></textarea></div>
+    </details>
+    <details class="cgrp"><summary>가입 지역<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <div class="f" style="margin-top:10px"><label for="c_regions">가입 지역 선택지 — 한 줄에 하나 (끝에 * 를 붙이면 '동 이름' 등 세부 입력을 받음, 예: 청주*)</label><textarea id="c_regions" style="min-height:80px" placeholder="오송&#10;세종&#10;청주*"></textarea><p class="note">비워 두면 가입 신청 때 지역을 직접 적게 됩니다. '기타(직접 입력)'는 항상 포함돼요.</p></div>
+    </details>
+    <details class="cgrp"><summary>집합 장소와 정산 기준<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
     <div class="f" style="margin-top:10px"><label for="c_meets">집합 장소 프리셋 — 한 줄에 하나: 이름 | 위도 | 경도 | 주소(선택)</label><textarea id="c_meets" style="min-height:90px" placeholder="오송역 2번 출구 | 36.6xxxx | 127.3xxxx | 충북 청주시 흥덕구 오송읍"></textarea><p class="note">좌표는 구글 지도에서 장소를 길게 누르면(PC는 우클릭) 맨 위에 뜨는 숫자를 복사하세요. 좌표가 있어야 출발·도착이 모두 들어간 길찾기 버튼이 생깁니다.</p></div>
     <div class="f" style="margin-top:10px"><label>이동 자동 계산 설정 (등산 일정의 거리·시간·통행료·유류비)</label>
       <div class="grid2"><div class="f"><label for="c_fuel">유가 (원/L) — 오피넷 충북 평균가 참고, 가끔 갱신</label><input id="c_fuel" type="number" min="0" step="10" inputmode="numeric" placeholder="예: 1650"></div><div class="f"><label for="c_eff">기준 연비 (km/L)</label><input id="c_eff" type="number" min="1" step="0.5" inputmode="decimal" placeholder="12"></div></div>
       <div class="f" style="margin-top:8px"><label for="c_kakao">카카오 REST API 키 (선택 — 있으면 통행료까지 계산, 없으면 OSM 경로로 거리·시간만)</label><input id="c_kakao" placeholder="developers.kakao.com → 내 애플리케이션 → 앱 키 → REST API 키" autocomplete="off"></div></div>
-    <div class="f" style="margin-top:10px"><label for="c_rulesFull">회칙 전문 — 이모지+번호로 시작하는 줄은 제목으로 표시</label><textarea id="c_rulesFull" style="min-height:160px"></textarea></div>
-    <div class="f" style="margin-top:10px"><label for="c_rules">크루 규칙 요약 (크루 탭 아래)</label><textarea id="c_rules" style="min-height:120px"></textarea></div>
-    <div class="acts" style="margin-top:14px;justify-content:flex-end"><button class="btn sm primary" type="submit">저장</button></div>
+    </details>
+    <details class="cgrp"><summary>신청 링크와 문의<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <div class="f" style="margin-top:10px"><label for="c_join">회원등록 문의 링크 (오픈채팅·밴드 등)</label><input id="c_join" type="url" placeholder="https://"></div>
+    <div class="f" style="margin-top:10px"><label for="c_url">참여 신청 링크 (밴드 글·오픈채팅·구글폼)</label><input id="c_url" type="url" placeholder="https://"></div>
+    <div class="f" style="margin-top:10px"><label for="c_label">버튼 문구</label><input id="c_label" placeholder="참여 신청"></div>
+    <div class="f" style="margin-top:10px"><label for="c_contact">문의 (연락처·오픈채팅 등)</label><input id="c_contact"></div>
+    </details>
+    </div>
+    <div class="savebar"><button class="btn primary" type="submit">저장</button></div>
   </form>
 </div></div>
 
@@ -879,8 +959,8 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 </div></div>
 
 <!-- 탈퇴자 관리(본인 탈퇴·강퇴자 영구 삭제, 닉네임 재사용) -->
-<div class="sheet" id="nickSheet" hidden><div>
-  <h3>탈퇴자 관리<button class="x" type="button" id="nf_close" aria-label="닫기">×</button></h3>
+<div class="sheet pg" id="nickSheet" hidden><div>
+  <h3><span>장소, 탈퇴자, 활동 기록</span><button class="x" type="button" id="nf_close" aria-label="닫기">×</button></h3><div class="seg" data-mng role="group" aria-label="관리할 것 고르기"></div>
   <p class="note" style="margin:0 0 8px">본인 탈퇴·강퇴된 크루원은 '탈퇴' 상태로 명단에 남아 있어요. 영구 삭제하면 명단·비밀번호 기록이 지워지고 그 닉네임으로 다시 가입할 수 있게 됩니다(참석 기록의 이름은 남지 않아요).</p>
   <div class="mtlist" id="nf_list" style="margin-bottom:10px"></div>
   <p class="note" style="margin:0 0 6px">명단에는 없는데 가입할 때 "이미 사용 중"으로 나오는 옛 닉네임은 여기서 풀어 주세요.</p>
@@ -896,13 +976,19 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   <div class="mtlist" id="ps_list" style="margin-top:8px"></div>
 </div></div>
 
-<!-- 참석 현황 -->
-<div class="sheet" id="attSheet" hidden><div>
-  <h3><span id="as_title">참석 현황</span><button class="x" type="button" id="as_close" aria-label="닫기">×</button></h3>
-  <input id="as_q" placeholder="닉네임 검색" autocomplete="off" hidden>
-  <p class="note" id="as_note" style="margin:0"></p>
-  <div class="astabs"><button type="button" class="on" data-astab="1">참석 <span id="as_n1"></span></button><button type="button" data-astab="2">미참석(미응답) <span id="as_n2"></span></button></div>
-  <div class="asbox"><div class="mtlist" id="as_list1"></div><div class="mtlist" id="as_list2" hidden></div></div>
+<!-- 가입 승인 -->
+<div class="sheet pg" id="pendSheet" hidden><div>
+  <h3><span>가입 승인</span><button class="x" type="button" id="pend_close" aria-label="뒤로">×</button></h3>
+  <div id="pendlist" style="display:grid;gap:12px"></div>
+</div></div>
+
+<!-- 참석과 타는 곳 -->
+<div class="sheet pg" id="attSheet" hidden><div>
+  <h3><span id="as_h">참석과 타는 곳</span><button class="x" type="button" id="as_close" aria-label="뒤로">×</button></h3>
+  <div><p class="pgt" id="as_title"></p><p class="mut" id="as_note"></p></div>
+  <div id="as_list1"></div>
+  <div id="as_tool"></div>
+  <details class="asg" id="as_rest"><summary><span id="as_n2"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><input id="as_q" type="search" placeholder="닉네임 찾기" aria-label="닉네임 찾기" autocomplete="off" hidden><div id="as_list2"></div></details>
 </div></div>
 
 <!-- 동영상 링크 -->
@@ -915,8 +1001,8 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 </div></div>
 
 <!-- 집합 장소 관리 (개설자) -->
-<div class="sheet" id="presetSheet" hidden><div>
-  <h3><span>모임 장소 관리</span><button class="x" type="button" id="pm_close" aria-label="닫기">×</button></h3>
+<div class="sheet pg" id="presetSheet" hidden><div>
+  <h3><span>장소, 탈퇴자, 활동 기록</span><button class="x" type="button" id="pm_close" aria-label="닫기">×</button></h3><div class="seg" data-mng role="group" aria-label="관리할 것 고르기"></div>
   <p class="note">여기 등록한 장소가 일정 등록의 '모임 장소' 입력칸 드롭다운에 뜹니다. 좌표가 있어야 거리·통행료·유류비 자동 계산이 돼요. 같은 출발지를 3회 이상 쓰면 자동으로 선택지에 추가됩니다.</p>
   <div class="mtlist" id="pm_list"></div>
   <div class="formcard" style="margin-top:10px"><div class="fs" style="margin-top:0"><div class="fsh">새 모임 장소</div>
@@ -940,8 +1026,8 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   <p class="note" style="margin:0 0 8px">개설자와 당사자만 볼 수 있어요. 회원끼리의 1:1 대화는 제공하지 않아요.</p>
   <div class="cmtbox"><div class="cmtlist" id="dm_list" style="max-height:52vh"></div><form class="cmtform" id="dmForm"><input id="dm_in" placeholder="메시지 입력" autocomplete="off" maxlength="500" enterkeyhint="send"><button class="btn primary" type="submit" style="white-space:nowrap">보내기</button></form></div>
 </div></div>
-<div class="sheet" id="logSheet" hidden><div>
-  <h3>활동 로그<button class="x" type="button" id="lg_close" aria-label="닫기">×</button></h3>
+<div class="sheet pg" id="logSheet" hidden><div>
+  <h3><span>장소, 탈퇴자, 활동 기록</span><button class="x" type="button" id="lg_close" aria-label="닫기">×</button></h3><div class="seg" data-mng role="group" aria-label="관리할 것 고르기"></div>
   <p class="note" id="lg_note" style="margin:0 0 8px">개설자만 볼 수 있어요 · 최근 60일</p>
   <div class="searchbox" style="margin-bottom:8px"><input id="lg_q" placeholder="닉네임·내용 검색" autocomplete="off"></div>
   <div id="lg_body" class="lglist"></div>
@@ -964,7 +1050,7 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 </div></div>
 
 <!-- 완등사진(산별 정상 단체사진) -->
-<div class="sheet" id="sumSheet" hidden><div>
+<div class="sheet pg" id="sumSheet" hidden><div>
   <h3><button class="x" type="button" id="sum_close" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>완등사진</span></h3>
   <div class="seg" id="sum_seg" role="group" aria-label="완등사진 보는 방법"><i></i><button type="button" data-sumv="mt">산별로 보기</button><button type="button" data-sumv="pic">사진 모아 보기</button></div>
   <p class="note" id="sum_note" style="margin:0"></p>
@@ -1011,7 +1097,7 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 <!-- 완등 축하 -->
 <div class="sheet cele" id="celeSheet" role="dialog" aria-modal="true" aria-labelledby="cele_t" hidden><div>
   <div class="bg" id="cele_bg"></div>
-  <h3 id="cele_t"></h3><p id="cele_p"></p><button type="button" id="cele_x">닫기</button>
+  <h3 id="cele_t"></h3><p id="cele_p"></p><small id="cele_cap" style="margin-top:8px;font-size:13px;opacity:.85"></small><button type="button" id="cele_x">좋아요</button>
 </div></div>
 
 <!-- 사진 크게 보기(채팅방·산행사진·완등사진 공용) — 다른 창 위에 뜨도록 맨 뒤에 둔다 -->
@@ -1064,6 +1150,9 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
   const tm=m=>{m=Number(m)||0;const h=Math.floor(m/60),r=m%60;return h?(r?`${h}시간 ${r}분`:`${h}시간`):`${r}분`};
   const stTag=h=>h.status==='closed'?'<span class="tag sun">마감</span>':h.status==='cancel'?'<span class="tag off">취소</span>':h.status==='done'?'<span class="tag off">완료</span>':'<span class="tag">모집 중</span>';
   const isPast=h=>h.status==='done'||h.status==='cancel'||pd(h.date)<today();
+  // 펼침 줄: 제목과 짧은 요약만 보이고, 줄 전체를 누르면 펼쳐진다. 화면을 다시 그려도 펼친 줄은 그대로
+  const foldOn=new Set();document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.fold;if(!k)return;e.target.open?foldOn.add(k):foldOn.delete(k);if(e.target.open&&e.target.querySelector('#car')){try{bindCar()}catch(x){}}},true);
+  const fold=(k,t,sum,body)=>String(body||'').trim()?`<details class="fold" data-fold="${esc(k)}"${foldOn.has(k)?' open':''}><summary><span class="tx"><b>${t}</b>${sum?`<small>${sum}</small>`:''}</span><span class="fw" aria-hidden="true"></span>${I('go')}</summary><div class="fb">${body}</div></details>`:'';
   let flipAt=0;
   const leftTag=h=>{if(h.status==='cancel')return '취소된 일정';if(isPast(h))return h.status==='done'?'다녀온 산행':'지난 일정';const n=leftN(h.date);if(!n)return '오늘';if(!flipAt)flipAt=Date.now();const e=Date.now()-flipAt,go=e<1100;return `<i class="fl num${go?' go':''}"${go?` style="--e:-${e}ms"`:''} aria-label="${n}"><span>${n}</span>${go?`<s aria-hidden="true">${n+1}</s>`:''}</i>일 남음`};
   // 바뀐 날짜·시간·장소는 산행이 끝날 때까지 형광펜으로 알려 준다(hikes.chg — 편집할 때 이전 값을 남김)
@@ -1144,19 +1233,32 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
     document.querySelectorAll('[data-purge]').forEach(b=>b.addEventListener('click',()=>{if(b.textContent!=='정말 삭제'){b.textContent='정말 삭제';setTimeout(()=>{if(b.isConnected)b.textContent='영구 삭제'},4000);return}const m=memById(b.dataset.purge);if(!m||m.role==='owner'||m.status!=='out')return;releaseKey(m.nameKey||normKey(m.name));S.members=S.members.filter(x=>x.id!==m.id);save();renderOutList();toast(`${m.name}님을 영구 삭제했어요. 같은 닉네임으로 다시 가입할 수 있어요`)}))}
   $('#btnNickFree').addEventListener('click',()=>{$('#nf_name').value='';$('#nf_msg').textContent='';renderOutList();$('#nickSheet').hidden=false});$('#nf_close').addEventListener('click',()=>$('#nickSheet').hidden=true);
   $('#nf_go').addEventListener('click',()=>{const n=$('#nf_name').value.trim();const k=normKey(n);const msg=$('#nf_msg');if(!k){msg.textContent='닉네임을 적어 주세요';return}if(S.members.some(m=>normKey(m.name)===k)){msg.textContent='현재 크루원 명단에 있는 닉네임이에요. 먼저 크루원 편집에서 삭제해 주세요';return}releaseKey(k);save();msg.textContent=`'${n}' 닉네임을 풀었어요. 이제 새로 가입할 수 있어요`;toast(msg.textContent)});
+  // 장소·탈퇴자·활동 기록: 한 줄에서 열고 위쪽 단추로 오간다(볼 수 있는 것만 나옴)
+  const MNG=[['btnPresets','장소','presetSheet'],['btnNickFree','탈퇴자','nickSheet'],['btnLog','활동 기록','logSheet']];
+  const openMng=k=>{const on=MNG.filter(x=>!$('#'+x[0]).hidden);const t=k||on[0]&&on[0][0];if(!t)return;hideSheetsSilently();$('#'+t).click();document.querySelectorAll('[data-mng]').forEach(el=>{el.innerHTML='<i></i>'+on.map(x=>`<button type="button" data-mg="${x[0]}">${x[1]}</button>`).join('');el.hidden=on.length<2;setSg(el,on.findIndex(x=>x[0]===t),on.length);el.querySelectorAll('[data-mg]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.mg!==t){if(t==='btnLog')closeLogs();openMng(b.dataset.mg)}}))})};
+  $('#btnMng').addEventListener('click',()=>openMng());$('#btnPend').addEventListener('click',()=>{$('#pendSheet').hidden=false});$('#pend_close').addEventListener('click',()=>{$('#pendSheet').hidden=true});
+  document.querySelectorAll('.sheet.pg h3:first-child .x').forEach(b=>{b.innerHTML=I('back');b.setAttribute('aria-label','뒤로')});
   let attCtx='';
-  function openAtt(id){attCtx=id;$('#as_q').value='';renderAttSheet();$('#attSheet').hidden=false}
-  function renderAttSheet(){const h=S.hikes.find(x=>x.id===attCtx);if(!h)return;const q=$('#as_q').value.trim().toLowerCase().replace(/\s/g,'');const mg=mayEdit(h);$('#as_q').hidden=!mg;
-    $('#as_title').textContent=`참석 현황 · ${titleOf(h)}`;$('#as_note').textContent=mg?'이름을 누르면 참석 ↔ 미참석으로 바뀝니다 (운영진·주관자)':'참석 여부는 일정 화면의 참석 버튼으로 바꿀 수 있어요';
-    const ids=new Set(h.attendees||[]);const RR={owner:0,staff:1};const order=h.attendees||[];const all=S.members.filter(m=>m.status==='active'||ids.has(m.id)).filter(m=>!q||m.name.toLowerCase().replace(/\s/g,'').includes(q)).sort((a,b)=>{const ra=RR[a.role]??2,rb=RR[b.role]??2;if(ra!==rb)return ra-rb;const ia=order.indexOf(a.id),ib=order.indexOf(b.id);if(ia>=0&&ib>=0&&ia!==ib)return ib-ia;return a.name.localeCompare(b.name,'ko')});
-    const solos=new Set(h.solo||[]);const hk=kindOf(h)==='hike';const stops=stopsOf(h);
-    const brd=m=>{const cur=boardOf(h,m.id);if(mg)return `<label style="grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);margin-top:-2px">탑승·하차<select data-board="${m.id}" style="flex:1;min-width:0">${[['',(h.meet||'모임 장소')+' (출발지)']].concat(stops.map(s=>[s.id,s.name])).map(([v,l])=>`<option value="${v}"${cur===v?' selected':''}>${esc(l)}</option>`).join('')}</select></label>`;return cur?`<span style="grid-column:1/-1;font-size:13px;color:var(--muted)">${esc(stops.find(s=>s.id===cur).name)}에서 타고 내려요</span>`:''};const row=(m,on)=>{const so=on&&solos.has(m.id);return `<div class="asrow" style="display:grid;grid-template-columns:1fr 92px${on&&mg&&hk?' 84px':''};align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)"><button type="button" data-asid="${m.id}" ${mg?'':'disabled'} style="all:unset;cursor:${mg?'pointer':'default'};display:flex;align-items:center;gap:4px;min-width:0;font-weight:700;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.role==='owner'?CROWN('gold'):m.role==='staff'?CROWN('silver'):''}${esc(m.name)}</button><span class="tag${on&&!so?'':' off'}" style="text-align:center;justify-self:stretch;${on&&!so?'background:var(--pine);color:var(--pine-ink)':''}">${so?'개인 이동':on?'참석':'미참석'}</span>${on&&mg&&hk?`<button class="btn sm ghost fg" type="button" data-assolo="${m.id}" style="white-space:nowrap;justify-self:stretch;padding:7px 0;${so?'':'color:var(--muted)'}">${so?'해제':'개인 이동'}</button>`:''}${on&&hk&&!so&&stops.length?brd(m):''}</div>`};
-    const known=new Set(S.members.map(m=>m.id));const ghosts=(h.attendees||[]).filter(u=>!known.has(u)).map(u=>({id:u,name:'(탈퇴·삭제된 회원)',role:'member'}));const a=all.filter(m=>ids.has(m.id)).concat(q?[]:ghosts),b=all.filter(m=>!ids.has(m.id));$('#as_n1').textContent=`${(h.attendees||[]).length}명`;$('#as_n2').textContent=`${S.members.filter(m=>m.status==='active'&&!ids.has(m.id)).length}명`;
-    $('#as_list1').innerHTML=a.map(m=>row(m,true)).join('')||`<div class="more">${q?'검색 결과 없음':'아직 참석자가 없어요'}</div>`;$('#as_list2').innerHTML=b.map(m=>row(m,false)).join('')||'<div class="more">없음</div>';
-    if(mg)document.querySelectorAll('[data-board]').forEach(se=>se.addEventListener('change',()=>{const h2=S.hikes.find(x=>x.id===attCtx);if(!h2)return;const b={...(h2.board||{})};if(se.value)b[se.dataset.board]=se.value;else delete b[se.dataset.board];h2.board=b;renderAttSheet();save()}));
-    if(mg)document.querySelectorAll('[data-assolo]').forEach(bt=>bt.addEventListener('click',()=>{const h2=S.hikes.find(x=>x.id===attCtx);if(!h2)return;const id=bt.dataset.assolo;h2.solo=(h2.solo||[]).filter(x=>x!==id);if(bt.textContent.trim()!=='해제')h2.solo.push(id);renderAttSheet();save()}));
-    if(mg)document.querySelectorAll('[data-asid]').forEach(bt=>bt.addEventListener('click',()=>{const h2=S.hikes.find(x=>x.id===attCtx);if(!h2)return;h2.attendees=(h2.attendees||[]).slice();const id=bt.dataset.asid;const i=h2.attendees.indexOf(id);if(i>=0){h2.attendees.splice(i,1);h2.solo=(h2.solo||[]).filter(x=>x!==id);if(h2.board&&h2.board[id]){const b={...h2.board};delete b[id];h2.board=b}autoLeaveHikeRoom(h2,id)}else h2.attendees.push(id);h2.people=String(h2.attendees.length);renderAttSheet();save()}))}
-  $('#as_close').addEventListener('click',()=>$('#attSheet').hidden=true);$('#as_q').addEventListener('input',renderAttSheet);document.querySelectorAll('[data-astab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-astab]').forEach(x=>x.classList.toggle('on',x===b));$('#as_list1').hidden=b.dataset.astab!=='1';$('#as_list2').hidden=b.dataset.astab!=='2';$('.asbox').scrollTop=0}));
+  function openAtt(id){attCtx=id;$('#as_q').value='';$('#as_rest').open=false;renderAttSheet();$('#attSheet').hidden=false}
+  // 타는 곳마다 묶어 보여 준다. 주관자와 운영진은 이름 옆에서 타는 곳, 따로 가기, 참석 빼기를 고른다
+  function renderAttSheet(){const h=S.hikes.find(x=>x.id===attCtx);if(!h)return;const mg=mayEdit(h),hk=kindOf(h)==='hike',ids=h.attendees||[],stops=hk?stopsOf(h):[],solos=new Set(hk?h.solo||[]:[]),drv=Math.max(0,Number(h.drivers)||0);
+    const RR={owner:0,staff:1},ord=(a,b)=>(RR[a.role]??2)-(RR[b.role]??2)||a.name.localeCompare(b.name,'ko');
+    $('#as_h').textContent=hk?'참석과 타는 곳':'참석한 사람';$('#as_title').textContent=`${hk?cleanMt(h.mountain):titleOf(h)} · ${fmt(h.date)}`;$('#as_note').textContent=`${ids.length}명 참석${hk&&ids.length?`, 운전자 ${drv}명`:''}`;
+    const ms=ids.map(u=>memById(u)||{id:u,name:'(탈퇴·삭제된 회원)',role:'member'}).sort(ord),at=m=>solos.has(m.id)?'@solo':boardOf(h,m.id);
+    const gs=[{id:'',name:hk?h.meet||'모이는 곳':'',sub:''}].concat(stops.map(x=>({id:x.id,name:x.name,sub:'가는 길에 태움'})),hk?[{id:'@solo',name:'내 차로 따로',sub:'비용 분담에서 빠져요'}]:[]);
+    const nm=m=>`${pav(m)}<b>${m.role==='owner'?CROWN('gold'):m.role==='staff'?CROWN('silver'):''}${esc(m.name)}</b>`;
+    const sel=m=>`<label class="btn sm ghost aspick">바꾸기<select data-asat="${esc(m.id)}" aria-label="${esc(m.name)} 타는 곳">${gs.map(x=>`<option value="${esc(x.id)}"${x.id===at(m)?' selected':''}>${esc(x.name||'참석')}</option>`).join('')}<option value="@out">참석에서 빼기</option></select></label>`;
+    $('#as_list1').innerHTML=ids.length?gs.map(x=>{const l=ms.filter(m=>at(m)===x.id);return l.length||(x.id&&x.id!=='@solo')?`<section class="asg">${x.name?`<h4>${esc(x.name)}<small>${[x.sub,l.length?l.length+'명':'아직 없어요'].filter(Boolean).join(' · ')}</small></h4>`:''}${l.map(m=>`<div class="asrow">${nm(m)}${mg?sel(m):''}</div>`).join('')}</section>`:''}).join(''):'<div class="box"><div class="mu">아직 참석한 사람이 없어요.</div></div>';
+    $('#as_tool').innerHTML=mg&&hk?`<div class="asdrv"><span>운전자<small>차량 ${Math.max(1,drv||1)}대, 운전자는 비용에서 빠져요</small></span><button class="btn sm ghost" type="button" data-asdrv="-1" aria-label="운전자 줄이기">−</button><b>${drv}명</b><button class="btn sm ghost" type="button" data-asdrv="1" aria-label="운전자 늘리기">+</button></div>${isPast(h)?'':`<button class="btn ghost" type="button" id="as_stop" style="width:100%;margin-top:10px">타는 곳 추가</button>`}`:'';
+    const q=$('#as_q').value.trim().toLowerCase().replace(/\s/g,''),rest=S.members.filter(m=>m.status==='active'&&!ids.includes(m.id)).sort(ord);$('#as_rest').hidden=!rest.length;$('#as_q').hidden=rest.length<8;$('#as_n2').textContent=`참석하지 않은 크루원 ${rest.length}명`;
+    $('#as_list2').innerHTML=rest.filter(m=>!q||m.name.toLowerCase().replace(/\s/g,'').includes(q)).map(m=>`<div class="asrow">${nm(m)}${mg?`<button class="btn sm ghost" type="button" data-asid="${esc(m.id)}">참석 넣기</button>`:''}</div>`).join('')||'<div class="more">찾는 이름이 없어요</div>';
+    if(!mg)return;const ed=fn=>{const h2=S.hikes.find(x=>x.id===attCtx);if(!h2)return;fn(h2);renderAttSheet();save()};
+    document.querySelectorAll('[data-asat]').forEach(e=>e.addEventListener('change',()=>ed(h2=>{const id=e.dataset.asat,v=e.value,b={...(h2.board||{})};h2.solo=(h2.solo||[]).filter(x=>x!==id);delete b[id];
+      if(v==='@out'){h2.attendees=(h2.attendees||[]).filter(x=>x!==id);h2.people=String(h2.attendees.length);autoLeaveHikeRoom(h2,id)}else if(v==='@solo')h2.solo.push(id);else if(v)b[id]=v;if(h2.board||v&&v[0]!=='@')h2.board=b})));
+    document.querySelectorAll('[data-asid]').forEach(e=>e.addEventListener('click',()=>ed(h2=>{h2.attendees=(h2.attendees||[]).concat(e.dataset.asid);h2.people=String(h2.attendees.length)})));
+    document.querySelectorAll('[data-asdrv]').forEach(e=>e.addEventListener('click',()=>ed(h2=>{const n=Math.max(0,(Number(h2.drivers)||0)+Number(e.dataset.asdrv));h2.drivers=String(n);h2.cars=String(Math.max(1,n||1))})));
+    const st=$('#as_stop');if(st)st.addEventListener('click',()=>{hideSheetsSilently();openHike(attCtx);setTimeout(()=>{$('#moreF').open=true;$('#stopWrap').scrollIntoView({block:'center'});$('#stopIn').focus({preventScroll:true})},120)})}
+  $('#as_close').addEventListener('click',()=>$('#attSheet').hidden=true);$('#as_q').addEventListener('input',renderAttSheet);
   let vidCtx=null;
   $('#vd_close').addEventListener('click',()=>$('#videoSheet').hidden=true);
   $('#vd_add').addEventListener('click',async()=>{const u=$('#vd_url').value.trim();const msg=$('#vd_msg');if(!/^https?:\/\//.test(u)){msg.textContent='https:// 로 시작하는 링크를 넣어 주세요';return}if(!vidCtx)return;
@@ -1171,7 +1273,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
     const dn=h.dest?h.dest.replace(/\s*\(.*\)$/,''):(h.mountain||'도착지'),mn=h.meet||'모임 장소';
     const go=[mn].concat(st.map(s=>{const w=who(s);return s.name+(w.length?` (탑승 ${w.length}명: ${w.join(', ')})`:'')}),[dn]);
     const back=[dn].concat(st.slice().reverse().map(s=>{const w=who(s);return s.name+(w.length?` (하차 ${w.length}명)`:'')}),[mn]);
-    return `<div style="line-height:1.6"><div><b>가는 길</b> ${esc(go.join(' → '))}</div><div><b>오는 길</b> ${esc(back.join(' → '))}</div>${mayEdit(h)?'<div class="note">누가 어디서 타는지는 아래 \'참석 현황 보기 · 관리\'에서 정해요</div>':''}</div>`};
+    return `<div style="line-height:1.6"><div><b>가는 길</b> ${esc(go.join(' → '))}</div><div><b>오는 길</b> ${esc(back.join(' → '))}</div>${mayEdit(h)?'<div class="note">누가 어디서 타는지는 아래 \'참석과 타는 곳 관리\'에서 정해요</div>':''}</div>`};
   const attRow=h=>{const n=(h.attendees||[]).length;return ['참석',`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-size:17px">${n}명</b><button class="btn sm ghost fg" type="button" data-attview="${esc(h.id)}">참석 현황 보기${mayEdit(h)?' · 관리':''}</button></div>`]};
   const delBtn=h=>mayDelete(h)?`<button class="btn sm ghost fg" type="button" data-del="${esc(h.id)}" style="color:#c02617;border-color:#c02617">삭제</button>`:'';
   const urlIn=t=>{const m=String(t||'').match(/https?:\/\/[^\s"'<>]+/);return m?m[0]:(/^[\w.-]+\.[a-z]{2,}\/\S*/i.test(String(t||'').trim())?'https://'+String(t).trim():'')};
@@ -1256,7 +1358,8 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
     brown:{n:'흙 갈색',l:['#7c4a1e','#ffffff','#f5ebe1']}};
   // 예전 기본값(소나무 초록 'pine')과 빈 값은 새 기본인 검정으로 본다. 초록을 쓰고 싶은 크루는 'forest'를 고른다
   const themeKey=()=>THEMES[cv('theme')]?cv('theme'):'ink';
-  function applyTheme(){const [p,ink,moss]=THEMES[themeKey()].l;const st=document.documentElement.style;st.setProperty('--pine',p);st.setProperty('--pine-ink',ink);st.setProperty('--moss',moss)}
+  function applyTheme(){const [p,ink,moss]=THEMES[themeKey()].l;const st=document.documentElement.style,own=themeKey()==='ink';for(const [k,v] of [['--pt',p],['--ap',moss],['--apl','#d4d4d4']])own?st.removeProperty(k):st.setProperty(k,v); // 다른 테마색을 고른 크루는 포인트 색도 그 색
+    st.setProperty('--pine',p);st.setProperty('--pine-ink',ink);st.setProperty('--moss',moss)}
   // 회칙: 문단→목록. '라벨: 내용' 줄은 라벨 굵게, 괄호만 있는 줄은 보조 설명, '예시:'는 박스. 글자 단위 줄바꿈 방지(keep-all)
   function rulesLines(lines){return lines.map(l=>{l=l.trim();if(!l)return '';l=l.replace(/!{3,}/g,'!');
       const isNote=/^\(.*\)$/.test(l);const isEx=/^예시\s*:/.test(l)||/^[^\s\/]{1,8}\/\d{2}\/[남여]\/[^\/]+\/\d{6}$/.test(l);const sub=/^(등산|친목|운동)(\([^)]*\))?\s*[:：]/.test(l)||/^\(등산\)|^\(운동\)|^\(친목\)/.test(l);
@@ -1273,12 +1376,12 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
   $('#ackChk2').addEventListener('change',e=>{if(e.target.checked)ackRules()});
   function renderRules(){const t=(S.crew.rulesFull||DEFAULT_RULES);const blocks=t.split(/\n\s*\n/);
     const isHead=first=>/^[^\w\s가-힣]{1,3}\s*(\d+\.|강퇴|공지)/.test(first)||/^[🌟⛰️📅🚗🚫✒️⚠️]/.test(first);
-    let out='',i=0;
+    const openAll=loggedIn()&&!rulesAcked();let out='',i=0,sec=0;
     for(const b of blocks){const lines=b.split('\n');const first=lines[0].trim();
-      if(isHead(first)){out+=`<h3${first.startsWith("⚠️")?" style=\"color:#c02617\"":""}>${esc(first.replace(/^[\p{Extended_Pictographic}\uFE0F]+\s*/u,""))}</h3>`;const rest=lines.slice(1);if(rest.join('').trim())out+=`<ul>${rulesLines(rest)}</ul>`}
+      if(isHead(first)){out+=(sec?'</details>':'')+`<details class="rsec"${openAll||!sec?' open':''}><summary><h3${first.startsWith("⚠️")?" style=\"color:#c02617\"":""}>${esc(first.replace(/^[\p{Extended_Pictographic}\uFE0F]+\s*/u,""))}</h3>${I('go')}</summary>`;sec++;const rest=lines.slice(1);if(rest.join('').trim())out+=`<ul>${rulesLines(rest)}</ul>`}
       else if(i===0&&!/[:：]/.test(b)){out+=`<p class="lead">${esc(b.replace(/\n/g,' '))}</p>`}
       else out+=`<ul>${rulesLines(lines)}</ul>`;i++}
-    $('#rulesFull').innerHTML=out}
+    if(sec)out+='</details>';const el=$('#rulesFull');if(el.__h!==out){el.__h=out;el.innerHTML=out}} // 내용이 같으면 펼쳐 둔 묶음을 그대로 둔다
   const TIER={1:'공식 확인',2:'교차확인',3:'확인 부족'};const tierLabel=k=>/산림청 100대 명산 책자/.test(k.src||'')?'산림청 책자(문자 인식)':TIER[tierOf(k)];
   const mtTier=m=>{const cs=m.courses||[];if(!cs.length)return 4;return Math.min(...cs.map(tierOf))};
   const tierOf=k=>k.tier||(k.src==='국립공원공단'?1:/산림청/.test(k.src||'')?2:/크루/.test(k.src||'')?2:3);
@@ -1303,7 +1406,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
     
     {const it=(c.intro||'').trim()||DEFAULT_INTRO;
       const lines=it.split(/\n+/).map(l=>l.trim()).filter(Boolean);const ls=lines.length>1?lines:it.split(/(?<=[.!?。])\s+/).map(l=>l.trim()).filter(Boolean);
-      $('#homeIntro').innerHTML=`<ul style="margin:0">${rulesLines(ls)}</ul>`}
+      $('#homeIntro').innerHTML=ls.map(l=>{const m=l.match(/^([^:：]{1,14})\s*[:：]\s*(.+)$/);return m?`<div class="kvr"><span>${esc(m[1])}</span><b>${esc(m[2])}</b></div>`:`<p style="margin:8px 0">${esc(l)}</p>`}).join('')}
     renderRules();
     // 홈: 크루원에게는 다음 일정이 맨 위, 그 밖의 방문자에게는 크루 소개와 가입 안내. 크루원의 소개·주제곡은 '크루 소개' 화면으로 옮겨 둔다
     const mem0=canEdit||((!authReady||authBusy)&&likelyMember());{const to=mem0?$('#aboutPage'):$('#aboutHome');if($('#aboutBox').parentNode!==to)to.append($('#aboutBox'))}
@@ -1320,23 +1423,33 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
       const host=memById(next.hostId);const ids=next.attendees||[];const on=ids.includes(meId);const may=canEdit&&!!me()&&!past;const solo=(next.solo||[]).includes(meId);
       const when=mk(next,'date',fmt(next.date))+(next.time?' '+mk(next,'time',esc(ap(next.time))):'')+mkNote(next);
       const old=next.chg&&next.chg.meet&&!past?`<div class="mu">${esc(next.chg.meet)}에서 바뀌었어요</div>`:'';
-      const place=next.meet?mk(next,'meet',esc(next.meet))+old+(hike?(next.meetAddr?`<div class="mu">${esc(next.meetAddr)}</div>`:'')+mapLinks(next.meet):placeRow(next)):'';
-      const rows=(hike?[['날짜',when],['모이는 곳',place],['이동',esc(next.route)],['경유지',viaRow(next)],['도착',next.dest?esc(next.dest)+(next.destLat&&next.destLng?`<div class="maps"><a href="${next.meetLat&&next.meetLng?`https://map.kakao.com/link/by/car/${encodeURIComponent(next.meet||'집합')},${next.meetLat},${next.meetLng}/${viaK(stopsOf(next))}${encodeURIComponent(next.dest.replace(/\s*\(.*\)$/,''))},${next.destLat},${next.destLng}`:`https://map.kakao.com/link/to/${encodeURIComponent(next.dest.replace(/\s*\(.*\)$/,''))},${next.destLat},${next.destLng}`}" target="_blank" rel="noopener">${next.meetLat&&next.meetLng?'카카오맵 길찾기 (집합 → 도착지)':'카카오맵 길찾기 (도착지까지)'}</a>${next.meetLat&&next.meetLng?`<a href="nmap://route/car?slat=${next.meetLat}&slng=${next.meetLng}&sname=${encodeURIComponent(next.meet||'집합')}${viaN(stopsOf(next))}&dlat=${next.destLat}&dlng=${next.destLng}&dname=${encodeURIComponent(next.dest.replace(/\s*\(.*\)$/,''))}&appname=hmc.hiking">네이버지도 앱 길찾기</a>`:''}<a href="https://map.naver.com/p/search/${encodeURIComponent(next.dest.replace(/\s*\(.*\)$/,''))}" target="_blank" rel="noopener">네이버지도</a></div>`:mapLinks(next.dest.replace(/\s*\(.*\)$/,''))):''],['예상 비용',(()=>{const c=costCalc(next);const drv=Math.max(0,Number(next.drivers)||0);const ctl=mayEdit(next)?`<div class="drvrow" style="margin-top:8px"><button class="btn sm ghost fg" type="button" data-nav="${esc(next.id)}" style="flex:1;white-space:normal">거리·통행료·유류비 자동 계산${next.navSrc?' (다시)':''}</button></div>${next.navSrc?`<div class="note">${esc(next.navSrc)}</div>`:''}<div class="drvrow"><span class="lb">운전자 수</span><button class="btn sm ghost fg" type="button" data-drv="-1" data-hid="${esc(next.id)}">−</button><b>${drv}명</b><button class="btn sm ghost fg" type="button" data-drv="1" data-hid="${esc(next.id)}">+</button></div><div class="note">차량 ${Math.max(1,drv||1)}대 · 운전자는 비용에서 제외</div>`:`<div class="note" style="margin-top:6px">운전자 ${drv}명 · 차량 ${Math.max(1,drv||1)}대</div>`;
-      return c?`<div class="cost">${c.groups?c.groups.map(g=>`<b style="display:block">${esc(g.name)} ${g.id?'탑승':'출발'} · 1인 ${won(g.per)}</b>`).join(''):c.per?`<b>1인 ${won(c.per)}</b>`:`<b>참석자가 모이면 계산돼요</b>`}<small>${esc(c.basis)}</small>${next.extra?`<small>${esc(next.extra)}</small>`:''}${ctl}</div>`:(next.extra?esc(next.extra)+ctl:ctl)})()]]
-        :[['날짜',when],['장소',place],[kindOf(next)==='sport'?'회비':'예상 비용',next.fee?`<div class="cost"><b>1인 ${won(next.fee)}</b>${next.extra?`<small>${esc(next.extra)}</small>`:''}</div>`:esc(next.extra)]]
-        ).concat([['주관',esc(host?host.name:(next.hostName||''))],acctRow(next)],hike?[['코스',sel.length?'':esc(next.course)],['거리',sel.length?'':esc(next.dist)],['난이도',sel.length||(!next.course&&!next.dist)?'':esc(next.level)],['준비물',gearHtml(next.gear)],['하산 맛집',esc(next.food)]]:[]).filter(r=>r&&r[1]);
-      const who=ids.map(u=>[u,memById(u)]);
+      const fk=k=>`hk-${next.id}-${k}`,kv=rows=>{const r=rows.filter(x=>x&&x[1]);return r.length?`<dl class="kv">${r.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`:''};
+      const mine=on&&hike&&!past?stopsOf(next).find(x=>x.id===boardOf(next,meId)):null;const cc=hike?costCalc(next):null,drv=Math.max(0,Number(next.drivers)||0),room=canEdit&&me()?hikeRoom(next):null;
+      const who=ids.map(u=>[u,memById(u)]),names=who.filter(x=>x[1]).map(x=>x[1].name);
+      const gear=String(next.gear||'').split('\n').flatMap(l=>l.replace(/^\s*\[[^\]]+\]\s*/,'').split(/[,，]\s*/)).map(x=>x.trim()).filter(Boolean),must=gear.filter(x=>/필수/.test(x)).map(x=>x.replace(/\s*\(?필수\)?/,''));
+      // 늘 보이는 것: 날짜와 시간, 모이는 곳(바뀌었으면 바뀐 내용까지), 참석 인원, 주관자가 적은 안내
+      const top=[['날짜',when],[hike?'모이는 곳':'장소',next.meet?mk(next,'meet',esc(next.meet))+old+(mine&&!solo?`<div class="mu">나는 ${esc(mine.name)}에서 타요</div>`:''):''],!hike&&next.fee?[kindOf(next)==='sport'?'회비':'예상 비용',`1인 ${won(next.fee)}`]:null,['참석',`${ids.length}명${solo&&!past?'<div class="mu">나는 내 차로 따로 가요</div>':''}`]];
+      const way=hike?kv([['모이는 곳',next.meet?(next.meetAddr?`<div>${esc(next.meetAddr)}</div>`:'')+mapLinks(next.meet):''],['이동',esc(next.route)],['경유지',viaRow(next)],['도착',next.dest?esc(next.dest)+(next.destLat&&next.destLng?`<div class="maps"><a href="${next.meetLat&&next.meetLng?`https://map.kakao.com/link/by/car/${encodeURIComponent(next.meet||'집합')},${next.meetLat},${next.meetLng}/${viaK(stopsOf(next))}${encodeURIComponent(next.dest.replace(/\s*\(.*\)$/,''))},${next.destLat},${next.destLng}`:`https://map.kakao.com/link/to/${encodeURIComponent(next.dest.replace(/\s*\(.*\)$/,''))},${next.destLat},${next.destLng}`}" target="_blank" rel="noopener">${next.meetLat&&next.meetLng?'카카오맵 길찾기 (집합 → 도착지)':'카카오맵 길찾기 (도착지까지)'}</a>${next.meetLat&&next.meetLng?`<a href="nmap://route/car?slat=${next.meetLat}&slng=${next.meetLng}&sname=${encodeURIComponent(next.meet||'집합')}${viaN(stopsOf(next))}&dlat=${next.destLat}&dlng=${next.destLng}&dname=${encodeURIComponent(next.dest.replace(/\s*\(.*\)$/,''))}&appname=hmc.hiking">네이버지도 앱 길찾기</a>`:''}<a href="https://map.naver.com/p/search/${encodeURIComponent(next.dest.replace(/\s*\(.*\)$/,''))}" target="_blank" rel="noopener">네이버지도</a></div>`:mapLinks(next.dest.replace(/\s*\(.*\)$/,''))):'']]):kv([['지도',next.meet?placeRow(next):'']]);
+      const cost=hike?(()=>{const c=costCalc(next);const drv=Math.max(0,Number(next.drivers)||0);const ctl=mayEdit(next)?`<div class="drvrow" style="margin-top:8px"><button class="btn sm ghost fg" type="button" data-nav="${esc(next.id)}" style="flex:1;white-space:normal">거리·통행료·유류비 자동 계산${next.navSrc?' (다시)':''}</button></div>${next.navSrc?`<div class="note">${esc(next.navSrc)}</div>`:''}<div class="drvrow"><span class="lb">운전자 수</span><button class="btn sm ghost fg" type="button" data-drv="-1" data-hid="${esc(next.id)}">−</button><b>${drv}명</b><button class="btn sm ghost fg" type="button" data-drv="1" data-hid="${esc(next.id)}">+</button></div><div class="note">차량 ${Math.max(1,drv||1)}대 · 운전자는 비용에서 제외</div>`:`<div class="note" style="margin-top:6px">운전자 ${drv}명 · 차량 ${Math.max(1,drv||1)}대</div>`;
+      return c?`<div class="cost">${c.groups?c.groups.map(g=>`<b style="display:block">${esc(g.name)} ${g.id?'탑승':'출발'} · 1인 ${won(g.per)}</b>`).join(''):c.per?`<b>1인 ${won(c.per)}</b>`:`<b>참석자가 모이면 계산돼요</b>`}<small>${esc(c.basis)}</small>${next.extra?`<small>${esc(next.extra)}</small>`:''}${ctl}</div>`:(next.extra?esc(next.extra)+ctl:ctl)})():(next.extra?esc(next.extra):'');const acct=acctRow(next);
+      const cSel=sel.length?`<div class="cchips">${sel.map(k=>`<button class="cchip" type="button" data-mt="${mt.id}" data-no="${k.no}"><b>${k.no}번</b><div>${esc(k.name)}${k.shortest?' <span class="tag">최단</span>':''}<br><span>${k.dist}km · ${tm(k.min)} · 난이도 ${esc(k.lvl)}</span>${k.sec?`<span class="via">경유 ${esc(k.sec)}</span>`:''}</div></button>`).join('')}</div>`:'<div class="box"><div class="mu">아직 고른 코스가 없어요. 산 정보에서 코스를 볼 수 있어요.</div></div>';
       return cover(next,`<span class="tag big${next.status==='done'&&past?' dn':''}">${leftTag(next)}</span><h2>${esc(hike?cleanMt(next.mountain):titleOf(next))}</h2>`)
         +`<div class="stline" style="margin-top:14px">${hike?'':kindTag(next)}${bac?bacTag(bac):''}${next.status==='closed'?'<span class="tag sun">모집 마감</span>':''}</div>
-        <dl class="kv">${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
-        ${next.note?`<div class="box" style="margin-top:14px;white-space:pre-line">${esc(next.note)}</div>`:''}
-        ${next.status==='open'&&hike&&c.applyUrl?`<a class="btn ghost fg" style="width:100%;margin-top:14px" href="${esc(c.applyUrl)}" target="_blank" rel="noopener">${esc(c.applyLabel||'참여 신청')}</a>`:''}
-        <section><div class="hd"><h2>참석 ${ids.length}명</h2>${chatBtn(next)}</div>
-        ${who.length?`<div class="avs">${who.slice(0,24).map(([u,m])=>`<span>${pav(m)}<small>${esc(m?m.name:'탈퇴 회원')}</small></span>`).join('')}${who.length>24?`<span><i class="pav" style="font-style:normal">+${who.length-24}</i></span>`:''}</div>`:'<div class="box"><div class="mu">아직 참석한 사람이 없어요.</div></div>'}
-        ${may&&on?`<div class="two" style="margin-top:16px">${hike?`<button class="btn ghost fg" type="button" data-solo="${esc(next.id)}" aria-pressed="${solo}">${solo?'함께 타고 가기':'내 차로 따로 가기'}</button>`:''}<button class="btn ghost fg" type="button" data-attj="${esc(next.id)}">참석 취소</button></div>${solo?'<p class="note" style="margin:8px 0 0">내 차로 따로 가는 것으로 표시했어요. 비용 분담에서 빠져요.</p>':''}`:''}
-        ${ids.length||mayEdit(next)?`<button class="btn ghost fg" type="button" data-attview="${esc(next.id)}" style="width:100%;margin-top:10px">참석 현황 보기${mayEdit(next)?' · 관리':''}</button>`:''}</section>
-        ${hike&&(sel.length||mt)?`<section><div class="hd"><h2>코스</h2>${mt?`<button class="more" type="button" data-mt="${mt.id}">산 정보${I('go')}</button>`:''}</div>${sel.length?`<div class="cchips">${sel.map(k=>`<button class="cchip" type="button" data-mt="${mt.id}" data-no="${k.no}"><b>${k.no}번</b><div>${esc(k.name)}${k.shortest?' <span class="tag">최단</span>':''}<br><span>${k.dist}km · ${tm(k.min)} · 난이도 ${esc(k.lvl)}</span>${k.sec?`<span class="via">경유 ${esc(k.sec)}</span>`:''}</div></button>`).join('')}</div>`:'<div class="box"><div class="mu">아직 고른 코스가 없어요. 산 정보에서 코스를 볼 수 있어요.</div></div>'}</section>`:''}
-        ${hike?summitSec(next):''}${photoSec(next)}${hike?recSec(next):''}
+        <div class="key">${kv(top)}</div>
+        ${next.note?`<div class="notebox"><b>안내</b>${esc(next.note)}</div>`:''}
+        ${(may&&on)||room||(canEdit&&me()&&isStaff())?`<div class="two" style="margin-top:14px;${(may&&on)&&(room||isStaff())?'':'grid-template-columns:1fr'}">${may&&on?`<span class="btn g0" style="cursor:default">${I('ok')}참석 중</span>`:''}${room||isStaff()?`<button class="btn ghost" type="button" data-hroom="${esc(next.id)}">${room?'대화하기':'대화방 만들기'}</button>`:''}</div>`:''}
+        ${next.status==='open'&&hike&&c.applyUrl?`<a class="btn ghost fg" style="width:100%;margin-top:10px" href="${esc(c.applyUrl)}" target="_blank" rel="noopener">${esc(c.applyLabel||'참여 신청')}</a>`:''}
+        ${past&&hike?summitSec(next):''}${past?photoSec(next):''}
+        <div class="folds">
+        ${fold(fk('way'),hike?'가는 길과 주차':'지도와 길찾기',esc([hike&&next.dest?'도착 '+next.dest.replace(/\s*\(.*\)$/,''):'',hike?next.route:'',stopsOf(next).length?`경유 ${stopsOf(next).length}곳`:'',hike?'':next.meetAddr].filter(Boolean).join(' · ')),way)}
+        ${hike?fold(fk('course'),'코스',sel.length?sel.map(k=>`${esc(courseName(k.name))} <span style="white-space:nowrap">${[k.dist?k.dist+'km':'',k.min?tm(k.min):'',k.lvl?'난이도 '+esc(k.lvl):''].filter(Boolean).join(' · ')}</span>`).join('<br>'):next.course||next.dist?esc([next.course,next.dist].filter(Boolean).join(' · ')):'아직 고르지 않았어요',(sel.length?cSel:kv([['코스',esc(next.course)],['거리',esc(next.dist)],['난이도',!next.course&&!next.dist?'':esc(next.level)]])||cSel)+(next.food?kv([['하산 맛집',esc(next.food)]]):'')+(mt?`<button class="btn ghost" type="button" data-mt="${mt.id}" style="width:100%;margin-top:10px">산 정보 보기</button>`:'')):''}
+        ${hike?fold(fk('gear'),'준비물',(must.length?`<b class="must">꼭 챙기기 ${esc(must.join(', '))}</b> · `:'')+`모두 ${gear.length}가지`,gearHtml(next.gear)):''}
+        ${fold(fk('cost'),hike?'경비와 운전자':'비용과 정산',hike?[cc?cc.groups?`1인 ${won(Math.min(...cc.groups.map(g=>g.per)))}부터`:cc.per?`1인 ${won(cc.per)}`:'참석자가 모이면 계산돼요':'아직 계산하지 않았어요',`운전자 ${drv}명`,acct&&canSeeAcct(next)?'정산 계좌 있음':''].filter(Boolean).join(' · '):acct&&canSeeAcct(next)?'정산 계좌 있음':'',(cost||'')+(acct?kv([acct]):''))}
+        ${fold(fk('who'),past?'참석한 사람':'참석하는 사람',names.length?esc(names.slice(0,3).join(', '))+(ids.length>3?` 외 ${ids.length-3}명`:'')+(host||next.hostName?` · 주관 ${esc(host?host.name:next.hostName)}`:''):host||next.hostName?`주관 ${esc(host?host.name:next.hostName)}`:'아직 없어요',`${who.length?`<div class="avs">${who.slice(0,24).map(([u,m])=>`<span>${pav(m)}<small>${esc(m?m.name:'탈퇴 회원')}</small></span>`).join('')}${who.length>24?`<span><i class="pav" style="font-style:normal">+${who.length-24}</i></span>`:''}</div>`:'<div class="mu">아직 참석한 사람이 없어요.</div>'}${ids.length||mayEdit(next)?`<button class="btn ghost" type="button" data-attview="${esc(next.id)}" style="width:100%;margin-top:14px">${hike?'참석과 타는 곳':'참석한 사람'}${mayEdit(next)?' 관리':' 보기'}</button>`:''}`)}
+        ${may&&on?fold(fk('mine'),'내 참석 바꾸기',hike?(solo?'지금은 내 차로 따로 가요':'내 차로 따로 가기, 참석 취소'):'참석 취소',`<div class="two"${hike?'':' style="grid-template-columns:1fr"'}>${hike?`<button class="btn ghost fg" type="button" data-solo="${esc(next.id)}" aria-pressed="${solo}">${solo?'함께 타고 가기':'내 차로 따로 가기'}</button>`:''}<button class="btn ghost fg" type="button" data-attj="${esc(next.id)}">참석 취소</button></div>${solo?'<p class="note" style="margin:8px 0 0">내 차로 따로 가는 것으로 표시했어요. 비용 분담에서 빠져요.</p>':''}`):''}
+        ${hike&&next.status==='done'&&canEdit?fold(fk('rec'),'산행 실측 기록',recsOf(next).length?`${recsOf(next).length}명이 남겼어요`:'걸린 시간과 주차한 곳을 남겨 주세요',recSec(next)):''}
+        ${past?'':fold(fk('pic'),'산행사진',hikePhotos(next).length?`${hikePhotos(next).length}장`:'아직 없어요',photoSec(next))}
+        </div>
         ${may&&!on?`<div class="dock"><button class="btn primary" type="button" data-attj="${esc(next.id)}">참석하기</button></div>`:''}`}
     // 산행 관리(⋯): 주관자와 운영진에게만
     const hkMenu=h=>!h||!mayEdit(h)?'':`<h4>상태</h4>${statusBar(h)}<div style="margin-top:14px"><button class="rw" type="button" data-edit="${esc(h.id)}"><span class="tx"><b>일정 편집</b><small>${kindOf(h)==='hike'?'날짜, 장소, 경유지, 비용, 준비물':'날짜, 장소, 비용'}</small></span>${I('go')}</button>${kindOf(h)==='hike'&&!isPast(h)?`<button class="rw" type="button" data-chmt="${esc(h.id)}"><span class="tx"><b>산행지 변경</b><small>참석자는 그대로, 도착지와 유류비만 새로 계산해요</small></span>${I('go')}</button>`:''}</div>${mayDelete(h)?`<button class="btn ghost bad" type="button" data-del="${esc(h.id)}" style="width:100%;margin-top:12px">이 일정 삭제</button>`:''}`;
@@ -1394,9 +1507,9 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
     const pm=$('[data-pastmore]');if(pm)pm.addEventListener('click',()=>{pastN+=20;render()});
     document.querySelectorAll('[data-open]').forEach(r=>{r.addEventListener('click',e=>{if(e.target.closest('[data-attj]')||e.target.closest('[data-hroom]'))return;openHk(r.dataset.open)});r.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target===r&&r.tagName!=='BUTTON')openHk(r.dataset.open)})})}
   // 홈(맑은 카드): 다음 일정 카드 → 자주 쓰는 네 가지 → 완등 숫자 → 완등사진 → 이어지는 일정
-  function renderHome(mem0){const hn=$('#homeNext'),el=$('#homeMem');$('#hdFind').hidden=!mem0;$('#whoChip').hidden=!mem0&&!loggedIn();
+  function renderHome(mem0){const hn=$('#homeNext'),el=$('#homeMem');$('#hdFind').hidden=!mem0;$('#whoChip').hidden=false;$('#joinBtn').hidden=mem0||loggedIn();
     if(!mem0){el.innerHTML='';const pend=loggedIn();$('#aboutHome').style.marginTop='20px';
-      hn.innerHTML=pend?`<div class="box"><b style="font-size:18px">${me().status==='pending'?'가입 승인을 기다리고 있어요':'지금은 크루원 메뉴를 쓸 수 없어요'}</b><div class="mu" style="margin-top:4px">${me().status==='pending'?'운영진이 승인하면 일정, 도감, 채팅이 열려요.':'궁금한 점은 운영진에게 물어봐 주세요.'}</div></div>`:`<div class="two"><a class="btn primary" href="#members">로그인</a><a class="btn ghost fg" href="#apply">가입 신청</a></div>`;return}
+      hn.innerHTML=pend?`<div class="box"><b style="font-size:18px">${me().status==='pending'?'가입 승인을 기다리고 있어요':'지금은 크루원 메뉴를 쓸 수 없어요'}</b><div class="mu" style="margin-top:4px">${me().status==='pending'?'운영진이 승인하면 일정, 도감, 채팅이 열려요.':'궁금한 점은 운영진에게 물어봐 주세요.'}</div></div>`:'';$('#aboutHome').style.marginTop=pend?'20px':'4px';return}
     if(!canEdit||!ready.hikes){hn.innerHTML=hikesErr?failBox:skel;el.innerHTML='';return}
     const up=upHikes(),nx=up[0];
     if(!nx)hn.innerHTML='<div class="empty"><b>예정된 산행이 없어요</b>다음에 오를 산을 올려 주세요.<a class="btn primary" href="#add">산행 등록</a></div>';
@@ -1509,6 +1622,12 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
       else{const ops=[{type:'del',path:base+c.id}];if(c.ph)ops.push({type:'del',path:phPath(rid,c.id,'t')},{type:'del',path:phPath(rid,c.id,'f')});await FB.batch(ops);const r=roomById(rid);logAct(`채팅 ${c.ph?'사진':'글'} 삭제: ${(r&&roomTitle(r))||''}`)}toast('삭제했어요')}catch(e){toast(authMsg(e))}}
   const roomById=id=>(S.rooms||[]).find(r=>r.id===id);
   const hikeRoom=h=>(S.rooms||[]).find(r=>r.type==='hike'&&r.hikeId===h.id);
+  // 목록에 마지막 대화 한 줄. 내가 들어온 뒤의 대화만, 방마다 한 건만 읽는다
+  const roomLast={},lastAsk={};
+  const putLast=(id,c)=>{const o=roomLast[id];if(c&&c.at&&(!o||c.at>=o.at)){const ch=!o||o.at!==c.at||o.text!==c.text||!!o.del!==!!c.del;roomLast[id]={at:c.at,text:c.text||'',byName:c.byName||'',del:!!c.del,sys:!!c.sys};return ch}return false};
+  async function askLast(rs){if(!FB.last)return;let ch=false;await Promise.all(rs.filter(r=>inRoom(r)&&Date.now()-(lastAsk[r.id]||0)>60000).map(async r=>{lastAsk[r.id]=Date.now();try{const c=await FB.last('rooms/'+r.id+'/msgs','at');if(putLast(r.id,c))ch=true}catch(e){}}));if(ch&&!$('#tab-chat').hidden)renderRooms()}
+  const lastWhen=at=>{const d=new Date(at);if(isNaN(d))return '';const t=today(),x=Math.round((t-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return x<=0?ap(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')):x===1?'어제':x<7?DAYS[d.getDay()]+'요일':`${d.getMonth()+1}월 ${d.getDate()}일`};
+  const lastLine=r=>{const c=roomLast[r.id];if(!c||!inRoom(r)||c.at<((r.members||{})[meId]||''))return '';const t=c.del?'지운 글이에요':c.text.replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u,'').replace(/\s+/g,' ')||'사진';return (c.sys||!c.byName?'':c.byName+': ')+t};
   const inRoom=(r,uid)=>!!(r&&r.members&&typeof r.members[uid||meId]==='string');
   const roomTitle=r=>r.type==='all'?'크루 전체방':r.type==='staff'?'운영진방':r.type==='hike'?`${r.name} 참석자 방`:r.name;
   const canEnter=r=>{if(!r||!canEdit)return false;if(r.type==='staff')return isStaff();if(r.type==='hike'){const h=S.hikes.find(x=>x.id===r.hikeId);return !!(h&&(h.attendees||[]).includes(meId))||isStaff()}return true};
@@ -1545,8 +1664,8 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
   function openConfirm(msg,yes){const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div><h3>확인</h3><p style="margin:0 0 14px;font-size:15px">${esc(msg)}</p><div style="display:flex;gap:8px"><button class="btn ghost fg" type="button" data-no style="flex:1">아니오</button><button class="btn primary" type="button" data-yes style="flex:1">예</button></div></div>`;d.dataset.silent='1';document.body.appendChild(d);d.querySelector('[data-no]').addEventListener('click',()=>d.remove());d.querySelector('[data-yes]').addEventListener('click',()=>{d.remove();yes()})}
   const roomSeen=id=>{try{return localStorage.getItem('hmc_rseen_'+id)||''}catch(e){return ''}};
   function renderRooms(){const el=$('#roomList');if(!el)return;$('#chatTools').hidden=!(canEdit&&isStaff());const rs=(S.rooms||[]).filter(r=>r.type==='all'||r.type==='custom'||(r.type==='staff'?isStaff():(inRoom(r)||canEnter(r)))).sort((a,b)=>(a.type==='all'?0:a.type==='staff'?1:2)-(b.type==='all'?0:b.type==='staff'?1:2)||(b.at||'').localeCompare(a.at||''));
-    el.innerHTML=rs.length?`<div class="mtlist">${rs.map(r=>{const n=Object.keys(r.members||{}).length;const joined=inRoom(r);const h=r.type==='hike'?S.hikes.find(x=>x.id===r.hikeId):null;return `<button class="rw" type="button" data-room="${esc(r.id)}"><span class="rav t-${esc(r.type||'custom')}">${I(r.type==='all'?'ppl':r.type==='staff'?'flag':r.type==='hike'?'mt':'chat')}</span><span class="tx"><b>${esc(roomTitle(r))}${(!joined&&r.left&&r.left[meId])?' <span class="tag off" style="font-size:11px">나간 방 · 다시 입장</span>':''}</b><small>${n}명${h?' · '+fmt(h.date):''}${r.type==='hike'?' · 참석자만':r.type==='all'?' · 크루원 전체':r.type==='staff'?' · 운영진만':' · 누구나'}</small></span><span style="display:flex;align-items:center;flex:none"><span class="rcnt" data-rcnt="${esc(r.id)}"${roomUnread(r.id)?'':' hidden'}>${roomUnread(r.id)>99?'99+':roomUnread(r.id)}</span></span>${I('go')}</button>`}).join('')}</div>`:'<div class="box"><div class="mu">아직 채팅방이 없어요</div></div>';
-    el.querySelectorAll('[data-room]').forEach(b=>b.addEventListener('click',()=>{location.hash='#room-'+b.dataset.room}))}
+    el.innerHTML=rs.length?`<div class="mtlist">${rs.map(r=>{const n=Object.keys(r.members||{}).length;const joined=inRoom(r);const h=r.type==='hike'?S.hikes.find(x=>x.id===r.hikeId):null;return `<button class="rw" type="button" data-room="${esc(r.id)}"><span class="rav t-${esc(r.type||'custom')}">${I(r.type==='all'?'ppl':r.type==='staff'?'flag':r.type==='hike'?'mt':'chat')}</span><span class="tx"><b>${esc(roomTitle(r))}${(!joined&&r.left&&r.left[meId])?' <span class="tag off" style="font-size:11px">나간 방 · 다시 입장</span>':''}</b><small class="one">${lastLine(r)?esc(lastLine(r)):`${n}명${h?' · '+fmt(h.date):''}${r.type==='hike'?' · 참석자만':r.type==='all'?' · 크루원 전체':r.type==='staff'?' · 운영진만':' · 누구나'}`}</small></span><span class="rend">${lastLine(r)?`<small>${lastWhen(roomLast[r.id].at)}</small>`:''}<span class="rcnt" data-rcnt="${esc(r.id)}"${roomUnread(r.id)?'':' hidden'}>${roomUnread(r.id)>99?'99+':roomUnread(r.id)}</span></span>${lastLine(r)?'':I('go')}</button>`}).join('')}</div>`:'<div class="box"><div class="mu">아직 채팅방이 없어요</div></div>';
+    el.querySelectorAll('[data-room]').forEach(b=>b.addEventListener('click',()=>{location.hash='#room-'+b.dataset.room}));askLast(rs)}
   // ---------- 안 읽은 채팅 집계 · 새 메시지 팝업 ----------
   // 내가 들어가 있는 방마다 '마지막으로 읽은 시각(reads) 이후' 메시지만 구독해 개수를 세고(하단 채팅 탭·방 목록 숫자),
   // 앱이 열려 있는 동안 그 방을 보고 있지 않을 때 새 메시지가 오면 화면 위쪽에 팝업을 띄운다(시스템 알림·소리 없음).
@@ -1559,7 +1678,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
       const nw=roomWatch[r.id]={from,unsub:null,inited:false,seen:new Set(w?[...w.seen]:[]),n:(w&&w.n)||0};
       nw.unsub=FB.listenRange('rooms/'+r.id+'/msgs','at',from||'0','9',arr=>{const fresh=arr.filter(c=>(c.at||'')>from&&c.by!==meId&&!c.del);nw.n=fresh.length;
         if(nw.inited){const news=fresh.filter(c=>!nw.seen.has(c.id));if(news.length&&!viewingRoom(r.id))chatPop(roomTitle(roomById(r.id)||r),news,'#room-'+r.id)}
-        fresh.forEach(c=>nw.seen.add(c.id));if(nw.seen.size>500)nw.seen=new Set([...nw.seen].slice(-300));nw.inited=true;updateChatBadge()},()=>{})});
+        fresh.forEach(c=>nw.seen.add(c.id));if(nw.seen.size>500)nw.seen=new Set([...nw.seen].slice(-300));nw.inited=true;if(putLast(r.id,arr.filter(c=>c.at).sort((a,b)=>a.at.localeCompare(b.at)).pop())&&!$('#tab-chat').hidden)renderRooms();updateChatBadge()},()=>{})});
     Object.keys(roomWatch).forEach(id=>{if(!live.has(id)){if(roomWatch[id].unsub)roomWatch[id].unsub();delete roomWatch[id]}});updateChatBadge()}
   function stopUnread(){Object.values(roomWatch).forEach(w=>{if(w.unsub)w.unsub()});Object.keys(roomWatch).forEach(k=>{delete roomWatch[k]});updateChatBadge()}
   const dmUnreadAll=()=>{if(!canEdit)return 0;try{return ownerLevel()?[...new Set((S.dms||[]).map(c=>c.with))].reduce((a,w)=>a+dmUnread(w),0):dmUnread(meId)}catch(e){return 0}};
@@ -1668,7 +1787,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
     setSg($('#bacSeg'),plus?1:0);const seen=new Set(),pics=doneHikes().filter(h=>{const m=kindOf(h)==='hike'&&(h.photos||[]).length&&mtById(h.mtId);if(!m||m.bac!==book.bac||seen.has(m.id))return false;seen.add(m.id);return true});
     // 다녀온 산은 일정 한 줄 크기로만. 누르면 100칸 산이 펼쳐지고, 오른쪽 단추는 완등사진
     const fx=!plus&&d>0&&coneFx(d);if(fx&&coneNew.until!==coneSeen){coneSeen=coneNew.until;book.open=true}
-    const q0=book.q.trim(),row=(!!canEdit&&ready.hikes)&&all.length&&(plus||d),open=row?!!book.open:true;$('#bacSeg').hidden=!!q0;pc.hidden=!!q0;el.hidden=!!q0||!open;
+    const q0=book.q.trim(),row=(!!canEdit&&ready.hikes)&&all.length&&(plus||d),open=row?!!book.open:true;$('#bacSeg').hidden=!!q0;pc.hidden=!!q0||!!book.map;el.hidden=!!q0||!!book.map||!open;
     pc.innerHTML=row?`<div class="rw dnr"><button type="button" id="dnTog" aria-expanded="${open}" aria-controls="prog"><span class="th">${pics.length?`<img src="${esc(srcOf(pics[0].photos[0]))}" alt="">`:I('mt')}</span><span class="tx"><b>${d}곳 완등</b><small>${plus?`${all.length}곳 중`:d>=100?'모두 올랐어요':`정상까지 ${100-d}곳`}${I('go')}</small></span></button>${doneHikes().length?`<button class="btn sm dnb" type="button" data-sum>${I('cam')}완등사진</button>`:''}</div>`:'';
     const tg=$('#dnTog');if(tg)tg.addEventListener('click',()=>{book.open=!book.open;renderProg();$('#dnTog').focus({preventScroll:true})});
     const pk=all.filter(m=>peakIdx[m.id]).length;const foot=doneHikes().length?`<button class="more" type="button" id="doneBtn" style="margin-top:6px">산행별 완등 기록 보기${I('go')}</button>`:'';
@@ -1683,7 +1802,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
   function renderBook(){
     renderProg();const v=visitedIds();
     const all=filtered(); const show=all.slice(0,book.limit);
-    $('#listCount').textContent=`${all.length}곳${book.q.trim()?' · 두 목록에서 찾았어요':book.fav?' · 즐겨찾기':book.bac==='명산100+'?' · 명산100과 별개':''}`;const noBase=book.sort==='near'&&!base();$('#sortNote').hidden=!noBase;$('#sortNote').textContent=noBase?'집합 장소 좌표가 아직 없어 가나다순으로 보여요. 크루 탭의 모임 장소 관리에서 집합 장소를 등록하면 가까운 순으로 정렬돼요.':'';
+    $('#listCount').textContent=`${all.length}곳${book.q.trim()?' · 두 목록에서 찾았어요':book.fav?' · 즐겨찾기':book.bac==='명산100+'?' · 명산100과 별개':''}`;const noBase=book.sort==='near'&&!base();$('#sortNote').hidden=!noBase;$('#sortNote').textContent=noBase?'집합 장소 좌표가 아직 없어 가나다순으로 보여요. 크루 탭의 장소 메뉴에서 집합 장소를 등록하면 가까운 순으로 정렬돼요.':'';
     const fn=!!book.park+!!book.acc+book.fav+(book.sort!=='name');$('#fltN').textContent=fn;$('#fltN').hidden=!fn;
     $('#mtlist').innerHTML=(show.length?show.map(m=>{const d=distKm(m),o=picHike(m.id),on=v.has(m.id);return `<button class="rw" type="button" data-mt="${m.id}">${o?`<span class="th"><img src="${esc(srcOf(o.photos[0]))}" alt="" loading="lazy"></span>`:`<span class="th">${I('mt')}</span>`}<span class="tx"><b>${esc(m.name)}${on?' <span class="tag dn">완등</span>':''}${isFav(m.id)?' <span class="tag off">즐겨찾기</span>':''}</b><small>${esc(m.addr.split(' ').slice(0,2).join(' '))} · ${esc(m.height)}${book.q.trim()||book.fav?' · '+esc(m.bac):''}${m.park&&m.park!=='일반'?` · ${esc(m.park)}공원`:''}</small><small>${TDOT(mtTier(m))}${m.courses.length?`코스 ${m.courses.length}개`:'코스 자료 없음'}${d!=null?` · 직선 ${Math.round(d)}km`:''}${peakIdx[m.id]?' · 정상석 사진':''}</small></span>${I('go')}</button>`}).join(''):`<div class="empty" style="margin-top:12px"><b>찾는 산이 없어요</b>${fn||book.zone?'고른 조건을 풀면 더 보일 수 있어요.':'이름이나 지역을 다르게 적어 보세요.'}${fn||book.zone?'<button class="btn primary" type="button" id="fltOff">조건 모두 풀기</button>':''}</div>`)
       +(all.length>show.length?`<button class="btn ghost fg" type="button" id="moreBtn" style="width:100%;margin-top:12px">더 보기 (${all.length-show.length}곳)</button>`:'');
@@ -1698,45 +1817,56 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
   $('#fltBtn').addEventListener('click',()=>{drawFlt();$('#fltSheet').hidden=false});['flt_close','flt_ok'].forEach(k=>$('#'+k).addEventListener('click',()=>{$('#fltSheet').hidden=true}));
   // ---------- 지도 (Leaflet + Natural Earth 윤곽, 타일 없음) ----------
   let map=null,markers=null,lastList=[];
-  let cmap=null,cmLayers=null,cmMe=null,cmWatch=null,cmTarget=null,cmPts=[],cmCtx=null,cmPaths=[],cmPathLayer=null,cmTrackLayer=null,cmRec=null,cmOff=0,cmWake=null,cmTracks=[],unsubTracks=null,cmCrewLayer=null;
+  let cmAlt=null,cmDrag=0,cmInfo='',cmap=null,cmLayers=null,cmMe=null,cmWatch=null,cmTarget=null,cmPts=[],cmCtx=null,cmPaths=[],cmPathLayer=null,cmTrackLayer=null,cmRec=null,cmOff=0,cmWake=null,cmTracks=[],unsubTracks=null,cmCrewLayer=null;
   const mPer=(lat)=>({y:111320,x:111320*Math.cos(lat*Math.PI/180)});
   function segDist(p,a,b){const k=mPer(p[0]);const px=(p[1]-a[1])*k.x,py=(p[0]-a[0])*k.y,bx=(b[1]-a[1])*k.x,by=(b[0]-a[0])*k.y;const l2=bx*bx+by*by;let t=l2?((px*bx+py*by)/l2):0;t=Math.max(0,Math.min(1,t));const dx=px-t*bx,dy=py-t*by;return Math.sqrt(dx*dx+dy*dy)}
   function nearestPath(p){let best=Infinity;for(const w of cmPaths){for(let i=1;i<w.length;i++){const d=segDist(p,w[i-1],w[i]);if(d<best)best=d}}return best}
   function fmtDist(d){return d>=1000?(d/1000).toFixed(2)+'km':Math.round(d)+'m'}
   function fmtDur(ms){const s=Math.floor(ms/1000);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}시간 ${m}분`:`${m}분`}
   async function loadPaths(bounds){cmPaths=[];if(cmPathLayer)cmPathLayer.clearLayers();const sw=bounds.getSouthWest(),ne=bounds.getNorthEast();const pad=0.02;const bbox=`${(sw.lat-pad).toFixed(4)},${(sw.lng-pad).toFixed(4)},${(ne.lat+pad).toFixed(4)},${(ne.lng+pad).toFixed(4)}`;const q=`[out:json][timeout:25];(way["highway"~"^(path|footway|track|steps)$"](${bbox}););out geom;`;
-    try{const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});const j=await r.json();(j.elements||[]).forEach(w=>{if(!w.geometry||w.geometry.length<2)return;const pts=w.geometry.map(g=>[g.lat,g.lon]);cmPaths.push(pts);L.polyline(pts,{color:'#7b4fb0',weight:2.5,opacity:.75}).addTo(cmPathLayer)});$('#cm_note').dataset.paths=cmPaths.length;if(!cmPaths.length)toast('이 구역엔 OSM 등록 등산로가 없어요 — 이탈 경고를 쓸 수 없어요')}catch(e){toast('등산로 자료(OSM)를 불러오지 못했어요 — 지형도만 참고하세요')}}
-  function openCourseMap(m,k){if(typeof L==='undefined'){toast('지도 라이브러리를 불러오지 못했어요');return}const sh=$('#cmapSheet');sh.hidden=false;$('#cm_title').textContent=`${m.name} · ${k.name}`;cmCtx={m,k};$('#cm_warn').hidden=true;cmOff=0;
-    setTimeout(()=>{if(!cmap){cmap=L.map('cmap',{zoomControl:true,attributionControl:true});cmap.attributionControl.setPrefix('');L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,subdomains:'abc',attribution:'© OpenStreetMap contributors, SRTM · © OpenTopoMap (CC-BY-SA)'}).addTo(cmap);cmPathLayer=L.layerGroup().addTo(cmap);cmCrewLayer=L.layerGroup().addTo(cmap);cmLayers=L.layerGroup().addTo(cmap);cmTrackLayer=L.layerGroup().addTo(cmap)}
+    try{const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});const j=await r.json();(j.elements||[]).forEach(w=>{if(!w.geometry||w.geometry.length<2)return;const pts=w.geometry.map(g=>[g.lat,g.lon]);cmPaths.push(pts);L.polyline(pts,{color:'#7b4fb0',weight:2.5,opacity:.8}).addTo(cmPathLayer)});$('#cm_note').dataset.paths=cmPaths.length;if(!cmPaths.length)toast('이 구역엔 OSM 등록 등산로가 없어요 — 이탈 경고를 쓸 수 없어요')}catch(e){toast('등산로 자료(OSM)를 불러오지 못했어요 — 지형도만 참고하세요')}}
+  function openCourseMap(m,k){if(typeof L==='undefined'){toast('지도 라이브러리를 불러오지 못했어요');return}const sh=$('#cmapSheet');
+    // 기록하는 동안에는 기록 중인 코스를 그대로 보여 준다. 코스를 안 고르고 열면 지도를 볼 수 있는 첫 코스부터
+    if(cmRec){if(cmCtx&&(cmCtx.m.id!==m.id||(k&&k.no!==cmCtx.k.no)))toast('기록 중인 코스를 먼저 보여 드려요');m=cmCtx.m;k=cmCtx.k}
+    const ks=m.courses.filter(x=>tierOf(x)<=2&&(x.parkLat||x.startLat||m.lat)).sort((a,b)=>a.no-b.no);if(!k)k=ks[0]||{no:0,name:''};
+    sh.hidden=false;$('#cm_title').textContent=cleanMt(m.name);$('#cm_sub').textContent=k.no?`${ks.length>1?k.no+'번 ':''}${courseName(k.name)}`:'지도에 표시할 만큼 확인된 코스가 아직 없어요. 정상 위치만 보여 드려요.';cmCtx={m,k};
+    {const z=$('#cm_ks');z.hidden=ks.length<2;z.innerHTML=ks.map(x=>`<button type="button" data-cmk="${x.no}" aria-pressed="${x.no===k.no}">${x.no}번 코스</button>`).join('');z.querySelectorAll('[data-cmk]').forEach(b=>b.addEventListener('click',()=>{const no=Number(b.dataset.cmk);if(no===cmCtx.k.no)return;if(cmRec){toast('기록 중에는 코스를 바꿀 수 없어요');return}openCourseMap(m,ks.find(x=>x.no===no))}))}
+    renderRecStat();$('#cm_warn').hidden=true;cmOff=0;
+    setTimeout(()=>{if(!cmap){cmap=L.map('cmap',{zoomControl:true,attributionControl:true});cmap.attributionControl.setPrefix('');cmap.on('dragstart',()=>{cmDrag=Date.now()});L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,subdomains:'abc',attribution:'© OpenStreetMap contributors, SRTM · © OpenTopoMap (CC-BY-SA)'}).addTo(cmap);cmPathLayer=L.layerGroup().addTo(cmap);cmCrewLayer=L.layerGroup().addTo(cmap);cmLayers=L.layerGroup().addTo(cmap);cmTrackLayer=L.layerGroup().addTo(cmap)}
       cmLayers.clearLayers();cmCrewLayer.clearLayers();if(!cmRec)cmTrackLayer.clearLayers();cmMe=null;cmap.invalidateSize();cmPts=[];const peak=(m.lat&&m.lng)?[+m.lat,+m.lng]:null;const start=(k.parkLat&&k.parkLng)?[+k.parkLat,+k.parkLng]:(k.startLat&&k.startLng)?[+k.startLat,+k.startLng]:null;
-      if(start){cmPts.push(start);L.circleMarker(start,{radius:9,color:'#fff',weight:2,fillColor:'#1d5fa8',fillOpacity:1}).addTo(cmLayers).bindTooltip(`들머리 · ${k.park||k.start||'출발'}`,{permanent:true,direction:'bottom',offset:[0,8]})}
-      if(peak){cmPts.push(peak);L.circleMarker(peak,{radius:9,color:'#fff',weight:2,fillColor:'#a83a36',fillOpacity:1}).addTo(cmLayers).bindTooltip(`정상 · ${m.height||''}`,{permanent:true,direction:'top',offset:[0,-8]})}
-      if(start&&peak)L.polyline([start,peak],{color:'#e0862b',weight:3,dashArray:'6 8',opacity:.9}).addTo(cmLayers);
-      cmTarget=peak||start;const fit=()=>{if(cmPts.length>1)cmap.fitBounds(cmPts,{padding:[60,60]});else if(cmPts.length)cmap.setView(cmPts[0],14)};fit();$('#cm_fit').onclick=fit;
+      if(start){cmPts.push(start);L.circleMarker(start,{radius:8,color:'#111',weight:4,fillColor:'#fff',fillOpacity:1}).addTo(cmLayers).bindTooltip(`들머리 · ${k.park||k.start||'출발'}`,{permanent:true,direction:'bottom',offset:[0,8]})}
+      if(peak){cmPts.push(peak);L.marker(peak,{icon:L.divIcon({className:'cmflag',iconSize:[34,34],iconAnchor:[8,31],html:'<svg viewBox="0 0 24 24"><path d="M6 22V3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 3.5h13l-3.4 4 3.4 4H6z" fill="currentColor"/></svg>'}),keyboard:false}).addTo(cmLayers).bindTooltip(`정상 · ${m.height||''}`,{permanent:true,direction:'top',offset:[6,-30]})}
+      if(start&&peak)L.polyline([start,peak],{color:'#555',weight:2.5,dashArray:'3 9',opacity:.9}).addTo(cmLayers).bindTooltip('정상 방향, 길 아님',{permanent:true,direction:'center',className:'cmdir'});
+      cmTarget=peak||start;const fit=()=>{if(cmPts.length>1)cmap.fitBounds(cmPts,{padding:[56,56]});else if(cmPts.length)cmap.setView(cmPts[0],14)};fit();$('#cm_fit').onclick=fit;
       loadPaths(cmPts.length>1?L.latLngBounds(cmPts):cmap.getBounds());watchTracks(m.id,k.no)},40)}
   function watchTracks(mtId,no){if(unsubTracks){unsubTracks();unsubTracks=null}cmTracks=[];renderTracks();if(!canEdit)return;unsubTracks=FB.listenWhere('tracks','mtId',mtId,arr=>{cmTracks=arr.filter(t=>!no||t.courseNo===no||!t.courseNo).sort((a,b)=>(b.at||'').localeCompare(a.at||''));renderTracks()},()=>{})}
   const decodePts=str=>{try{return str.split(';').map(x=>x.split(',').map(Number)).filter(x=>x.length===2&&!isNaN(x[0]))}catch(e){return []}};
   function renderTracks(){const el=$('#cm_tracks');if(!el)return;if(!cmTracks.length){el.innerHTML='';return}el.innerHTML=`<b style="color:var(--fg)">크루 기록 ${cmTracks.length}개</b> · 누르면 지도에 표시<div class="chips" style="margin-top:6px">${cmTracks.slice(0,12).map(t=>`<button class="chip" type="button" data-trk="${esc(t.id)}">${esc((memById(t.by)||{}).name||t.byName||'크루원')} · ${esc((t.at||'').slice(5,10).replace('-','.'))} · ${fmtDist(t.dist||0)}${t.dur?' · '+fmtDur(t.dur):''}</button>`).join('')}</div>`;
-    el.querySelectorAll('[data-trk]').forEach(b=>b.addEventListener('click',()=>{const t=cmTracks.find(x=>x.id===b.dataset.trk);if(!t)return;cmCrewLayer.clearLayers();const pts=decodePts(t.pts||'');if(pts.length>1){L.polyline(pts,{color:'#1f8a4c',weight:4,opacity:.85}).addTo(cmCrewLayer);cmap.fitBounds(pts,{padding:[40,40]});el.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b))}}))}
+    el.querySelectorAll('[data-trk]').forEach(b=>b.addEventListener('click',()=>{const t=cmTracks.find(x=>x.id===b.dataset.trk);if(!t)return;cmCrewLayer.clearLayers();const pts=decodePts(t.pts||'');if(pts.length>1){L.polyline(pts,{color:'#1d5fa8',weight:4,opacity:.85}).addTo(cmCrewLayer);cmap.fitBounds(pts,{padding:[40,40]});el.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b))}}))}
   function stopCmWatch(){if(cmWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(cmWatch)}cmWatch=null}
   function cmWarn(msg){const w=$('#cm_warn');if(!msg){w.hidden=true;return}w.hidden=false;w.textContent=msg;try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
-  function onFix(pos){const ll=[pos.coords.latitude,pos.coords.longitude];const acc=pos.coords.accuracy||0;if(!cmMe){cmMe=L.circleMarker(ll,{radius:8,color:'#fff',weight:2,fillColor:'#1f8a4c',fillOpacity:1}).addTo(cmLayers);cmap.setView(ll,Math.max(cmap.getZoom(),14))}else cmMe.setLatLng(ll);let extra='';if(cmTarget){extra=` · 정상까지 직선 ${fmtDist(cmap.distance(ll,cmTarget))}`}cmMe.bindTooltip(`내 위치 (±${Math.round(acc)}m)${extra}`,{permanent:true,direction:'right',offset:[8,0]});
+  function onFix(pos){const ll=[pos.coords.latitude,pos.coords.longitude];const acc=pos.coords.accuracy||0;cmAlt=pos.coords.altitude!=null&&isFinite(pos.coords.altitude)?Math.round(pos.coords.altitude):null;if(!cmMe){cmMe=L.marker(ll,{icon:L.divIcon({className:'',iconSize:[34,34],html:'<div class="cmme"><i></i></div>'}),keyboard:false,zIndexOffset:500}).addTo(cmLayers);cmap.setView(ll,Math.max(cmap.getZoom(),14))}else{cmMe.setLatLng(ll);if(cmRec&&Date.now()-cmDrag>15000&&!cmap.getBounds().pad(-.2).contains(ll))cmap.panTo(ll)}cmInfo=[cmTarget&&cmCtx.m.lat?`정상까지 직선 ${fmtDist(cmap.distance(ll,cmTarget))}`:'',`위치 오차 ${Math.round(acc)}m 안팎`].filter(Boolean).join(' · ');renderRecStat();
     if(cmPaths.length&&acc<60){const d=nearestPath(ll);if(d>120){cmOff++;if(cmOff>=3)cmWarn(`등산로에서 약 ${Math.round(d)}m 벗어났어요 — 길을 확인하세요`)}else{cmOff=0;cmWarn('')}}
     if(cmRec){const last=cmRec.pts[cmRec.pts.length-1];if(!last||cmap.distance(last.ll,ll)>=5){if(last)cmRec.dist+=cmap.distance(last.ll,ll);const alt=pos.coords.altitude;if(alt!=null&&cmRec.lastAlt!=null&&alt>cmRec.lastAlt)cmRec.gain+=alt-cmRec.lastAlt;if(alt!=null)cmRec.lastAlt=alt;cmRec.pts.push({ll,t:Date.now(),alt});cmRec.line.setLatLngs(cmRec.pts.map(x=>x.ll));renderRecStat()}}}
-  function renderRecStat(){const el=$('#cm_stat');if(!cmRec){el.hidden=true;return}el.hidden=false;el.innerHTML=`<div><b>${fmtDist(cmRec.dist)}</b><span>거리</span></div><div><b>${fmtDur(Date.now()-cmRec.t0)}</b><span>경과</span></div><div><b>${Math.round(cmRec.gain)}m</b><span>누적 상승</span></div><div><b>${cmRec.pts.length}</b><span>지점</span></div>`}
-  function startWatch(){if(cmWatch!=null)return true;if(!navigator.geolocation){toast('이 기기에서는 위치를 쓸 수 없어요');return false}$('#cm_me').textContent='위치 확인 중…';cmWatch=navigator.geolocation.watchPosition(p=>{onFix(p);$('#cm_me').textContent='위치 추적 중 · 끄기'},err=>{if(err.code===1){toast('위치 권한이 꺼져 있어요. 브라우저 설정에서 허용해 주세요');stopCmWatch();$('#cm_me').textContent='내 위치 표시';return}$('#cm_me').textContent='GPS 신호 약함 · 대기 중'},{enableHighAccuracy:true,maximumAge:2000,timeout:30000});return true}
-  $('#cm_close').addEventListener('click',()=>{if(cmRec){toast('기록 중이에요 — 먼저 기록을 끝내 주세요');return}$('#cmapSheet').hidden=true;stopCmWatch();if(unsubTracks){unsubTracks();unsubTracks=null}});
-  $('#cm_me').addEventListener('click',()=>{if(cmWatch!=null){if(cmRec){toast('기록 중에는 위치를 끌 수 없어요');return}stopCmWatch();$('#cm_me').textContent='내 위치 표시';if(cmMe){cmLayers.removeLayer(cmMe);cmMe=null}cmWarn('');return}startWatch()});
+  // 휴대폰이 높이를 알려 주지 않으면 비워 둔다(지어내지 않음)
+  function renderRecStat(){const c=cmRec,al=cmAlt==null?'<b style="color:var(--muted)" aria-label="아직 모름">-</b>':`<b>${cmAlt.toLocaleString('ko-KR')}m</b>`;$('#cm_stat').innerHTML=`<div><b>${c?fmtDist(c.dist):'0m'}</b><span>걸은 거리</span></div><div><b>${c?fmtDur(Date.now()-c.t0):'0분'}</b><span>걸은 시간</span></div><div>${al}<span>지금 높이</span></div>${cmInfo||c&&c.gain>=1?`<div style="grid-column:1/-1;margin-top:8px"><span>${[c&&c.gain>=1?`올라온 높이 ${Math.round(c.gain)}m`:'',cmInfo].filter(Boolean).join(' · ')}</span></div>`:''}`}
+  function startWatch(){if(cmWatch!=null)return true;if(!navigator.geolocation){toast('이 기기에서는 위치를 쓸 수 없어요');return false}$('#cm_me').textContent='위치 확인 중…';cmWatch=navigator.geolocation.watchPosition(p=>{onFix(p);$('#cm_me').textContent='내 위치 끄기'},err=>{if(err.code===1){toast('위치 권한이 꺼져 있어요. 브라우저 설정에서 허용해 주세요');stopCmWatch();$('#cm_me').textContent='내 위치';return}$('#cm_me').textContent='GPS 찾는 중'},{enableHighAccuracy:true,maximumAge:2000,timeout:30000});return true}
+  $('#cm_close').addEventListener('click',()=>{if(cmRec){toast('기록 중이에요 — 먼저 기록을 끝내 주세요');return}$('#cmapSheet').hidden=true});
+  // 어떤 길로 닫혀도 뒷정리. 기록 중에 뒤로 가면 기록은 이어지고, 다시 열면 그대로 보인다
+  new MutationObserver(()=>{if(!$('#cmapSheet').hidden)return;if(cmRec){toast('기록은 계속되고 있어요. 산 정보에서 코스 지도를 다시 열면 이어서 보여요',4200);return}stopCmWatch();cmAlt=null;cmInfo='';$('#cm_me').textContent='내 위치';if(unsubTracks){unsubTracks();unsubTracks=null}}).observe($('#cmapSheet'),{attributes:true,attributeFilter:['hidden']});
+  $('#cm_me').addEventListener('click',()=>{if(cmWatch!=null){if(cmRec){toast('기록 중에는 위치를 끌 수 없어요');return}stopCmWatch();$('#cm_me').textContent='내 위치';if(cmMe){cmLayers.removeLayer(cmMe);cmMe=null}cmAlt=null;cmInfo='';renderRecStat();cmWarn('');return}startWatch()});
   async function reqWake(){try{if('wakeLock' in navigator){cmWake=await navigator.wakeLock.request('screen')}}catch(e){}}
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cmRec)reqWake()});
-  $('#cm_rec').addEventListener('click',async()=>{if(!cmRec){if(!canEdit){toast('크루원만 기록할 수 있어요');return}if(!startWatch())return;cmRec={t0:Date.now(),pts:[],dist:0,gain:0,lastAlt:null,line:L.polyline([],{color:'#1f8a4c',weight:4,opacity:.9}).addTo(cmTrackLayer)};renderRecStat();reqWake();$('#cm_rec').textContent='기록 끝내기';$('#cm_rec').classList.add('primary');toast('기록을 시작했어요 · 화면을 켜 두세요');cmRec.timer=setInterval(renderRecStat,1000);return}
-    clearInterval(cmRec.timer);const r=cmRec;const dur=Date.now()-r.t0;if(r.pts.length<5||r.dist<50){cmRec=null;renderRecStat();cmTrackLayer.clearLayers();$('#cm_rec').textContent='기록 시작';$('#cm_rec').classList.remove('primary');try{cmWake&&cmWake.release()}catch(e){}toast('기록이 너무 짧아 저장하지 않았어요');return}
+  $('#cm_rec').addEventListener('click',async()=>{if(!cmRec){if(!canEdit){toast('크루원만 기록할 수 있어요');return}if(!startWatch())return;cmRec={t0:Date.now(),pts:[],dist:0,gain:0,lastAlt:null,line:L.polyline([],{color:'#d1430b',weight:6,opacity:.95}).addTo(cmTrackLayer)};renderRecStat();reqWake();$('#cm_rec').textContent='기록 마치기';toast('기록을 시작했어요 · 화면을 켜 두세요');cmRec.timer=setInterval(renderRecStat,1000);return}
+    clearInterval(cmRec.timer);const r=cmRec;const dur=Date.now()-r.t0;if(r.pts.length<5||r.dist<50){cmRec=null;renderRecStat();cmTrackLayer.clearLayers();$('#cm_rec').textContent='기록 시작';try{cmWake&&cmWake.release()}catch(e){}toast('기록이 너무 짧아 저장하지 않았어요');return}
     openConfirm(`기록을 저장할까요?\n거리 ${fmtDist(r.dist)} · ${fmtDur(dur)} · 상승 ${Math.round(r.gain)}m`,async()=>{const step=Math.max(1,Math.ceil(r.pts.length/1500));const pts=r.pts.filter((x,i)=>i%step===0||i===r.pts.length-1).map(x=>x.ll[0].toFixed(5)+','+x.ll[1].toFixed(5)).join(';');const id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);const me0=me();try{await FB.set('tracks/'+id,{id,mtId:cmCtx.m.id,mtName:cmCtx.m.name,courseNo:cmCtx.k.no,by:meId,byName:me0?me0.name:'',at:new Date().toISOString(),dist:Math.round(r.dist),dur,gain:Math.round(r.gain),n:r.pts.length,pts});toast('기록을 저장했어요');logAct(`산행 기록 저장: ${cmCtx.m.name} ${fmtDist(r.dist)}`)}catch(e){toast(authMsg(e))}},()=>{});
-    cmRec=null;renderRecStat();$('#cm_rec').textContent='기록 시작';$('#cm_rec').classList.remove('primary');try{cmWake&&cmWake.release()}catch(e){}});
+    cmRec=null;renderRecStat();$('#cm_rec').textContent='기록 시작';try{cmWake&&cmWake.release()}catch(e){}});
   function initMap(){if(map||typeof L==='undefined')return;const el=$('#map');if(!el||el.offsetWidth===0)return;
     map=L.map('map',{zoomControl:true,attributionControl:true,scrollWheelZoom:false,zoomSnap:0.25,maxZoom:16});map.attributionControl.setPrefix('');
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map);
-    try{const geo=JSON.parse($('#kr-geo').textContent);L.geoJSON(geo,{style:{color:'#8a8a8a',weight:1.2,fillColor:'#fff',fillOpacity:.35,opacity:.9}}).addTo(map)}catch(e){}
+    try{const geo=JSON.parse($('#kr-geo').textContent);L.geoJSON(geo,{style:{color:'#8a8a8a',weight:1.2,fillColor:'#fff',fillOpacity:1,opacity:.9}}).addTo(map)}catch(e){}
+    // 멀리 볼 때는 하늘색 바다와 흰 땅만, 가까이 가면 길이 나오는 지도
+    const far=()=>{const f=map.getZoom()<9;el.classList.toggle('far',f);map.eachLayer(l=>{if(l.setStyle&&l.feature)l.setStyle({fillOpacity:f?1:0})})};map.on('zoomend',far);setTimeout(far,0);
     markers=L.layerGroup().addTo(map);map.fitBounds([[33.1,125.6],[38.6,129.8]],{padding:[4,4]});map.on('zoomend',()=>updateMap(lastList));
     $('#fitKr').addEventListener('click',()=>map.fitBounds([[33.1,125.6],[38.6,129.8]],{padding:[4,4]}));
     updateMap(filtered())}
@@ -1752,7 +1882,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
   $('#q').addEventListener('input',e=>{book.q=e.target.value;book.limit=30;renderBook();clearTimeout(qScrollT);qScrollT=setTimeout(qScroll,500)});
   $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(qScrollT);qScroll();e.target.blur()}});
   document.querySelectorAll('#bacSeg [data-bac]').forEach(b=>b.addEventListener('click',()=>{book.bac=b.dataset.bac;book.limit=30;renderBook()}));
-  document.querySelectorAll('#viewSeg [data-vw]').forEach(b=>b.addEventListener('click',()=>{const on=b.dataset.vw==='1';setSg($('#viewSeg'),on?1:0);$('#mapcard').hidden=!on;$('#mapLgd').hidden=!on;$('#mtlist').hidden=on;if(on)setTimeout(()=>{initMap();if(map){map.invalidateSize();updateMap(filtered())}},30)}));
+  document.querySelectorAll('#viewSeg [data-vw]').forEach(b=>b.addEventListener('click',()=>{const on=b.dataset.vw==='1';book.map=on;setSg($('#viewSeg'),on?1:0);renderProg();$('#mapcard').hidden=!on;$('#mapLgd').hidden=!on;$('#mtlist').hidden=on;if(on)setTimeout(()=>{initMap();if(map){map.invalidateSize();updateMap(filtered())}},30)}));
 
   // ---------- 회원 ----------
   // 닉네임+비밀번호 로그인 → Firebase 이메일/비밀번호 인증으로 연결 (이메일은 닉네임에서 자동 생성, 실제 이메일 아님)
@@ -1786,11 +1916,10 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
     $('#rankNote').textContent={hike:'완료된 등산 참석 횟수',sport:'완료된 운동 모임 참석 횟수',social:'완료된 친목 모임 참석 횟수'}[rankKind];// 동률이면 개설자 → 운영진(먼저 지정된 순) → 일반 회원(가입일 순)으로 앞선 사람이 우선, 순위 번호는 겹치지 않게 1·2·3…
     const ord=new Map(ms.map((m,i)=>[m.id,i]));const ranked=S.members.filter(m=>m.status!=='out'&&m.status!=='pending').map(m=>({m,n:attendCount(m.id,rankKind)})).sort((a,b)=>b.n-a.n||(ord.get(a.m.id)??9e9)-(ord.get(b.m.id)??9e9));
     ranked.forEach((r,i)=>{r.rank=i+1});
-    $('#ranklist').innerHTML=ranked.length?ranked.map(r=>`<button class="rank" type="button" data-rankview="${r.m.id}"><span class="medal ${r.n>0&&r.rank<=3?'m'+r.rank:'mn'}">${r.rank}</span><b>${r.m.role==='owner'?CROWN('gold'):r.m.role==='staff'?CROWN('silver'):''}${esc(r.m.name)}</b><span>${r.n}회</span></button>`).join(''):'<div class="more">완료된 일정과 참석 기록이 쌓이면 순위가 생겨요</div>';
+    $('#ranklist').innerHTML=ranked.length?ranked.map(r=>`<button class="rank" type="button" data-rankview="${r.m.id}"><span class="medal ${r.n>0&&r.rank<=3?'m'+r.rank:'mn'}">${r.rank}</span>${pav(r.m)}<span class="rk"><b>${esc(r.m.name)}</b><small>${esc(ROLE[r.m.role]||'')}</small></span><span>${r.n}회</span></button>`).join(''):'<div class="more">완료된 일정과 참석 기록이 쌓이면 순위가 생겨요</div>';
     if(!$('#rankKind').dataset.bound){$('#rankKind').dataset.bound='1';$('#rankKind').addEventListener('change',e=>{rankKind=e.target.value;render()})}
     // 가입 대기
-    const pend=S.members.filter(m=>m.status==='pending');$('#pendingSec').hidden=true;
-    $('#pendlist').innerHTML=pend.map(m=>`<div class="mem"><div><div class="nm">${memLine(m)}</div>${m.memo?`<div class="sub" style="font-size:12.5px;color:var(--muted)">${esc(m.memo)}</div>`:''}</div><div style="display:flex;gap:6px"><button class="btn sm primary" type="button" data-approve="${m.id}">승인</button><button class="btn sm ghost fg" type="button" data-reject="${m.id}">거절</button></div></div>`).join('');
+    const pend=S.members.filter(m=>m.status==='pending');$('#pendlist').innerHTML=pend.map(m=>`<div class="pcard"><div class="hdr">${pav(m)}<span><b>${esc(m.name)}</b><small>${esc([m.birth?m.birth+'년생':'',m.gender,m.region].filter(Boolean).join(' · '))}</small></span></div>${m.memo?`<p>${esc(m.memo)}</p>`:''}<div class="two w"><button class="btn primary" type="button" data-approve="${m.id}">승인하기</button><button class="btn o" type="button" data-reject="${m.id}">거절</button></div></div>`).join('')||'<div class="empty"><b>기다리는 사람이 없어요</b>새로 신청하면 여기에 보여요.</div>';
     // 명단
     const showPend=canEdit&&isStaff();{const oh=$('#memOrderHint');if(oh)oh.hidden=!(canEdit&&isOwner)}const fmtD=fmtLogin;
     const card=m=>{const pd=m.status==='pending';return `<button class="memcard${pd?' pend':''}${m.status==='out'?' out':''}" type="button" data-memview="${m.id}"><span class="mc-nm">${pd?'<span class="tag" style="background:#111;color:#fff;margin-right:6px">대기</span>':m.role==='owner'?CROWN('gold'):m.role==='staff'?CROWN('silver'):''}${canEdit?memLine(m):esc(m.name)}</span>${ownerLevel()&&!pd?`<span class="mc-on">${isOnline(m)?'<b style="color:#1f8f4e">●</b> 접속 중':m.lastLoginAt?'<span style="color:#b9b9b9">●</span> '+fmtD(m.lastLoginAt):'<span style="color:#ddd">●</span> 기록 없음'}</span>`:(m.status!=='active'&&!pd?`<span class="tag off">${STAT[m.status]||''}</span>`:'')}</button>`};
@@ -1804,7 +1933,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
     root.querySelectorAll('[data-kick]').forEach(b=>b.addEventListener('click',()=>{if(b.textContent!=='정말 강퇴'){b.textContent='정말 강퇴';setTimeout(()=>{if(b.isConnected)b.textContent='강퇴'},4000);return}const m=memById(b.dataset.kick);if(!m||m.role==='owner')return;if(!ownerLevel()&&m.role!=='member'){toast('운영진은 일반 회원만 강퇴할 수 있어요');return}m.status='out';m.outAt=todayISO();save();$('#memViewSheet').hidden=true;toast(`${m.name}님을 강퇴 처리했어요`)}));
     root.querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',()=>{const m=memById(b.dataset.approve);m.status='active';if(!m.join)m.join=new Date().toISOString().slice(0,10);save();$('#memViewSheet').hidden=true;toast(`${m.name}님 가입을 승인했어요`)}));
     root.querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click',()=>{if(b.textContent!=='정말 거절'){b.textContent='정말 거절';return}S.members=S.members.filter(x=>x.id!==b.dataset.reject);save();$('#memViewSheet').hidden=true}));
-    $('#memAddWrap').hidden=!(canEdit&&isStaff());$('#btnPresets').hidden=!ownerLevel();$('#btnNickFree').hidden=!ownerLevel();$('#btnLog').hidden=!(canEdit&&isOwner);$('#bkWrap').hidden=!(canEdit&&isOwner);bkLine();
+    $('#memAddWrap').hidden=!(canEdit&&isStaff());$('#btnPresets').hidden=!ownerLevel();$('#btnNickFree').hidden=!ownerLevel();$('#btnLog').hidden=!(canEdit&&isOwner);$('#btnMng').hidden=$('#btnPresets').hidden&&$('#btnNickFree').hidden&&$('#btnLog').hidden;$('#bkWrap').hidden=!(canEdit&&isOwner);bkLine();
     root.querySelectorAll('[data-mem]').forEach(b=>b.addEventListener('click',()=>{openMem(b.dataset.mem);$('#memViewSheet').hidden=true}))}
   let planCtx=null;
   function askPlan(m,no){planCtx={m,no};const k=no?m.courses.find(x=>x.no===no):null;
@@ -1992,7 +2121,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
     const mt=mtById(h.mtId),n=(h.attendees||[]).length;const lines=[];if(n)lines.push(n>1?`${n}명이 함께 올랐어요`:'1명이 올랐어요');
     if(mt&&mt.bac){const old=S.hikes.filter(x=>x.id!==id&&x.status==='done'&&kindOf(x)==='hike');const again=old.filter(x=>x.mtId===mt.id).length;const cnt=new Set(old.map(x=>x.mtId).filter(q=>{const m=mtById(q);return m&&m.bac===mt.bac})).size;if(!again&&mt.bac==='명산100'){try{const c='hmc_cone_'+CID;if(localStorage.getItem(c)===null)localStorage.setItem(c,String(cnt))}catch(e){}} // 다음에 도감을 열면 방금 채운 칸이 떨어지도록
       lines.push(again?`우리 크루가 이 산에 오른 ${again+1}번째 산행이에요`:`우리 크루 ${mt.bac}, ${cnt}곳에서 ${cnt+1}곳으로`)}
-    {const t=`${String(h.mountain).replace(/\s*\[[^\]]*\]/g,'')} 완등!`;let i=0;$('#cele_t').setAttribute('aria-label',t);$('#cele_t').innerHTML=t.split(' ').map(w=>`<span style="white-space:nowrap" aria-hidden="true">${[...w].map(x=>`<b style="animation-delay:${.15+.09*i++}s">${esc(x)}</b>`).join('')}</span>`).join(' ');const c=coverOf(h);$('#cele_bg').innerHTML=c?`<img src="${esc(c.src)}" alt="">`:RIDGE}$('#cele_p').innerHTML=lines.map(esc).join('<br>');$('#celeSheet').hidden=false;burst()}
+    {const t=`${String(h.mountain).replace(/\s*\[[^\]]*\]/g,'')} 완등했어요`;let i=0;$('#cele_t').setAttribute('aria-label',t);$('#cele_t').innerHTML=t.split(' ').map(w=>`<span style="white-space:nowrap" aria-hidden="true">${[...w].map(x=>`<b style="animation-delay:${.15+.09*i++}s">${esc(x)}</b>`).join('')}</span>`).join(' ');let c=coverOf(h);if(!c){const o=doneHikes().find(x=>x.id!==id&&kindOf(x)==='hike'&&(x.photos||[]).length);if(o)c={src:srcOf(o.photos[0]),cap:`사진은 지난 ${cleanMt(o.mountain)} 산행`}}$('#cele_bg').innerHTML=c?`<img src="${esc(c.src)}" alt="">`:RIDGE;$('#cele_cap').textContent=c&&c.cap||''}$('#cele_p').innerHTML=lines.map(esc).join('<br>');$('#celeSheet').hidden=false;burst()}
   $('#cele_x').addEventListener('click',()=>{$('#celeSheet').hidden=true});$('#celeSheet').addEventListener('click',e=>{if(e.target.id==='celeSheet')e.target.hidden=true});
   function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=document.createElement('canvas');c.className='cfx';c.setAttribute('aria-hidden','true');document.body.appendChild(c);const w=c.width=innerWidth*2,h=c.height=innerHeight*2,g=c.getContext('2d'),col=['#ffffff','#d9d9d9','#ffe75a','#bdbdbd','#ffffff'];
     const p=Array.from({length:110},(_,i)=>{const a=-Math.PI/2+(Math.random()-.5)*2.6,v=14+Math.random()*24;return {x:w/2,y:h*.42,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:9+Math.random()*10,r:Math.random()*6,k:col[i%5]}});const t0=performance.now();let last=t0;
@@ -2102,32 +2231,42 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
     const q=m.addr&&m.addr.length>4?m.name.replace(/\(.*\)/,'')+' '+m.addr.split(' ').slice(0,2).join(' '):m.name.replace(/\(.*\)/,'');
     const cs=m.courses.slice().sort((a,b)=>a.no-b.no);
     const nm=m.name.replace(/\(.*\)/,'');
+    const mf=k=>`mt-${m.id}-${k}`;if(openNo&&cs.some(k=>k.no===openNo))foldOn.add(mf('c'));
+    const ok1=cs.filter(k=>tierOf(k)===1).length,ds=cs.map(k=>Number(k.dist)||0).filter(Boolean),dh=S.hikes.filter(h=>h.mtId===m.id&&h.status==='done'&&kindOf(h)==='hike'),rn=dh.reduce((a,h)=>a+recsOf(h).length,0);
+    const mSum={c:cs.length?[`${cs.length}개`,ok1?`공식 확인 ${ok1}개`:'공식 확인된 코스 없음',ds.length?`가장 짧은 거리 ${Math.min(...ds)}km`:''].filter(Boolean).join(' · '):'아직 확인된 코스가 없어요',l:esc(m.parkRef?'주차 '+m.parkRef.name:m.addr),k:m.kfs?esc([m.kfs.time?'산행시간 '+m.kfs.time:'',m.kfs.season?'좋은 계절 '+m.kfs.season:''].filter(Boolean).join(' · ')||'산림청 100대 명산'):'',r:dh.length?`${dh.length}회 완등${rn?` · 걸린 시간 기록 ${rn}명`:''}`:'아직 오르지 않았어요'};
     $('#mtAct').innerHTML=`<button class="ib" type="button" id="copyBtn" aria-label="이 산 링크 복사">${I('link')}</button><button class="ib" type="button" id="favBtn" aria-label="즐겨찾기" aria-pressed="${isFav(m.id)}">${I('heart',isFav(m.id)?'on':'')}</button>`;
-    $('#mtBody').innerHTML=`<div id="mtTop"></div><div class="bigname">${esc(m.name)}</div><div class="mut">${esc(m.addr)}</div><div class="stline" style="margin-top:10px">${bacTag(m.bac)}${m.park&&m.park!=='일반'?`<span class="tag">${esc(m.park)}공원${m.parkV?'':' · 확인 중'}</span>`:''}</div>
-      <div id="peakBox" data-pk="${esc(m.id)}"></div>
-      ${(()=>{const d=distKm(m);const vs=S.hikes.filter(h=>h.mtId===m.id&&h.status==='done').length;return `<div class="fact3" style="margin-top:14px"><div><b>${esc(m.height)}</b><span>높이</span></div><div${vs?' class="dn"':''}><b>${vs?vs+'회':'아직'}</b><span>우리 크루 완등</span></div>${d!=null?`<div><b>${Math.round(d)}km</b><span>집합지에서 직선</span></div>`:''}</div><p class="mut" style="margin:12px 0 0;font-size:15px">인증지 ${esc(m.peak)}</p>`})()}
-      ${crewDoneSec(m)}
-      ${crewRecSec(m)}
-      ${m.kfs?`<div class="sec">산 소개 <span style="font-size:12px;font-weight:500;color:var(--muted);margin-left:auto">산림청 100대 명산</span></div>
-      <div class="box ln">${m.kfs.time||m.kfs.lvl?`<div class="linkrow" style="margin-bottom:8px">${m.kfs.time?`<span class="tag">산행시간 ${esc(m.kfs.time)}</span>`:''}${m.kfs.lvl?`<span class="lv l${esc(m.kfs.lvl[0]==='초'?'하':m.kfs.lvl[0])}">난이도 ${esc(m.kfs.lvl)}</span>`:''}${m.kfs.season?`<span class="tag off">${esc(m.kfs.season)}</span>`:''}${m.kfs.theme?`<span class="tag off">${esc(m.kfs.theme)}</span>`:''}</div>`:''}
-      ${m.kfs.why?`<p class="clamp c3" style="margin:0 0 6px;font-size:13.5px" title="누르면 펼쳐요"><b>선정 이유</b> ${esc(m.kfs.why)}</p>`:''}${m.kfs.overview?`<p class="clamp" style="margin:0;font-size:13.5px;color:var(--muted);white-space:pre-line" title="누르면 펼쳐요">${esc(m.kfs.overview)}</p><button class="morebtn" type="button" data-more>더 보기 ▾</button>`:''}
-      <p class="mu" style="margin:8px 0 0;font-size:12px">출처: 산림청 100대 명산 안내(산행시간은 산 전체 기준 시간대, 코스별 수치 아님)</p></div>`:''}
-      <div class="sec"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>산 위치</div>
-      <div class="box pl"><div>${esc(m.addr)}</div>${m.lat?`<div class="mu" style="margin-top:4px">위도 ${m.lat} · 경도 ${m.lng}</div>`:''}<div class="linkrow" style="margin-top:8px">${m.lat?`<a class="lbtn" href="https://map.kakao.com/link/map/${encodeURIComponent(nm)},${m.lat},${m.lng}" target="_blank" rel="noopener">카카오맵에서 보기 ↗</a>`:''}<a class="lbtn" href="https://map.naver.com/p/search/${encodeURIComponent(nm+' '+m.addr.split(' ').slice(0,2).join(' '))}" target="_blank" rel="noopener">네이버지도 ↗</a></div><p class="mu" style="margin:8px 0 0">주소·좌표는 BAC 공개 목록의 산/인증지 기준이며 주차장 위치가 아닙니다.</p></div>
-      ${m.parkRef?`<div class="box pl" style="margin-top:8px"><b>주차 참고</b> ${esc(m.parkRef.name)}<div class="mu" style="margin-top:3px">${esc(m.parkRef.addr)}</div><div class="linkrow" style="margin-top:6px"><a class="lbtn" href="https://map.kakao.com/link/to/${encodeURIComponent(m.parkRef.name)},${m.parkRef.lat},${m.parkRef.lng}" target="_blank" rel="noopener">카카오맵 길찾기 ↗</a></div><p class="mu" style="margin:6px 0 0">카카오맵 장소 DB 기준 대표 주차장이에요. 코스별 들머리와 다를 수 있으니 코스 설명의 주차장을 먼저 확인하세요.</p></div>`:''}
-      ${m.memo?`<div class="memo" style="margin-top:10px">${esc(m.memo)}</div>`:''}${isStaff()?`<button class="btn sm ghost fg" type="button" id="mtMemoBtn" style="margin-top:8px">산 메모 ${m.memo?'수정':'추가'}</button>`:''}
-      <div class="sec"><svg viewBox="0 0 24 24"><path d="M4 17l5-9 4 6 2-3 5 6z"/></svg>대표 등산 코스 <span style="font-size:12px;font-weight:500;color:var(--muted);margin-left:auto">${cs.length?'번호를 누르면 설명이 열려요':''}</span></div>
+    $('#mtBody').innerHTML=`<div id="mtTop"></div><div class="bigname">${esc(m.name)}</div><div class="mut">${esc(m.addr)}</div><div class="stline" style="margin-top:8px;align-items:center">${bacTag(m.bac)}${distKm(m)!=null?`<span class="mut" style="font-size:14.5px">집합지에서 직선 ${Math.round(distKm(m))}km</span>`:''}</div>
+      ${(()=>{const vs=S.hikes.filter(h=>h.mtId===m.id&&h.status==='done'&&kindOf(h)==='hike').sort((a,b)=>b.date.localeCompare(a.date)),l=vs[0],y=l&&pd(l.date).getFullYear();return `<div class="t4"><div class="tile"><span>높이</span><b>${esc(m.height)}</b></div><div class="tile"><span>인증하는 곳</span><b>${esc(m.peak)}</b></div><div class="tile"><span>공원</span><b>${m.park&&m.park!=='일반'?esc(m.park)+'공원':'일반 산'}${m.park&&m.park!=='일반'&&!m.parkV?' <small>확인 중</small>':''}</b></div><div class="tile${l?' dn':''}"><span>우리 크루</span><b>${l?`${y!==new Date().getFullYear()?String(y).slice(2)+'년 ':''}${fmt(l.date).replace(/ \(.*/,'')} 완등`:'아직'}${vs.length>1?` <small>모두 ${vs.length}회</small>`:''}</b></div></div>`})()}
+      ${fireSeasonNote(m)}
+      ${m.memo?`<div class="memo" style="margin-top:10px">${esc(m.memo)}</div>`:''}
+      <div class="folds">
+      ${fold(mf('c'),'등산 코스',mSum.c,`      <div class="sec"><svg viewBox="0 0 24 24"><path d="M4 17l5-9 4 6 2-3 5 6z"/></svg>대표 등산 코스 <span style="font-size:12px;font-weight:500;color:var(--muted);margin-left:auto">${cs.length?'번호를 누르면 설명이 열려요':''}</span></div>
       ${cs.length?`<div class="tierlegend"><span><i style="background:#2e8b57"></i>초록: 공식 자료(공원공단·지자체·산림청)에서 코스·거리·시간·주차장 모두 확인</span><span><i style="background:#d9a21b"></i>노랑: 공식 일부 + 산행기 20개 이상 교차확인(주차장 3곳 이상 일치) 또는 책자 문자인식</span><span><i style="background:#d9534f"></i>빨강: 확인 부족 — 주차장·거리 미확정</span></div><div class="courses">${cs.map(k=>{const dir=courseDir(k.name);const nmK=courseName(k.name);const pk=k.park||'';const pa=k.parkAddr||'';const st=k.start||'';const sa=k.startAddr||'';const via=viaList(k.sec);const navQ=pa||pk||sa||st;return `<div class="course t${tierOf(k)}" data-no="${k.no}"><button type="button"><div class="no">${k.no}</div><div><div class="cn">${esc(nmK)}</div><div class="cts">${dir?`<span class="dchip">${esc(dir)}</span>`:''}${k.shortest?'<span class="tag">최단</span>':''}<span class="tier t${tierOf(k)}">${tierLabel(k)}</span></div><div class="cm">${k.dist?k.dist+'km':'거리 미확정'}${k.min?' · '+tm(k.min):''}${pk?' · 주차 '+esc(pk.replace(/\(.*$/,'').trim()):st?' · 출발 '+esc(st):''}</div></div>${k.lvl?`<span class="lv l${esc(k.lvl)}">난이도 ${esc(k.lvl)}</span>`:''}</button>
         <div class="body" ${openNo===k.no?'':'hidden'}><div class="kstats"><div><span>거리</span>${k.dist?`<b>${k.dist}<small> km</small></b>`:'<b class="na">미확정</b>'}</div><div><span>소요시간</span>${k.min?`<b>${tm(k.min)}</b>`:'<b class="na">미확정</b>'}</div><div><span>난이도</span>${k.lvl?`<b>${esc(k.lvl)}</b>`:'<b class="na">미확정</b>'}</div></div>
         <div class="pbox"><div class="pt">주차장 · 들머리 (앱 길찾기 도착지)</div>${pk?`<div class="pn">${esc(pk)}</div><div class="pa${pa?'':' na'}">${pa?esc(pa):'주소 미확인'}</div>`:st?`<div class="pn">${esc(st)} <span class="mu" style="font-weight:500;font-size:12px">(출발지 · 주차장 명칭 미확인)</span></div><div class="pa${sa?'':' na'}">${sa?esc(sa):'주소 미확인'}</div>`:`<div class="pa na">주차장·들머리가 아직 확인되지 않은 코스예요. 공식 안내나 산행기에서 확인되면 채워집니다.</div>`}${navQ?`<div class="linkrow" style="margin-top:8px">${(pa||sa)?`<button class="lbtn" type="button" data-copy-addr="${esc(pa||sa)}">주소 복사</button>`:''}<a class="lbtn" href="${k.parkLat&&k.parkLng?`https://map.kakao.com/link/to/${encodeURIComponent((pk||st).replace(/\(.*$/,'').trim())},${k.parkLat},${k.parkLng}`:`https://map.kakao.com/link/search/${encodeURIComponent(navQ)}`}" target="_blank" rel="noopener">카카오맵 길찾기 ↗</a><a class="lbtn" href="https://map.naver.com/p/search/${encodeURIComponent(navQ)}" target="_blank" rel="noopener">네이버지도 ↗</a></div>`:''}${pk&&st&&baseNm(st)!==baseNm(pk)&&!pk.includes(st)?`<div class="mu" style="margin-top:6px;font-size:12.5px">출발지 ${esc(st)}${sa&&sa!==pa?` (${esc(sa)})`:''}</div>`:''}</div>
         ${via.length>1?`<div><div class="pt" style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">경유지 ${via.length}곳</div><ol class="via">${via.map((v,i)=>`<li class="${i===0||(i===via.length-1&&/주차|들머리|센터|매표소|탐방/.test(v))?'pk':i>0&&(/정상/.test(v)||(i<via.length-1&&(/대피소/.test(v)||/(봉|산)\s*(\(|,|$)/.test(v))))?'top':''}">${esc(v)}</li>`).join('')}</ol></div>`:k.sec?`<p><b>구간</b> ${esc(k.sec)}</p>`:''}${k.desc?`<p class="clamp" title="누르면 펼쳐요">${esc(k.desc)}</p><button class="morebtn" type="button" data-more>더 보기 ▾</button>`:''}${k.note?`<details class="vnote"><summary>자료 확인 메모 (출처·검증 과정)</summary><div>${esc(k.note)}</div></details>`:''}${(tierOf(k)<=2&&(k.parkLat||k.startLat||m.lat))?`<button class="btn sm ghost fg" type="button" data-cmap="${k.no}" style="margin:2px 0 8px">코스 지도 보기 (지형도)</button>`:''}<p class="src">출처: ${esc(k.src||'미확인')}</p>${canEdit?`<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm primary" type="button" data-plan="${k.no}">이 코스로 일정 등록</button>${isStaff()?`<button class="btn sm ghost fg" type="button" data-kmemo="${k.no}">코스 메모</button><button class="btn sm ghost fg" type="button" data-kedit="${k.no}">편집</button>`:''}</div>`:''}</div></div>`}).join('')}</div>`
       :`<div class="box"><div class="mu">검증된 코스 자료가 아직 없는 산입니다. 공식 안내도를 확인한 뒤 운영자가 추가할 수 있어요.</div><div class="linkrow" style="margin-top:8px"><a class="lbtn" href="https://search.naver.com/search.naver?query=${encodeURIComponent(nm+' 등산코스')}" target="_blank" rel="noopener">등산코스 검색 ↗</a></div></div>`}
-      ${canEdit?`<div class="linkrow" style="margin-top:10px"><button class="btn primary" type="button" id="planBtn" style="flex:1">이 산으로 일정 등록</button>${isStaff()?`<button class="btn sm ghost fg" type="button" id="kAddBtn">+ 코스 추가</button>`:''}</div>`:''}
+      ${canEdit&&isStaff()?`<div class="linkrow" style="margin-top:10px"><button class="btn sm ghost fg" type="button" id="kAddBtn">코스 추가</button></div>`:''}
       ${cs.length?`<p class="note" style="margin-top:6px">거리·시간은 각 출처 기준이며 편도/왕복 여부는 구간 표기를 확인하세요. 코스를 열면 출처가 보입니다.</p>`:''}
-      <div class="sec">산행 전 확인</div>
-      ${fireSeasonNote(m)}
+`)}
+      ${fold(mf('l'),'위치와 주차',mSum.l,`      <div class="sec"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>산 위치</div>
+      <div class="box pl"><div>${esc(m.addr)}</div>${m.lat?`<div class="mu" style="margin-top:4px">위도 ${m.lat} · 경도 ${m.lng}</div>`:''}<div class="linkrow" style="margin-top:8px">${m.lat?`<a class="lbtn" href="https://map.kakao.com/link/map/${encodeURIComponent(nm)},${m.lat},${m.lng}" target="_blank" rel="noopener">카카오맵에서 보기 ↗</a>`:''}<a class="lbtn" href="https://map.naver.com/p/search/${encodeURIComponent(nm+' '+m.addr.split(' ').slice(0,2).join(' '))}" target="_blank" rel="noopener">네이버지도 ↗</a></div><p class="mu" style="margin:8px 0 0">주소·좌표는 BAC 공개 목록의 산/인증지 기준이며 주차장 위치가 아닙니다.</p></div>
+      ${m.parkRef?`<div class="box pl" style="margin-top:8px"><b>주차 참고</b> ${esc(m.parkRef.name)}<div class="mu" style="margin-top:3px">${esc(m.parkRef.addr)}</div><div class="linkrow" style="margin-top:6px"><a class="lbtn" href="https://map.kakao.com/link/to/${encodeURIComponent(m.parkRef.name)},${m.parkRef.lat},${m.parkRef.lng}" target="_blank" rel="noopener">카카오맵 길찾기 ↗</a></div><p class="mu" style="margin:6px 0 0">카카오맵 장소 DB 기준 대표 주차장이에요. 코스별 들머리와 다를 수 있으니 코스 설명의 주차장을 먼저 확인하세요.</p></div>`:''}
+`)}
+      ${fold(mf('k'),'산 소개',mSum.k,`      ${m.kfs?`<div class="sec">산 소개 <span style="font-size:12px;font-weight:500;color:var(--muted);margin-left:auto">산림청 100대 명산</span></div>
+      <div class="box ln">${m.kfs.time||m.kfs.lvl?`<div class="linkrow" style="margin-bottom:8px">${m.kfs.time?`<span class="tag">산행시간 ${esc(m.kfs.time)}</span>`:''}${m.kfs.lvl?`<span class="lv l${esc(m.kfs.lvl[0]==='초'?'하':m.kfs.lvl[0])}">난이도 ${esc(m.kfs.lvl)}</span>`:''}${m.kfs.season?`<span class="tag off">${esc(m.kfs.season)}</span>`:''}${m.kfs.theme?`<span class="tag off">${esc(m.kfs.theme)}</span>`:''}</div>`:''}
+      ${m.kfs.why?`<p class="clamp c3" style="margin:0 0 6px;font-size:13.5px" title="누르면 펼쳐요"><b>선정 이유</b> ${esc(m.kfs.why)}</p>`:''}${m.kfs.overview?`<p class="clamp" style="margin:0;font-size:13.5px;color:var(--muted);white-space:pre-line" title="누르면 펼쳐요">${esc(m.kfs.overview)}</p><button class="morebtn" type="button" data-more>더 보기 ▾</button>`:''}
+      <p class="mu" style="margin:8px 0 0;font-size:12px">출처: 산림청 100대 명산 안내(산행시간은 산 전체 기준 시간대, 코스별 수치 아님)</p></div>`:''}
+`)}
+      ${fold(mf('r'),'우리 크루 기록',mSum.r,`      <div id="peakBox" data-pk="${esc(m.id)}"></div>
+      ${crewDoneSec(m)}
+      ${crewRecSec(m)}
+${isStaff()?`<button class="btn sm ghost fg" type="button" id="mtMemoBtn" style="margin-top:8px">산 메모 ${m.memo?'수정':'추가'}</button>`:''}
+`)}
+      ${fold(mf('e'),'산행 전 확인','통제와 날씨는 출발 전에 꼭 확인해 주세요',`      <div class="sec">산행 전 확인</div>
       <div class="linkrow"><a class="lbtn" href="https://www.knps.or.kr" target="_blank" rel="noopener">국립공원 통제 안내 ↗</a><a class="lbtn" href="https://search.naver.com/search.naver?query=${encodeURIComponent(nm+' 입산통제')}" target="_blank" rel="noopener">지역 통제 검색 ↗</a><a class="lbtn" href="https://www.weather.go.kr/w/index.do" target="_blank" rel="noopener">기상청 날씨 ↗</a><a class="lbtn" href="https://bac.blackyak.com/BAC/ChallengeProgram/" target="_blank" rel="noopener">BAC 공식 인증 안내 ↗</a></div>
-      <div class="warn">현재 통제 여부와 날씨를 실시간 확인한 화면이 아닙니다. 출발 전 관리기관 안내를 확인하세요.</div>`;
+      <div class="warn">현재 통제 여부와 날씨를 실시간 확인한 화면이 아닙니다. 출발 전 관리기관 안내를 확인하세요.</div>`)}
+      </div>${canEdit?`<div class="dock"><div class="two"${m.lat?'':' style="grid-template-columns:1fr"'}>${m.lat?`<button class="btn ghost" type="button" id="mtMap">${I('pin')}코스 지도</button>`:''}<button class="btn primary" type="button" id="planBtn">이 산으로 일정 만들기</button></div></div>`:''}`;
     mtTop(m);fillPeak(m);
     $('#favBtn').addEventListener('click',()=>{toggleFav(m.id);drawMt(m);renderBook()});
     document.querySelectorAll('#mtBody [data-copy-addr]').forEach(b=>b.addEventListener('click',()=>copyText(b.dataset.copyAddr)));
@@ -2136,7 +2275,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
     $('#copyBtn').addEventListener('click',async()=>{const url=location.href.split('#')[0]+'#mt-'+m.id;try{await navigator.clipboard.writeText(url);toast('링크를 복사했어요')}catch(e){toast(url)}});
     document.querySelectorAll('#mtBody .course>button').forEach(b=>b.addEventListener('click',()=>{const body=b.nextElementSibling;body.hidden=!body.hidden}));
     const mb=$('#mtMemoBtn'); if(mb) mb.addEventListener('click',()=>openMemo(m.id,null));
-    const ka=$('#kAddBtn'); if(ka) ka.addEventListener('click',()=>openCourse(m.id,null));
+    const mm=$('#mtMap');if(mm)mm.addEventListener('click',()=>openCourseMap(m,null));const ka=$('#kAddBtn'); if(ka) ka.addEventListener('click',()=>openCourse(m.id,null));
     const pb=$('#planBtn'); if(pb) pb.addEventListener('click',()=>askPlan(m,null));
     document.querySelectorAll('[data-cmap]').forEach(b=>b.addEventListener('click',()=>{const k=cs.find(x=>x.no===Number(b.dataset.cmap));if(k)openCourseMap(m,k)}));
     document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>askPlan(m,Number(b.dataset.plan))));
@@ -2150,13 +2289,17 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
   $('#hikeFormWrap').appendChild($('#hikeForm'));
   const hs={set hidden(v){ if(v){ if(location.hash==='#add'){location.hash='#schedule'} } else { if(location.hash!=='#add') location.hash='#add'; else showTab(); } }};
   const HF=['id','mtId','date','time','mountain','bac','meet','route','dest','fuel','toll','cars','people','drivers','extra','course','dist','level','gear','note','status','hostId','destLat','destLng','meetLat','meetLng','kind','sport','title','link','fee','fuel1','toll1','navSrc','meetAddr','bank','acct','acctName','food'];
+  // 아래 단추에 아직 비어 있는 것을 적어 둔다(눌러도 되고, 누르면 그 칸으로 간다)
+  function subLbl(){const k=$('#h_kind').value||'hike',v=i=>$(i).value.trim();const a=k==='hike'?v('#h_mountain'):k==='sport'?v('#h_sport'):v('#h_title'),nm=k==='hike'?'산':k==='sport'?'운동 종류':'모임 제목',d=v('#h_date'),b=$('#h_submit');const jo=/[가-힣]$/.test(nm)&&(nm.charCodeAt(nm.length-1)-44032)%28?'과':'와',eul=jo==='과'?'을':'를';
+    b.classList.toggle('need',!a||!d);b.textContent=!a&&!d?`${nm}${jo} 날짜를 넣어 주세요`:!a?`${nm}${eul} 넣어 주세요`:!d?'날짜를 넣어 주세요':$('#h_id').value?'저장':'등록'}
+  ['input','change'].forEach(t=>$('#hikeForm').addEventListener(t,()=>setTimeout(subLbl,0)));
   function applyKind(k){k=k||'hike';$('#h_kind').value=k;document.querySelectorAll('#kindSel button').forEach(b=>b.classList.toggle('on',b.dataset.kind===k));
     document.querySelectorAll('#hikeForm [class*="kf-"]').forEach(el=>{el.hidden=!el.classList.contains('kf-'+k)||(el.id==='courseSelWrap'&&!el.querySelector('input'))||(el.id==='autoLine'&&!el.textContent)||(el.id==='photoWrap'&&!canEdit)});
     if(k==='hike'){applyCourseAuto(mtById($('#h_mtId').value)||{courses:[]},curCourseNos)}
     const mm=mtById($('#h_mtId').value);$('#courseMemoWrap').hidden=k!=='hike'||!!(mm&&mm.courses.length);
     const nums=k==='hike'?['1','2','3','4','','5','']:['1','','2','','','3',''];document.querySelectorAll('#hikeForm .fsn').forEach((el,i)=>el.textContent=nums[i]||'');$('#sec5').hidden=true;$('#sec7').hidden=true;
-    $('#sec3Title').textContent=k==='hike'?'모임 장소 · 이동':'모임 장소 · 비용';
-    $('#dateLabel').textContent=k==='hike'?'산행 일자':'모임 일자';$('#timeLabel').textContent='모임 시간';$('#meetLabel').textContent='모임 장소';
+    $('#sec3Title').textContent=k==='hike'?'이동':'장소 링크, 비용';$('#moreT').textContent=k==='hike'?'코스, 경유지, 경비, 정산 계좌':'링크, 비용, 정산 계좌, 안내';
+    $('#dateLabel').textContent='날짜';$('#timeLabel').textContent='모이는 시간';$('#meetLabel').textContent='모이는 곳';subLbl();
     $('#feeLabel').textContent=k==='sport'?'회비 (원, 1인)':'예상 비용 (원, 1인 · 대략)';$('#noteLabel').textContent=k==='hike'?'안내 문구':'코멘트';
     $('#addTitle').querySelector('small').textContent=k==='hike'?'등록한 사람이 주관자가 됩니다':k==='sport'?'등산 외 볼링·배드민턴 등 활동':'저녁 식사·야유회 등 모임';
     const ed=!!$('#h_id').value;$('#addTitle').firstChild.textContent=(k==='hike'?'산행':k==='sport'?'운동 일정':'친목 일정')+(ed?' 편집':' 등록')}
@@ -2301,11 +2444,11 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
     setTimeout(()=>q.focus(),60)}
   function openHike(id){
     const h=S.hikes.find(x=>x.id===id)||{id:'',date:'',time:'',mountain:'',bac:'',meet:'',route:'',dest:'',fuel:'',toll:'',cars:'1',people:'',drivers:'1',extra:'',course:'',hostId:'',attendees:[],destLat:'',destLng:'',meetLat:'',meetLng:'',dist:'',level:'중',gear:'',note:'',status:'open',mtId:'',courseNos:[],kind:'hike',sport:'',title:'',link:'',fee:'',fuel1:'',toll1:''};
-    $('#addTitle').innerHTML=id?'산행 편집<small>수정 후 저장을 누르세요</small>':'산행 등록<small>등록한 사람이 주관자가 됩니다</small>';$('#h_submit').textContent=id?'저장':'등록';
+    $('#addTitle').innerHTML=id?'산행 편집<small>수정 후 저장을 누르세요</small>':'산행 등록<small>등록한 사람이 주관자가 됩니다</small>';$('#moreF').open=!!id;
     for(const k of HF) $('#h_'+k).value=h[k]||'';
     curPhotos=(h.photos||[]).slice();renderPhotos();$('#photoWrap').hidden=!canEdit; curCourseNos=h.courseNos||[]; curStops=(h.stops||[]).map(s=>({...s}));curLegs=(h.legs||[]).slice();$('#stopIn').value='';renderStops(); fillOptions(); $("#h_hostId").value=h.hostId||meId; $("#h_hostId").disabled=!isStaff(); syncMt(); const mi=(S.crew.meets||[]).findIndex(m=>m.name===h.meet);$('#h_meetSel').value=mi>=0?String(mi):'';if(mi>=0&&!h.meetLat){$('#h_meetLat').value=S.crew.meets[mi].lat||'';$('#h_meetLng').value=S.crew.meets[mi].lng||''} routeBtns(); $('#formErr').hidden=true; renderAtt(h.attendees); sug.hidden=true;
     $('#gearHint').textContent=seasonOf(h.date)?`· ${seasonKo[seasonOf(h.date)]} 기준 자동 제안`:''; previewCost();
-    $('#h_delete').hidden=!(id&&mayDelete(h)); $('#h_delete').textContent='삭제'; $('#navLine').textContent=''; applyKind(h.kind||'hike'); hs.hidden=false;
+    $('#h_delete').hidden=!(id&&mayDelete(h)); $('#h_delete').textContent='이 일정 삭제'; $('#navLine').textContent=''; applyKind(h.kind||'hike'); subLbl(); hs.hidden=false;
   }
   ['h_fuel1','h_toll1'].forEach(id=>$('#'+id).addEventListener('input',previewCost));
   function previewCost(){const f1=Number($('#h_fuel1').value)||0,t1=Number($('#h_toll1').value)||0;const car=(f1+t1)*2;
@@ -2372,10 +2515,10 @@ import {createVault,PASS_MIN} from './vault.js?v=3.1.0';
     if(!b64){const n=Number(S.crew.bgmN)||0;const parts=[];for(let i=0;i<n;i++){const d=await FB.get('media/bgm_'+i);if(!d||!d.data)throw new Error('주제곡 조각 '+i+' 없음');parts.push(d.data)}b64=parts.join('');cachePut(cacheKey('bgm',ver),b64)}
     const mime=S.crew.bgmMime||'audio/mpeg';const bin=atob(b64);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);bgm.src=URL.createObjectURL(new Blob([arr],{type:mime}));bgmLoadedVer=want;return true}
   const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/)([A-Za-z0-9_-]{6,})/);return m?m[1]:''};
-  let mvShown='';
+  let mvShown='';$('#mvBtn').addEventListener('click',()=>{const v=$('#mvWrap video');$('#mvSec').scrollIntoView({block:'center',behavior:'smooth'});if(v)v.play().catch(()=>{})});
   function renderMedia(){loadHero();
     const hasBgm=!!(mdef('bgmUrl')||S.crew.bgmVer);$('#bgmBtn').hidden=!hasBgm;if(!hasBgm&&!$('#bgm').paused){$('#bgm').pause()}
-    const mvUrl=mdef('mvUrl').trim();const sec=$('#mvSec');sec.hidden=!mvUrl;if(mvUrl===mvShown)return;mvShown=mvUrl;const wrap=$('#mvWrap');
+    const mvUrl=mdef('mvUrl').trim();const sec=$('#mvSec');sec.hidden=!mvUrl;$('#mvBtn').hidden=!mvUrl;if(mvUrl===mvShown)return;mvShown=mvUrl;const wrap=$('#mvWrap');
     if(!mvUrl){wrap.innerHTML='<video id="mv" controls playsinline preload="none"></video>'}
     else if(ytId(mvUrl)){wrap.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${ytId(mvUrl)}?rel=0" title="뮤직비디오" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`}
     else{wrap.innerHTML=`<video id="mv" src="${esc(mvUrl)}"${IS_ROOT&&mvUrl===ROOT_DEFAULTS.mvUrl?' poster="poster.jpg"':''} controls playsinline preload="none"></video>`}
