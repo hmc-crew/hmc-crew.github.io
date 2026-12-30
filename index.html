@@ -1471,7 +1471,16 @@ import {createVault,PASS_MIN} from './vault.js?v=3.4.0';
     if((!authReady||authBusy)&&!m&&likelyMember()){el.innerHTML='<span class="pav" style="background:#ececec"></span>';el.title='확인 중';el.setAttribute('aria-label','로그인 확인 중');return}
     if(!meId||!m){el.innerHTML='<span class="go">로그인</span>';el.title='로그인';el.setAttribute('aria-label','로그인');return}
     el.innerHTML=pav(m);el.title='내 정보';el.setAttribute('aria-label',`내 정보, ${m.name}`)}
-  const pav=m=>`<span class="pav" aria-hidden="true">${esc([...(m&&m.name||'?').trim()].slice(0,2).join(''))}</span>`;
+  // 회원 색: 회원 id로 정하므로 닉네임이 바뀌어도 그대로. 가입 순서대로 자리를 잡고, 겹치면 이미 쓴 색에서 가장 먼 빈 색으로. 저장하지 않고 화면에서 계산한다
+  const PC=['#ffb9c4','#ffcdb0','#ffb98a','#f7e08c','#d9cf9a','#c8e58e','#9fdba0','#b5efd6','#8ad6cb','#aee6f7','#9ccbf5','#bac3f6','#d5bcf7','#f2bdea'];
+  let pcAt=null,pcMap={};
+  function pcOf(m){const id=m&&m.id;if(!id||!memById(id))return '#e6e6e6';const K=PC.length,hs=x=>{let h=2166136261;for(const c of String(x))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return ((h^h>>>15)>>>0)%K};
+    if(!ready.members){if(id===meId){try{const [u,i]=(localStorage.getItem('hmc_pc')||'').split('|');if(u===id&&PC[i])return PC[i]}catch(e){}}return PC[hs(id)]}
+    if(pcAt!==S.members||pcMap._n!==S.members.length){pcAt=S.members;pcMap={_n:S.members.length};const used=new Set();
+      S.members.slice().sort((a,b)=>String(a.join||'').localeCompare(String(b.join||''))||(a.id<b.id?-1:1)).forEach(x=>{let i=hs(x.id);if(used.size>=K)used.clear();if(used.has(i)){let best=-1;const st=i;for(let j=0;j<K;j++){const q=(st+j)%K;if(used.has(q))continue;const d=Math.min(...[...used].map(u=>Math.min((u-q+K)%K,(q-u+K)%K)));if(d>best){best=d;i=q}}}used.add(i);pcMap[x.id]=i});
+      try{if(meId&&pcMap[meId]!==undefined)localStorage.setItem('hmc_pc',meId+'|'+pcMap[meId])}catch(e){}}
+    return PC[pcMap[id]]}
+  const pav=m=>`<span class="pav" style="background:${pcOf(m)}" aria-hidden="true">${esc([...(m&&m.name||'?').trim()].slice(0,2).join(''))}</span>`;
   $('#hdFind').addEventListener('click',()=>{location.hash='#book';if(canEdit)setTimeout(()=>{const q=$('#q');window.scrollTo({top:q.getBoundingClientRect().top+scrollY-90});q.focus({preventScroll:true})},120)});
   $('#hkMore').addEventListener('click',()=>{$('#hkMenu').hidden=false});$('#hkm_close').addEventListener('click',()=>{$('#hkMenu').hidden=true});
   $('#whoChip').addEventListener('click',()=>{if(!meId||!me()){location.hash='#schedule';setTimeout(()=>{const g=$('#gateNick');if(g&&!g.closest('[hidden]'))g.focus()},300);return}location.hash='#members'});
@@ -1614,7 +1623,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.4.0';
   const seenKey=h=>'hmc_seen_'+h.id;const seenAt=h=>{try{return localStorage.getItem(seenKey(h))||''}catch(e){return ''}};const markSeen=h=>{const cs=hikeCmts(h);if(cs.length){try{localStorage.setItem(seenKey(h),cs[cs.length-1].at||'')}catch(e){}}};
   const fmtAt=iso=>{const d=new Date(iso);if(isNaN(d))return '';const now=new Date();const same=d.toDateString()===now.toDateString();return (same?'':`${d.getMonth()+1}/${d.getDate()} `)+`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
   // 메시지 한 줄 렌더 — 본인 삭제는 '삭제됨'으로 남겨 개설자만 내용을 볼 수 있음, 본인 글은 수정 가능
-  const avatarOf=m=>{const n=(m&&m.name||'?').trim();let h=0;for(const x of n)h=(h*31+x.charCodeAt(0))%360;const L=[...n].length;const inner=L<=2?`<b class="a2">${esc(n)}</b>`:L===3?`<b class="a3">${esc(n)}</b>`:`<b class="a4">${esc([...n].slice(0,2).join(''))}<br>${esc([...n].slice(2,4).join(''))}</b>`;return `<span class="av" style="background:hsl(${h} 14% 88%);color:#222">${inner}</span>`};
+  const avatarOf=m=>{const n=(m&&m.name||'?').trim();const L=[...n].length;const inner=L<=2?`<b class="a2">${esc(n)}</b>`:L===3?`<b class="a3">${esc(n)}</b>`:`<b class="a4">${esc([...n].slice(0,2).join(''))}<br>${esc([...n].slice(2,4).join(''))}</b>`;return `<span class="av" style="background:${pcOf(m)};color:#111">${inner}</span>`};
   const fullNick=m=>m?[m.name,m.birth,m.gender,m.region].filter(Boolean).join('/'):'';
   // 카톡식 말풍선: 남의 글 왼쪽(아바타+이름), 내 글 오른쪽(노란색). 삭제 글은 개설자만 '삭제한 글'로 열람, 본인 글 수정 가능
   const msgRow=(c,col,unread)=>{const mine=c.by===meId;const m=memById(c.by);const nm=m?m.name:(c.byName||'크루원');
