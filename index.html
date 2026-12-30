@@ -3,8 +3,8 @@
 <meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="하마크루">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <style>:root{color-scheme:only light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<script src="firebase-config.js?v=3.5.1" defer></script>
-<link rel="modulepreload" href="fb.js?v=3.5.1"><link rel="modulepreload" href="vault.js?v=3.5.1">
+<script src="firebase-config.js?v=3.6.0" defer></script>
+<link rel="modulepreload" href="fb.js?v=3.6.0"><link rel="modulepreload" href="vault.js?v=3.6.0">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="hmc-sans-1.woff2?v=1" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
@@ -573,6 +573,9 @@ body:has(:is(#tab-mt,#tab-add,#tab-apply):not([hidden]) .dock){padding-bottom:ca
 #c_heroPrev img{width:100%!important;height:auto!important;aspect-ratio:16/10;object-fit:cover;object-position:50% 25%;max-height:none!important;max-width:none;border-radius:var(--r);display:block}.savebar{position:sticky;bottom:0;background:var(--bg);padding:10px 0;margin-top:8px;z-index:5}.savebar .btn{width:100%}#crewSheet>div{padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(max-width:339px){#cm_stat b{font-size:18px}.bgm2 .btn,:is(.herocard,#aboutPage) .bgm2 .bgm{font-size:15px}}
 #aboutPage .bgm2{margin:22px 0 0}#aboutPage #introSec{margin-top:18px}#aboutPage .herocard img,#aboutPage .herocard img.free,#aboutPage .heroph{aspect-ratio:1;object-position:center 25%}
+#diaSeg{margin-top:4px}.dyr{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 10px}.dyr b{font-size:22px;font-weight:800;min-width:104px;text-align:center;letter-spacing:-.02em}.dyr .ib{position:static;width:48px;height:48px;border:0;border-radius:50%;background:var(--ap);display:grid;place-items:center;color:var(--fg);cursor:pointer}.dyr .ib:disabled{opacity:.35;cursor:default}
+#diaBody .tile b em{font-style:normal;font-size:15px;color:var(--muted);font-weight:600;letter-spacing:0}#diaBody .tile b{display:block}#diaBody .tile.dn b em{color:#4d4d4d}.dmo{margin-top:26px}.dmo h2{margin:0 0 4px;font-size:19px;display:flex;align-items:baseline;gap:8px}.dmo h2 small{font-size:15px;font-weight:500;color:var(--muted)}
+.dr{min-height:76px;padding:10px 0}.dr .dd{flex:none;width:52px;text-align:center}.dr .dd b{display:block;font-size:22px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}.dr .dd small{font-size:13px;color:var(--muted)}#whoSeg{margin:14px 0 4px}
 body[data-tab=gate] .who .go{display:none}.mtcv{height:auto!important;aspect-ratio:16/10}#bacLine:empty{display:none}
 body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:calc(206px + env(safe-area-inset-top,0px))}#cmap .leaflet-control-attribution{font-size:10px}
 @media(max-width:339px){.dock .two svg.i{display:none}}
@@ -704,6 +707,7 @@ body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:ca
       <div class="me" id="whoami" hidden><div id="whoamiText" style="flex:1;min-width:0;display:flex;align-items:center;gap:14px"></div></div>
       <section id="mySec" hidden><h2 class="vh">내 기록</h2><div id="myStats"></div></section>
       <div style="margin-top:14px">
+        <a class="rw" href="#diary"><svg class="i ld ca" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h12.5a1.5 1.5 0 0 1 1.5 1.5v14H6.5A1.5 1.5 0 0 1 5 18.5zM5 18.5A1.5 1.5 0 0 1 6.5 17H19M9 8.5h6M9 12h4"/></svg><span class="tx"><b>하마 산행일지</b><small id="diaSub"></small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
         <a class="rw" href="#people"><svg class="i ld ca" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM2.5 19.5c.4-3.3 2.9-5 6.5-5s6.1 1.7 6.5 5zM16 6a3 3 0 0 1 0 6M18 14.8c2 .6 3.2 2.2 3.5 4.7"/></svg><span class="tx"><b>크루원과 참여 순위</b><small id="memSub"></small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
         <a class="rw" href="#rules"><svg class="i ld ca" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6zM14 3.5v4h4M9 12h6M9 16h6"/></svg><span class="tx"><b>회칙</b></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
         <a class="rw" href="#about"><svg class="i ld ca" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11A1.5 1.5 0 0 1 4.5 5zM8.6 8.4a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM5.6 16c.3-1.6 1.4-2.4 3-2.4s2.7.8 3 2.4M14.5 10h3.5M14.5 14h3.5"/></svg><span class="tx"><b>크루 소개</b></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
@@ -721,6 +725,12 @@ body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:ca
       <section id="guideSec"><div class="hd"><h2>크루 안내</h2></div><div class="info"><p id="rules" style="margin:0;white-space:pre-line"></p><div id="contactRow" hidden style="margin-top:8px"><span class="mut">문의</span> <b id="contact"></b></div></div></section>
       <button class="more" type="button" id="logoutBtn" style="margin:20px 0 0">로그아웃</button>
     </div>
+  </div>
+
+  <div id="tab-diary" class="view" hidden>
+    <div class="pagebar"><button class="backbtn" type="button" data-back="#members" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>하마 산행일지</h1></div>
+    <div class="sg" id="diaSeg" role="group" aria-label="누구의 기록"><i></i><button type="button" data-dia="0" aria-pressed="true">크루</button><button type="button" data-dia="1" aria-pressed="false">나</button></div>
+    <div id="diaBody"></div>
   </div>
 
   <div id="tab-people" class="view" hidden>
@@ -742,6 +752,7 @@ body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:ca
       <div class="zn" id="zones"></div>
     <div class="sg" id="bacSeg" style="margin-top:14px" role="group" aria-label="명산 목록 고르기"><i></i><button type="button" data-bac="명산100" aria-pressed="true">명산100</button><button type="button" data-bac="명산100+" aria-pressed="false">명산100+</button></div>
     <div id="bookPics"></div>
+    <div class="sg" id="whoSeg" role="group" aria-label="누구의 완등" hidden><i></i><button type="button" data-who="0" aria-pressed="true">크루</button><button type="button" data-who="1" aria-pressed="false">나</button></div>
     <div id="prog" hidden></div>
       <div class="hd" id="bookHd"><p class="mut" id="listCount"></p></div>
       <p class="note" id="sortNote" hidden style="margin:0 0 8px"></p>
@@ -1091,12 +1102,6 @@ body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:ca
   <div id="mv_body"></div>
 </div></div>
 
-<!-- 완등 현황 상세 -->
-<div class="sheet" id="doneSheet" hidden><div>
-  <h3><span>우리 크루 완등 현황</span><button class="x" type="button" id="done_close" aria-label="닫기">×</button></h3>
-  <div id="done_body"></div>
-</div></div>
-
 <!-- 완등사진(산별 정상 단체사진) -->
 <div class="sheet pg" id="sumSheet" hidden><div>
   <h3><button class="x" type="button" id="sum_close" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>완등사진</span></h3>
@@ -1181,8 +1186,8 @@ body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:ca
 </div></div>
 
 <script type="module">
-import {create as fbCreate} from './fb.js?v=3.5.1';
-import {createVault,PASS_MIN} from './vault.js?v=3.5.1';
+import {create as fbCreate} from './fb.js?v=3.6.0';
+import {createVault,PASS_MIN} from './vault.js?v=3.6.0';
 (function(){
   const $=s=>document.querySelector(s);
   const S={crew:{},hikes:[],mountains:[],members:[]};
@@ -1538,7 +1543,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.5.1';
     renderRules();
     // 홈: 크루원에게는 다음 일정이 맨 위, 그 밖의 방문자에게는 크루 소개와 가입 안내. 크루원의 소개·주제곡은 '크루 소개' 화면으로 옮겨 둔다
     const mem0=canEdit||((!authReady||authBusy)&&likelyMember());{const to=mem0?$('#aboutPage'):$('#aboutHome');if($('#aboutBox').parentNode!==to){to.append($('#aboutBox'));const b=$('#aboutBox .bgm2');mem0?$('#introSec').after(b):$('#heroCard').append(b)}}
-    renderHome(mem0);
+    renderHome(mem0);renderDiary();
     {const sec=$('#mySec');if(!canEdit||!me()){sec.hidden=true}else{const mineDone=doneHikes().filter(h=>(h.attendees||[]).includes(meId));const hk=mineDone.filter(h=>kindOf(h)==='hike');const ids=new Set(hk.map(h=>h.mtId).filter(Boolean));const cnt=b=>[...ids].filter(id=>(mtById(id)||{}).bac===b).length;const recN=hk.filter(h=>(h.recs||{})[meId]).length;
       $('#myStats').innerHTML=`<div class="tiles four"><div class="tile at0"><span>내 참석</span><b>${mineDone.length}<small>회</small></b></div><div class="tile dn"><span>오른 산</span><b>${ids.size}<small>곳</small></b></div><div class="tile b1"><span>명산100</span><b>${mtLoaded?cnt('명산100'):SKN}<small> / 100곳</small></b></div><div class="tile b1"><span>명산100+</span><b>${mtLoaded?`${cnt('명산100+')}<small> / ${S.mountains.filter(m=>m.bac==='명산100+').length}곳</small>`:SKN}</b></div></div><p class="note" style="margin:8px 0 0">완료 처리된 우리 크루 산행 기준이에요(개인 BAC 인증과 다를 수 있음).${hk.length>recN?` 걸린 시간을 남기지 않은 산행이 ${hk.length-recN}회 있어요. 지난 산행에서 남겨 주세요.`:''}</p>`;sec.hidden=false}}
     const jc=$('#a_chat');if(c.joinUrl){jc.href=c.joinUrl;jc.hidden=false}else jc.hidden=true;
@@ -1906,26 +1911,28 @@ import {createVault,PASS_MIN} from './vault.js?v=3.5.1';
   // 명산100을 100칸 산으로: 위에서부터 1, 3, 5 … 19칸이면 꼭 100칸. 맨 아래 줄부터 채워 마지막 한 칸이 정상
   let coneNew={from:0,until:0},coneSeen=0;
   // 채워진 칸에는 그 산에서 찍은 정상 단체사진을 넣는다(먼저 오른 산부터, 사진이 없는 산은 검정)
-  function coneArt(n,fx){const first={};doneHikes().forEach(h=>{const m=kindOf(h)==='hike'&&mtById(h.mtId);if(m&&m.bac==='명산100')first[m.id]=h});const im=Object.values(first).sort((a,b)=>a.date.localeCompare(b.date)).map(h=>{const p=picHike(h.mtId);return p?srcOf(donePh(p)[0]):''});let k=0;const rows=[];
+  function coneArt(n,fx,mine){const dh=mine?myHikes():doneHikes(),first={};dh.forEach(h=>{const m=kindOf(h)==='hike'&&mtById(h.mtId);if(m&&m.bac==='명산100')first[m.id]=h});const im=Object.values(first).sort((a,b)=>a.date.localeCompare(b.date)).map(h=>{const p=mine?dh.find(x=>x.mtId===h.mtId&&donePh(x).length):picHike(h.mtId);return p?srcOf(donePh(p)[0]):''});let k=0;const rows=[];
     for(let i=9;i>=0;i--){let r='';for(let j=0;j<2*i+1;j++){k++;const on=k<=n,st=(j?'':`grid-column:${10-i};`)+(on&&im[k-1]?`background-image:url(${im[k-1]})`:'');r+=`<i class="${on?'on'+(fx&&k>coneNew.from?' nw':''):''}"${st?` style="${esc(st)}"`:''}></i>`}rows.unshift(`<div>${r}</div>`)}
-    return `<div class="cone" role="img" aria-label="명산100 가운데 ${n}곳을 완등해 100칸 중 ${n}칸이 채워진 산">${rows.join('')}</div>`}
+    return `<div class="cone" role="img" aria-label="명산100 가운데 ${mine?'내가 ':''}${n}곳을 완등해 100칸 중 ${n}칸이 채워진 산">${rows.join('')}</div>`}
   function coneFx(n){// 도감을 연 때 지난번보다 늘어난 칸만 한 번 떨어지는 효과
     if(ready.hikes&&!$('#tab-book').hidden){const k='hmc_cone_'+CID;let seen=null;try{seen=localStorage.getItem(k)}catch(e){}if(seen===null||Number(seen)!==n){if(seen!==null&&Number(seen)<n)coneNew={from:Number(seen),until:Date.now()+2600};try{localStorage.setItem(k,String(n))}catch(e){}}}return Date.now()<coneNew.until}
   // 첫 산 고르기: 공식·교차확인된 쉬운(난이도 하) 코스가 있는 명산100 가운데 가까운 순(집합지 좌표가 없으면 짧은 순) 세 곳
   const firstMts=()=>S.mountains.filter(m=>m.bac==='명산100').map(m=>({m,k:(m.courses||[]).filter(k=>k.lvl==='하'&&k.dist>0&&k.min>0&&tierOf(k)<=2).sort((a,b)=>a.dist-b.dist)[0],d:distKm(m)})).filter(x=>x.k).sort((a,b)=>(a.d??0)-(b.d??0)||a.k.dist-b.k.dist).slice(0,3);
-  function renderProg(){const v=visitedIds();const all=S.mountains.filter(m=>m.bac===book.bac),d=all.filter(m=>v.has(m.id)).length,plus=book.bac==='명산100+';const el=$('#prog'),pc=$('#bookPics');
-    setSg($('#bacSeg'),plus?1:0);const seen=new Set(),pics=doneHikes().filter(h=>{const m=kindOf(h)==='hike'&&donePh(h).length&&mtById(h.mtId);if(!m||m.bac!==book.bac||seen.has(m.id))return false;seen.add(m.id);return true});
+  const myHikes=()=>doneHikes().filter(h=>kindOf(h)==='hike'&&(h.attendees||[]).includes(meId));
+  function renderProg(){const mine=!!book.me&&!!canEdit,v0=visitedIds(),v=mine?new Set(myHikes().map(h=>h.mtId)):v0;const all=S.mountains.filter(m=>m.bac===book.bac),d=all.filter(m=>v.has(m.id)).length,plus=book.bac==='명산100+';const el=$('#prog'),pc=$('#bookPics');
+    setSg($('#bacSeg'),plus?1:0);const seen=new Set(),pics=(mine?myHikes():doneHikes()).filter(h=>{const m=kindOf(h)==='hike'&&donePh(h).length&&mtById(h.mtId);if(!m||m.bac!==book.bac||seen.has(m.id))return false;seen.add(m.id);return true});
     // 다녀온 산은 일정 한 줄 크기로만. 누르면 100칸 산이 펼쳐지고, 오른쪽 단추는 완등사진
-    const fx=!plus&&d>0&&coneFx(d);if(fx&&coneNew.until!==coneSeen){coneSeen=coneNew.until;book.open=true}
-    const q0=book.q.trim(),row=(!!canEdit&&ready.hikes)&&all.length&&(plus||d),open=row?!!book.open:true;$('#bacSeg').hidden=!!q0;pc.hidden=!!q0||!!book.map;el.hidden=!!q0||!!book.map||!open;
-    pc.innerHTML=row?`<div class="rw dnr"><button type="button" id="dnTog" aria-expanded="${open}" aria-controls="prog"><span class="th">${pics.length?`<img src="${esc(srcOf(donePh(pics[0])[0]))}" alt=""${fitSt(donePh(pics[0])[0])}>`:I('mt')}</span><span class="tx"><b>${d}곳 완등</b><small>${plus?`${all.length}곳 중`:d>=100?'모두 올랐어요':`정상까지 ${100-d}곳`}${I('go')}</small></span></button>${doneHikes().length?`<button class="btn sm dnb" type="button" data-sum>${I('cam')}완등사진</button>`:''}</div>`:'';
+    const fx=!plus&&!mine&&d>0&&coneFx(d);if(fx&&coneNew.until!==coneSeen){coneSeen=coneNew.until;book.open=true}
+    const q0=book.q.trim(),row=(!!canEdit&&ready.hikes)&&all.length&&(plus||all.some(m=>v0.has(m.id))),open=row?!!book.open:true;$('#bacSeg').hidden=!!q0;pc.hidden=!!q0||!!book.map;el.hidden=!!q0||!!book.map||!open;
+    pc.innerHTML=row?`<div class="rw dnr"><button type="button" id="dnTog" aria-expanded="${open}" aria-controls="prog"><span class="th">${pics.length?`<img src="${esc(srcOf(donePh(pics[0])[0]))}" alt=""${fitSt(donePh(pics[0])[0])}>`:I('mt')}</span><span class="tx"><b>${mine?'나는 ':''}${d}곳 완등</b><small>${plus?`${all.length}곳 중`:d>=100?'모두 올랐어요':`정상까지 ${100-d}곳`}${I('go')}</small></span></button>${doneHikes().length?`<button class="btn sm dnb" type="button" data-sum>${I('cam')}완등사진</button>`:''}</div>`:'';
+    const ws=$('#whoSeg');ws.hidden=!row||!open||el.hidden;setSg(ws,mine?1:0);
     const tg=$('#dnTog');if(tg)tg.addEventListener('click',()=>{book.open=!book.open;renderProg();$('#dnTog').focus({preventScroll:true})});
-    const pk=all.filter(m=>peakIdx[m.id]).length;const foot=doneHikes().length?`<button class="more" type="button" id="doneBtn" style="margin-top:6px">산행별 완등 기록 보기${I('go')}</button>`:'';
+    const pk=all.filter(m=>peakIdx[m.id]).length;const foot=doneHikes().length?`<button class="more" type="button" id="doneBtn" style="margin-top:6px">하마 산행일지 보기${I('go')}</button>`:'';
     if(!all.length||!ready.hikes&&canEdit)el.innerHTML='<div role="status" aria-label="불러오는 중"><i class="sk" style="height:28px;width:70%"></i><i class="sk" style="height:150px"></i></div>';
     else if(plus)el.innerHTML=`<p class="mut">명산100과 겹치지 않는 별개의 목록이에요. 우리 앱에는 ${all.length}곳이 담겨 있어요.</p><div class="track" style="margin-top:14px"><i style="width:${d/all.length*100}%"></i></div>${foot}`;
-    else if(!d)el.innerHTML=`<p class="big">아직 오른 산이 없어요</p><p class="mut">쉬운 코스가 있는 산부터 골라 보세요.</p><div style="margin-top:8px">${firstMts().map(x=>`<button class="rw" type="button" data-mt3="${esc(x.m.id)}"><span class="tx"><b>${esc(cleanMt(x.m.name))}</b><small>${esc(x.m.height)} · ${x.k.dist}km · ${tm(x.k.min)} · 난이도 하${x.d!=null?` · 직선 ${Math.round(x.d)}km`:''}</small></span>${I('go')}</button>`).join('')}</div><a class="btn primary" href="#add" style="width:100%;margin-top:14px">첫 산행 등록</a>`;
-    else el.innerHTML=`<div>${coneArt(d,fx)}</div>${foot}${pk?`<p class="note" style="margin:0">정상석 사진 ${pk}곳</p>`:''}`;
-    const db=$('#doneBtn');if(db)db.addEventListener('click',openDone);el.querySelectorAll('[data-mt3]').forEach(b=>b.addEventListener('click',()=>openMt(b.dataset.mt3,null)));
+    else if(!d&&!mine)el.innerHTML=`<p class="big">아직 오른 산이 없어요</p><p class="mut">쉬운 코스가 있는 산부터 골라 보세요.</p><div style="margin-top:8px">${firstMts().map(x=>`<button class="rw" type="button" data-mt3="${esc(x.m.id)}"><span class="tx"><b>${esc(cleanMt(x.m.name))}</b><small>${esc(x.m.height)} · ${x.k.dist}km · ${tm(x.k.min)} · 난이도 하${x.d!=null?` · 직선 ${Math.round(x.d)}km`:''}</small></span>${I('go')}</button>`).join('')}</div><a class="btn primary" href="#add" style="width:100%;margin-top:14px">첫 산행 등록</a>`;
+    else el.innerHTML=`<div>${coneArt(d,fx,mine)}</div>${mine?'<p class="note" style="margin:10px 0 0">완료한 크루 산행 가운데 내가 참석한 산만 세요. 개인 BAC 인증과 다를 수 있어요.</p>':''}${foot}${pk&&!mine?`<p class="note" style="margin:0">정상석 사진 ${pk}곳</p>`:''}`;
+    const db=$('#doneBtn');if(db)db.addEventListener('click',()=>{dia.me=book.me?1:0;location.hash='#diary'});el.querySelectorAll('[data-mt3]').forEach(b=>b.addEventListener('click',()=>openMt(b.dataset.mt3,null)));
     const y=$('#zones').scrollLeft;$('#zones').innerHTML=[['','전체']].concat(ZONES).map(z=>`<button type="button" data-zone="${z[0]}" aria-pressed="${book.zone===z[0]}">${z[0]||'전체'}</button>`).join('');$('#zones').scrollLeft=y;
     $('#zones').querySelectorAll('[data-zone]').forEach(b=>b.addEventListener('click',()=>{book.zone=b.dataset.zone;book.limit=30;renderBook()}))}
   const TDOT=t=>`<i class="tdot t${Math.min(t,3)}" title="코스 정확도: ${['','공식 확인','교차확인','확인 부족','자료 없음'][t]}"></i>`;
@@ -2096,12 +2103,19 @@ import {createVault,PASS_MIN} from './vault.js?v=3.5.1';
     $('#rk_body').querySelectorAll('[data-open]').forEach(r=>r.addEventListener('click',()=>{$('#rankSheet').hidden=true;location.hash='#hk-'+r.dataset.open}));
     $('#rankSheet').hidden=false}
   $('#rk_close').addEventListener('click',()=>$('#rankSheet').hidden=true);$('#rk_more').addEventListener('click',()=>{$('#rankSheet').hidden=true;openMemView(rkId)});
-  function openDone(){const hs2=doneHikes();
-    $('#done_body').innerHTML=hs2.length?hs2.filter(h=>kindOf(h)==='hike').map(h=>{const atts=(h.attendees||[]).map(memById).filter(Boolean);const mt=mtById(h.mtId);return `<div class="done-card"><div class="dt">${esc(h.date)} 완료${mt&&mt.bac?' · '+esc(mt.bac):''}</div><div class="mt2">${esc(h.mountain)}</div><div class="att">참석 ${atts.length}명 · 주관 ${esc((memById(h.hostId)||{}).name||'-')}</div>
-      <details style="margin-top:6px"><summary style="cursor:pointer;font-size:13px;color:var(--pine);font-weight:600">참석 크루원 보기</summary><div class="chips" style="margin-top:6px">${atts.map(a=>`<span class="chip">${a.role==='owner'?CROWN('gold'):a.role==='staff'?CROWN('silver'):''}${esc(a.name)}</span>`).join('')||'<span class="note">참석자 기록 없음</span>'}</div></details>
-      ${donePh(h).length?`<div class="photos">${donePh(h).map(p=>`<a href="${esc(p.data||p.url)}" target="_blank" rel="noopener"><img src="${esc(p.data||p.url)}" alt="인증사진" loading="lazy"></a>`).join('')}</div>`:''}</div>`}).join(''):'<div class="box"><div class="mu">산행을 \'완료\'로 바꾸면 여기에 자동으로 쌓여요</div></div>';
-    $('#doneSheet').hidden=false}
-  $('#done_close').addEventListener('click',()=>$('#doneSheet').hidden=true);
+  // 하마 산행일지: 완료한 등산만 날짜순으로. 사진은 완등사진과 같은 것을 작게 보여 주고, 누르면 그 산행으로 간다
+  const dia={y:0,me:0};let diaY=0;
+  function renderDiary(){const all=doneHikes().filter(h=>kindOf(h)==='hike'),yr=h=>Number(h.date.slice(0,4));{const y=new Date().getFullYear(),n=all.filter(h=>yr(h)===y).length;$('#diaSub').textContent=ready.hikes?`${y}년 ${n}회`:''}
+    const el=$('#diaBody');if($('#tab-diary').hidden)return;setSg($('#diaSeg'),dia.me);if(!ready.hikes){el.innerHTML=hikesErr?failBox:skel;return}
+    const mine=dia.me?all.filter(h=>(h.attendees||[]).includes(meId)):all;if(!all.length){el.innerHTML='<div class="empty"><b>아직 완료한 산행이 없어요</b>산행을 마치고 완료로 바꾸면 여기에 쌓여요.</div>';return}
+    const ys=all.map(yr),lo=Math.min(...ys),hi=Math.max(...ys);if(!dia.y)dia.y=hi;dia.y=Math.max(lo,Math.min(hi,dia.y));const L=mine.filter(h=>yr(h)===dia.y),mts=new Set(L.map(h=>h.mtId||h.mountain)).size;
+    const ms=[...new Set(L.map(h=>h.date.slice(5,7)))];
+    el.innerHTML=`<div class="dyr"><button class="ib" type="button" data-dy="-1" aria-label="앞 해"${dia.y<=lo?' disabled':''}>${I('back')}</button><b>${dia.y}년</b><button class="ib" type="button" data-dy="1" aria-label="다음 해"${dia.y>=hi?' disabled':''}>${I('go')}</button></div>
+      <div class="tiles" style="margin-top:0"><div class="tile dn"><span>${dia.me?'내 산행':'산행'}</span><b class="num">${L.length}<em> 회</em></b></div><div class="tile at0"><span>오른 산</span><b class="num">${mts}<em> 곳</em></b></div></div>
+      ${L.length?ms.map(m=>{const g=L.filter(h=>h.date.slice(5,7)===m);return `<section class="dmo"><h2>${Number(m)}월<small>${g.length}회</small></h2>${g.map(h=>{const d=pd(h.date),p=donePh(h)[0],n=(h.attendees||[]).length;return `<a class="rw dr" href="#hk-${esc(h.id)}"><span class="dd"><b>${d.getDate()}</b><small>${DAYS[d.getDay()]}요일</small></span><span class="tx"><b>${esc(cleanMt(h.mountain))}</b><small>${n}명 함께</small></span>${p?`<span class="th"><img src="${esc(srcOf(p))}" alt="" loading="lazy"${fitSt(p)}></span>`:''}${I('go')}</a>`}).join('')}</section>`}).join(''):`<div class="empty"><b>${dia.y}년에는 ${dia.me?'참석한 산행':'산행'}이 없어요</b></div>`}
+      <p class="note">완료로 바꾼 우리 크루 등산만 모았어요.${dia.me?' 개인 BAC 인증과 다를 수 있어요.':''}</p>`;
+    el.querySelectorAll('[data-dy]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.dy;dia.y+=Number(k);renderDiary();const n=$(`#diaBody [data-dy="${k}"]`);if(n)n.focus({preventScroll:true})}))}
+  document.querySelectorAll('[data-dia]').forEach(b=>b.addEventListener('click',()=>{dia.me=Number(b.dataset.dia);renderDiary()}));
   const us=$('#memSheet');
   function openMem(id){const r=$('#u_role');r.disabled=!ownerLevel();const m=S.members.find(x=>x.id===id)||{id:'',name:'',role:'member',join:new Date().toISOString().slice(0,10),status:'active',car:'',memo:'',birth:'',gender:'',region:''};
     $('#memSheetTitle').textContent=id?'회원 편집':'회원 추가 (운영진이 직접 등록)';$('#u_id').value=m.id;$('#u_name').value=m.name;$('#u_name').readOnly=!!id&&!ownerLevel();$('#u_role').value=m.role;$('#u_join').value=m.join;$('#u_status').value=m.status;$('#u_car').value=m.car||'';$('#u_memo').value=m.memo||'';$('#u_birth').value=m.birth||'';$('#u_gender').value=m.gender||'';$('#u_region').value=m.region||'';$('#u_nickMsg').textContent=id&&ownerLevel()?'닉네임을 바꾸면 그 회원은 새 닉네임으로 로그인해요(참여 기록·비밀번호 유지)':'';$('#u_nickMsg').style.color='var(--muted)';
@@ -2334,6 +2348,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.5.1';
           return `<div style="border-top:1px solid var(--line);padding-top:10px;margin-top:2px"><div style="font-size:15px;font-weight:700">${esc(h.date)} 완료</div><div style="font-size:13px;color:var(--muted);margin-top:2px">참석 ${(h.attendees||[]).length}명${atts.length?' · '+atts.map(a=>esc(a.name)).join(', '):''}</div>${body||`<div class="mu" style="margin-top:6px;color:var(--muted);font-size:13px">아직 올린 사진이 없어요. 이 산행 참석자와 운영진이 올릴 수 있어요.</div>`}</div>`}).join('')}
           ${x.mt?`<div class="linkrow" style="margin-top:10px"><a class="lbtn" href="#mt-${esc(x.mt.id)}">도감에서 이 산 보기</a></div>`:''}</div>`:''}</div>`}).join(''):'<div class="box"><div class="mu">산행을 \'완료\'로 바꾸면 완등한 산이 여기에 쌓여요.</div></div>';
     $('#sum_body').querySelectorAll('[data-sumk]').forEach(b=>b.addEventListener('click',()=>{sumOpen=sumOpen===b.dataset.sumk?'':b.dataset.sumk;drawSummits()}))}
+  document.querySelectorAll('[data-who]').forEach(b=>b.addEventListener('click',()=>{book.me=Number(b.dataset.who);renderProg()}));
   function openSummits(){sumOpen='';sumView='mt';drawSummits();$('#sumSheet').hidden=false}
   $('#sum_close').addEventListener('click',()=>$('#sumSheet').hidden=true);
   function redrawSummit(){if(!$('#sumSheet').hidden){drawSummits();return}const hs=location.hash||'';if(hs.startsWith('#mt-')){const m=mtById(hs.slice(4));if(m)drawMt(m)}else render()}
@@ -2825,21 +2840,22 @@ ${isStaff()?`<button class="btn sm ghost fg" type="button" id="mtMemoBtn" style=
       mtP=null;mtFail=!mtLoaded;if(mtLoaded)render();if(lastTab==='gate'&&!$('#gateWait').hidden)showTab()})();return mtP}
   $('#gwRe').addEventListener('click',()=>{mtFail=false;showTab()});
   const hideSheetsSilently=()=>document.querySelectorAll('.sheet').forEach(n=>{if(!n.hidden){n.dataset.silent='1';n.hidden=true}});
-  function showTab(){hideSheetsSilently();let h=(location.hash||'#home').replace('#','');let mtId='',hkId='',roomId='';if(h.startsWith('mt-')){mtId=h.slice(3);h='mt'}if(h.startsWith('hk-')){hkId=h.slice(3);h='hk'}if(h.startsWith('room-')){roomId=h.slice(5);h='room'}let t=['book','members','people','about','add','schedule','apply','rules','mt','hk','chat','room'].includes(h)?h:'home';if(h==='about'&&authReady&&!canEdit)t='home';
+  function showTab(){hideSheetsSilently();let h=(location.hash||'#home').replace('#','');let mtId='',hkId='',roomId='';if(h.startsWith('mt-')){mtId=h.slice(3);h='mt'}if(h.startsWith('hk-')){hkId=h.slice(3);h='hk'}if(h.startsWith('room-')){roomId=h.slice(5);h='room'}let t=['book','members','people','diary','about','add','schedule','apply','rules','mt','hk','chat','room'].includes(h)?h:'home';if(h==='about'&&authReady&&!canEdit)t='home';
     const want=t;const pend=loggedIn()&&!canEdit;
-    if(['book','add','schedule','mt','hk','members','people','about','rules','chat','room'].includes(t)&&!canEdit){t='gate';const wait=!authReady||authBusy;$('#gateWait').hidden=!wait;$('#gwSk').hidden=false;$('#gwFail').hidden=true;$('#gateBox').hidden=wait||pend;$('#gatePending').hidden=wait||!pend;if(pend&&me())$('#gpName').textContent=me().name}
+    if(['book','add','schedule','mt','hk','members','people','diary','about','rules','chat','room'].includes(t)&&!canEdit){t='gate';const wait=!authReady||authBusy;$('#gateWait').hidden=!wait;$('#gwSk').hidden=false;$('#gwFail').hidden=true;$('#gateBox').hidden=wait||pend;$('#gatePending').hidden=wait||!pend;if(pend&&me())$('#gpName').textContent=me().name}
     // 산 자료가 있어야 쓰는 화면(도감, 산 정보, 일정 등록)은 자료가 온 뒤에 연다
     else if(['book','mt','add'].includes(t)&&!mtLoaded){loadMts();t='gate';$('#gateWait').hidden=false;$('#gwSk').hidden=mtFail;$('#gwFail').hidden=!mtFail;$('#gateBox').hidden=true;$('#gatePending').hidden=true}
-    if(loggedIn()&&!rulesAcked()&&['book','add','schedule','mt','hk','members','people','chat','room'].includes(t)){toast('회칙을 꼭 읽은 뒤 체크박스에 체크하세요');location.hash='#rules';return}
+    if(loggedIn()&&!rulesAcked()&&['book','add','schedule','mt','hk','members','people','diary','chat','room'].includes(t)){toast('회칙을 꼭 읽은 뒤 체크박스에 체크하세요');location.hash='#rules';return}
     renderAck();
-    if(lastTab==='book'&&t!=='book'&&t!=='mt')bookScroll=window.scrollY;
-    if(['mt','hk','room','rules','add','apply','about','people'].includes(t)&&lastTab&&lastTab!=='gate'&&!(history.state&&history.state.from)){try{history.replaceState({from:lastTab},'')}catch(e){}}
-    for(const k of ['home','schedule','book','members','people','about','add','apply','rules','mt','hk','gate','chat','room']){const el=$('#tab-'+k);const show=k===t;if(show&&el.hidden){el.classList.remove('view');void el.offsetWidth;el.classList.add('view')}el.hidden=!show}
-    document.querySelectorAll('#tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.tab===({mt:'book',hk:'schedule',add:'schedule',room:'chat',rules:'members',about:'members',people:'members'}[want]||want)));
+    if(lastTab==='book'&&t!=='book'&&t!=='mt')bookScroll=window.scrollY;if(lastTab==='diary'&&t==='hk')diaY=window.scrollY;
+    if(['mt','hk','room','rules','add','apply','about','people','diary'].includes(t)&&lastTab&&lastTab!=='gate'&&!(history.state&&history.state.from)){try{history.replaceState({from:lastTab},'')}catch(e){}}
+    for(const k of ['home','schedule','book','members','people','diary','about','add','apply','rules','mt','hk','gate','chat','room']){const el=$('#tab-'+k);const show=k===t;if(show&&el.hidden){el.classList.remove('view');void el.offsetWidth;el.classList.add('view')}el.hidden=!show}
+    document.querySelectorAll('#tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.tab===({mt:'book',hk:'schedule',add:'schedule',room:'chat',rules:'members',about:'members',people:'members',diary:'members'}[want]||want)));
     document.body.dataset.tab=t;if(!['mt','hk','room'].includes(t)&&lastTab&&lastTab!==t&&!(t==='book'&&lastTab==='mt')&&!(t==='schedule'&&lastTab==='hk'))window.scrollTo(0,0);
     if(t==='hk'){if(curHike!==hkId)$('#hero').innerHTML='';setTimeout(()=>openHk(hkId),0)}
     document.body.classList.toggle('inroom',t==='room');if(t==='room'){setTimeout(()=>openRoom(roomId),0)}else if(curRoom){leaveRoomView();if(replyTo)setReply(null)}
     if(t==='chat'){renderRooms()}
+    if(t==='diary'){renderDiary();const y=lastTab==='hk'?diaY:0;setTimeout(()=>window.scrollTo({top:y}),0)}
     if(t==='schedule'&&lastTab==='hk'){setTimeout(()=>window.scrollTo({top:schedScroll}),0)}
     if(t==='gate'){lastTab='gate';return}
     if(t==='mt'){const no=pendingNo;pendingNo=null;setTimeout(()=>openMt(mtId,no),0)}
