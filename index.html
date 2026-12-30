@@ -512,10 +512,8 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 /* 회색 상자 안의 입력 칸은 흰색 */
 #gate input{background:#fff;border-color:#b5b5b5}#gate input:focus{border-color:var(--fg)}
 @media(max-width:339px){.dnb svg.i{display:none}}
-/* ===== v3.1.0 1번 시안의 포인트 색: 주황(pt)은 꼭 눌러야 할 곳과 완등, 살구(ap)는 보조 단추와 이름 동그라미, 연한 빨강(wr)은 경고. 화면 바탕과 고른 표시는 검정 그대로
-   data-tone=b 는 큰 단추와 아래 메뉴까지 주황을 쓴 비교용 */
+/* ===== v3.1.0 1번 시안의 포인트 색: 주황(pt)은 꼭 눌러야 할 곳과 완등, 살구(ap)는 보조 단추와 이름 동그라미, 연한 빨강(wr)은 경고. 화면 바탕과 고른 표시는 검정 그대로 */
 :root{--pt:#d1430b;--ap:#fdeee7;--apl:#f1c6b3;--go:var(--pine);--go-ink:var(--pine-ink);--nav:var(--fg);--dn:#ffd9ad;--dn2:#fff3e2;--dn-f:#5f2f00;--me:#d5edda;--pl:#e2edf4;--wr:#fbe0dc;--wrf:#8c1d12}
-:root[data-tone=b]{--go:var(--pt);--go-ink:#fff;--nav:var(--pt)}
 .btn.primary,.who .go,.herocard .bgm,.q4 .k0 svg.i{background:var(--go);color:var(--go-ink)}.btn.primary:disabled{background:var(--line);color:var(--muted)}.track i{background:var(--go)}
 .btn.ghost,.btn.g,.lbtn,.maps a,.carbar button,.carsave,.btn.dnb{background:var(--ap);color:var(--fg);box-shadow:inset 0 0 0 1px var(--apl)}#bk_out .btn,#bk_chkgo,#bk_make{box-shadow:none}#bk_out .btn.ghost{box-shadow:inset 0 0 0 1px var(--apl)}
 .btn.g0{background:var(--me);color:var(--me-f);box-shadow:none}.lbtn.on{background:var(--pine);color:var(--pine-ink);box-shadow:none}.btn.pt{background:var(--pt);color:#fff;box-shadow:none}
