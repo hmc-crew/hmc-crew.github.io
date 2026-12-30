@@ -390,7 +390,7 @@ h2 span{font-size:14px;color:var(--muted)}
 .rw{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:none}.rw:first-child{border-top:0}
 .rw>.tx{flex:1;min-width:0}.rw .tx>b{display:block;font-size:17px;font-weight:700;line-height:1.35}.rw small{display:block;font-size:14.5px;color:var(--muted);line-height:1.45}.rw>svg.i{color:var(--muted);width:20px;height:20px}.rw>svg.i.ld{color:var(--fg);width:24px;height:24px}
 .rw .rtx{flex:none;text-align:right}.rw .rtx b{font-size:16px;font-weight:700;display:block}.rw .btn.sm{min-width:64px}
-.th{width:60px;height:60px;border-radius:12px;flex:none;overflow:hidden;background:var(--soft);display:grid;place-items:center;color:var(--muted);align-content:center;text-align:center;line-height:1.15}.th img{width:60px;height:60px;object-fit:cover;display:block}.th b{font-size:23px;font-weight:800;letter-spacing:-.03em;color:var(--fg)}.th small{font-size:12.5px}
+.th{width:60px;height:60px;border-radius:12px;flex:none;overflow:hidden;background:var(--soft);display:grid;place-items:center;color:var(--muted);align-content:center;text-align:center;line-height:1.15}.th img,.th svg.rg{width:60px;height:60px;object-fit:cover;display:block}.th b{font-size:23px;font-weight:800;letter-spacing:-.03em;color:var(--fg)}.th small{font-size:12.5px}
 .rw.off{opacity:.6}
 mark.mk{background:var(--mk);color:#1a1a1a;padding:1px 5px;border-radius:4px;font-weight:700}
 /* 달력 */
@@ -474,12 +474,17 @@ footer{font-size:12.5px;padding-top:40px}body[data-tab=chat] footer,body[data-ta
 @media(max-width:359px){.q4>*{font-size:13.5px}.nx .btn,.dock .btn{font-size:16px}.tile b{font-size:23px}.hero dl.kv{grid-template-columns:80px 1fr}.tt .btn.sm{padding:0 10px}}
 @media(min-width:700px){.wrap{max-width:620px}.pwall,.hs,.pagebar,.zn,.tt,#app>header{margin-inline:0;padding-inline:0}.pwall .shot:first-child{border-radius:0}.dock>.btn{max-width:620px}}
 .fl.go span{animation-delay:calc(.75s + var(--e,0ms))}.fl.go s{animation-delay:calc(.45s + var(--e,0ms))}
-.td{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px;background:#c02617}.td.t1{background:#2e8b57}.td.t2{background:#d9a21b}
+.tdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px;background:#c02617}.tdot.t1{background:#2e8b57}.tdot.t2{background:#d9a21b}
 svg.i.on{fill:currentColor}
 .herocard .bgm:not(.on) .eq{display:none}.sec>svg{display:none}
 body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .formcard [style*="margin-top:10px"],.formcard [style*="margin-top:8px"]{margin-top:18px!important}.formcard .note{margin-top:8px!important}
 .lgrow.staff b{color:var(--fg)}#rk_body .nm{width:100%}
+.mtcv{width:100%;height:300px;margin-bottom:18px;border:0;border-radius:var(--r);font:inherit;text-align:left;cursor:pointer;display:flex}
+/* 채팅방: 흰 바탕. 방 종류는 이름 앞 점과 위쪽 색 줄, 새 글 단추로 구분(산행방 초록, 전체방 파랑, 운영진방 갈색, 만든 방 보라) */
+.roomwrap,.roomwrap.rt-all,.roomwrap.rt-staff,.roomwrap.rt-custom,.roomwrap.rt-hike{--rbg:#fff;--rtrack:#efefef;--rthumb:#bdbdbd;--rt:#2e8b57}.roomwrap.rt-all{--rt:#2d5fa8}.roomwrap.rt-staff{--rt:#8a5a2b}.roomwrap.rt-custom{--rt:#6b4a8a}
+#roomList_msgs{border-radius:0;border-top:4px solid var(--rt);background:#fff;padding-left:0;padding-right:0}.rdot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:#2e8b57}.rdot.t-all{background:#2d5fa8}.rdot.t-staff{background:#8a5a2b}.rdot.t-custom{background:#6b4a8a}
+.roomwrap .kmsg:not(.mine):not(.del) .kb:not(.kph){background:#f1f1f1}
 </style>
 
 </head><body>
@@ -1075,7 +1080,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.0.0';
   function coverOf(h,wide){const own=(h.photos||[])[0];if(own)return {src:srcOf(own),cap:''};if(kindOf(h)!=='hike')return null;const id=h.mtId;
     if(id){const pm=peakMem[id];if(pm&&pm.data&&peakIdx[id]===pm.ver)return {src:pu(pm.data),cap:'정상석 사진'};if(wide&&peakIdx[id]&&!(pm&&pm.ver===peakIdx[id]))peakData(id).then(d=>{if(d)render()});
       const o=picHike(id);if(o)return {src:srcOf(o.photos[0]),cap:`${pd(o.date).getFullYear()}년 ${fmt(o.date).replace(/ \(.*/,'')} 산행 사진`}}
-    if(wide&&!isPast(h)){const o=doneHikes().find(x=>kindOf(x)==='hike'&&(x.photos||[]).length);if(o)return {src:srcOf(o.photos[0]),cap:`사진은 지난 ${cleanMt(o.mountain)} 산행`}}
+    if(wide&&!isPast(h)){const ps=doneHikes().filter(x=>kindOf(x)==='hike'&&(x.photos||[]).length),at=upHikes().filter(x=>kindOf(x)==='hike').findIndex(x=>x.id===h.id),o=ps[Math.max(0,at)%(ps.length||1)];if(o)return {src:srcOf(o.photos[0]),cap:`사진은 지난 ${cleanMt(o.mountain)} 산행`,other:1}}
     return null}
   const cleanMt=n=>String(n||'').replace(/\s*\[[^\]]*\]/g,'').replace(/\(.*\)/,'').trim();
   const cover=(h,inner)=>{const c=coverOf(h,true);return `<div class="cv">${c?`<img src="${esc(c.src)}" alt="">`:RIDGE}${inner}${c&&c.cap?`<span class="cap">${esc(c.cap)}</span>`:''}</div>`};
@@ -1330,8 +1335,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.0.0';
   }
   let curHike='';
   const upHikes=()=>S.hikes.filter(h=>!isPast(h)).sort((a,b)=>(a.date+' '+(a.time||'')).localeCompare(b.date+' '+(b.time||'')));
-  function hkRow(h){const d=pd(h.date),n=(h.attendees||[]).length,mine=(h.attendees||[]).includes(meId),past=isPast(h);const c=coverOf(h);
-    const th=c?`<span class="th"><img src="${esc(c.src)}" alt="" loading="lazy"></span>`:`<span class="th" aria-hidden="true"><b>${d.getDate()}</b><small>${d.getMonth()+1}월</small></span>`;
+  function hkRow(h,home){const d=pd(h.date),n=(h.attendees||[]).length,mine=(h.attendees||[]).includes(meId),past=isPast(h);const c=coverOf(h,!home&&!past);const th=home&&!c?`<span class="th" aria-hidden="true"><b>${d.getDate()}</b><small>${d.getMonth()+1}월</small></span>`:`<span class="th">${c?`<img src="${esc(c.src)}" alt="" loading="lazy">`:kindOf(h)==='hike'?RIDGE:I(kindOf(h)==='sport'?'flag':'ppl')}</span>`;
     const sub=past?[fmt(h.date),h.status==='done'?n+'명 참석':''].filter(Boolean).join(' · '):[mk(h,'date',fmt(h.date))+(h.time?' '+mk(h,'time',esc(ap(h.time))):''),''].filter(Boolean).join('');
     const tag=(kindOf(h)==='hike'?'':' '+kindTag(h))+(h.status==='closed'?' <span class="tag sun">마감</span>':h.status==='cancel'?' <span class="tag off">취소</span>':past&&h.status!=='done'?' <span class="tag off">지남</span>':'');
     const act=past?I('go'):canEdit&&me()?(mine?`<span class="rtx"><b>참석 중</b></span>`:`<button class="btn sm primary" type="button" data-attj="${esc(h.id)}" aria-label="${esc(titleOf(h))} 참석하기">참석</button>`):I('go');
@@ -1348,8 +1352,8 @@ import {createVault,PASS_MIN} from './vault.js?v=3.0.0';
   function renderSched(up,past){const wait=canEdit&&!ready.hikes;$('#cal').hidden=wait;$('#schedSeg').hidden=wait;if(!wait)renderCal();setSg($('#schedSeg'),schedAt);
     const add='<a class="btn primary" href="#add">산행 등록</a>';const day=calD?S.hikes.filter(h=>h.date===calD&&h.status!=='cancel'):null;
     $('#upList').hidden=!day&&schedAt===1;$('#pastSec').hidden=!!day||schedAt!==1;
-    $('#upList').innerHTML=wait?(hikesErr?failBox:skel):day?`<div class="hd" style="margin:14px 0 4px"><h2>${fmt(calD)}</h2><button class="more" type="button" data-dayoff>모든 일정 보기</button></div>${day.map(hkRow).join('')}`:up.length?up.map(hkRow).join(''):`<div class="empty" style="margin-top:8px"><b>예정된 일정이 없어요</b>다음에 오를 산을 올려 주세요.${canEdit?add:''}</div>`;
-    $('#pastList').innerHTML=past.length?past.slice(0,pastN).map(hkRow).join('')+(past.length>pastN?`<button class="btn ghost fg" type="button" data-pastmore style="width:100%;margin-top:12px">지난 산행 더 보기 (${past.length-pastN}개)</button>`:''):'<div class="empty" style="margin-top:8px"><b>아직 다녀온 산행이 없어요</b>산행을 완료로 바꾸면 여기에 쌓여요.</div>';
+    $('#upList').innerHTML=wait?(hikesErr?failBox:skel):day?`<div class="hd" style="margin:14px 0 4px"><h2>${fmt(calD)}</h2><button class="more" type="button" data-dayoff>모든 일정 보기</button></div>${day.map(h=>hkRow(h)).join('')}`:up.length?up.map(h=>hkRow(h)).join('')+(up.some(h=>{const c=coverOf(h,true);return c&&c.other})?'<p class="note" style="margin:10px 0 0">아직 사진이 없는 산은 지난 크루 산행 사진을 보여 드려요.</p>':''):`<div class="empty" style="margin-top:8px"><b>예정된 일정이 없어요</b>다음에 오를 산을 올려 주세요.${canEdit?add:''}</div>`;
+    $('#pastList').innerHTML=past.length?past.slice(0,pastN).map(h=>hkRow(h)).join('')+(past.length>pastN?`<button class="btn ghost fg" type="button" data-pastmore style="width:100%;margin-top:12px">지난 산행 더 보기 (${past.length-pastN}개)</button>`:''):'<div class="empty" style="margin-top:8px"><b>아직 다녀온 산행이 없어요</b>산행을 완료로 바꾸면 여기에 쌓여요.</div>';
     const pm=$('[data-pastmore]');if(pm)pm.addEventListener('click',()=>{pastN+=20;render()});const dof=$('[data-dayoff]');if(dof)dof.addEventListener('click',()=>{calD='';render()});
     document.querySelectorAll('[data-open]').forEach(r=>{r.addEventListener('click',e=>{if(e.target.closest('[data-attj]')||e.target.closest('[data-hroom]'))return;openHk(r.dataset.open)});r.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target===r&&r.tagName!=='BUTTON')openHk(r.dataset.open)})})}
   // 홈(맑은 카드): 다음 일정 카드 → 자주 쓰는 네 가지 → 완등 숫자 → 완등사진 → 이어지는 일정
@@ -1365,7 +1369,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.0.0';
     el.innerHTML=`<div class="q4"><a href="#add">${I('calp')}산행 등록</a><button type="button" data-sum>${I('cam')}완등사진</button><a href="#about">${I(hasBgm?'song':'flag')}${hasBgm?'주제곡':'크루 소개'}</a><a href="#rules">${I('doc')}회칙</a></div>
       <div class="wd"><div><a class="tile" href="#book"><span>명산100 완등</span><b class="num">${n100}<em> / 100곳</em></b><div class="track"><i style="width:${n100}%"></i></div></a><a class="tile" href="#members"><span>내 참석</span><b class="num">${mine}<em> 회</em></b></a></div><a class="tile c" href="#book"><span>${n100>=100?'모두 올랐어요':`정상까지 ${100-n100}곳`}</span>${coneArt(n100)}</a></div>
       ${pics.length?`<section><div class="hd"><h2>완등사진</h2><button class="more" type="button" data-sum>모두 보기${I('go')}</button></div><div class="hs">${pics.map(h=>shot(h,h.photos[0])).join('')}</div></section>`:''}
-      ${up.length>1?`<section><div class="hd"><h2>이어지는 일정</h2>${more('#schedule')}</div>${up.slice(1,4).map(hkRow).join('')}</section>`:''}`}
+      ${up.length>1?`<section><div class="hd"><h2>이어지는 일정</h2>${more('#schedule')}</div>${up.slice(1,4).map(h=>hkRow(h,1)).join('')}</section>`:''}`}
   let schedScroll=0;
   let unsubPhotos=null,photoHike='';
   let unsubCmts=null;
@@ -1543,7 +1547,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.0.0';
     if(!inRoom(r)){if(r.left&&r.left[meId]){leaveRoomView();curRoom=id;roomMsgs=[];renderRoom();return}const ok=await joinRoom(id);if(!ok)return;setTimeout(()=>openRoom(id),300);return}
     if(curRoom!==id){leaveRoomView();curRoom=id;const from=r.members[meId];unsubMsgs=FB.listenRange('rooms/'+id+'/msgs','at',from,'9',arr=>{roomMsgs=arr.sort((a,b)=>(a.at||'').localeCompare(b.at||''));renderRoom()},e=>toast(authMsg(e)))}
     renderRoom();window.scrollTo({top:document.body.scrollHeight})}
-  function renderRoom(){const r=roomById(curRoom);if(!r)return;const n=Object.keys(r.members||{}).length;$('#roomTitle').innerHTML=`${esc(roomTitle(r))} <span class="mu" style="font-size:13px;font-weight:500">${n}명</span>`;
+  function renderRoom(){const r=roomById(curRoom);if(!r)return;const n=Object.keys(r.members||{}).length;$('#roomTitle').innerHTML=`<i class="rdot t-${esc(r.type||'custom')}"></i>${esc(roomTitle(r))} <span class="mu" style="font-size:13px;font-weight:500">${n}명</span>`;
     {const w=$('.roomwrap');if(w)w.className='roomwrap rt-'+(r.type||'custom')}renderPin(r);const L=$('#roomList_msgs');const wasBottom=!L.__inited||!L.__up;const prevLast=L.__last||'';const vis=roomMsgs.filter(c=>!c.del||ownerLevel());const reads=r.reads||{};const mem=Object.keys(r.members||{});
     const unreadOf=c=>mem.filter(u=>u!==c.by&&(r.members[u]||'')<=c.at&&(reads[u]||'')<c.at);
     L.innerHTML=vis.map(c=>msgRow(c,'rooms/'+curRoom+'/msgs',unreadOf(c).length)).join('')||`<div class="mu" style="padding:18px;text-align:center">입장한 시점부터의 대화만 보여요.<br>첫 메시지를 남겨 보세요</div>`;bindMsgTools(L,'rooms/'+curRoom+'/msgs');watchPics(L);
@@ -1634,7 +1638,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.0.0';
     const db=$('#doneBtn');if(db)db.addEventListener('click',openDone);el.querySelectorAll('[data-mt3]').forEach(b=>b.addEventListener('click',()=>openMt(b.dataset.mt3,null)));
     const y=$('#zones').scrollLeft;$('#zones').innerHTML=[['','전체']].concat(ZONES).map(z=>`<button type="button" data-zone="${z[0]}" aria-pressed="${book.zone===z[0]}">${z[0]||'전체'}</button>`).join('');$('#zones').scrollLeft=y;
     $('#zones').querySelectorAll('[data-zone]').forEach(b=>b.addEventListener('click',()=>{book.zone=b.dataset.zone;book.limit=30;renderBook()}))}
-  const TDOT=t=>`<i class="td t${Math.min(t,3)}" title="코스 정확도: ${['','공식 확인','교차확인','확인 부족','자료 없음'][t]}"></i>`;
+  const TDOT=t=>`<i class="tdot t${Math.min(t,3)}" title="코스 정확도: ${['','공식 확인','교차확인','확인 부족','자료 없음'][t]}"></i>`;
   function renderBook(){
     renderProg();const v=visitedIds();
     const all=filtered(); const show=all.slice(0,book.limit);
@@ -1947,9 +1951,9 @@ import {createVault,PASS_MIN} from './vault.js?v=3.0.0';
   async function fillPeak(m){const box=$('#peakBox');if(!box||box.dataset.pk!==m.id)return;const has=!!peakIdx[m.id];
     const tools=isStaff()?`<div class="linkrow" style="margin-top:8px"><label class="btn sm ghost fg" style="cursor:pointer">정상석 사진 ${has?'바꾸기':'올리기'}<input type="file" accept="image/*" data-uppeak="${esc(m.id)}" hidden></label>${has?`<button class="btn sm ghost fg" type="button" data-rmpeak="${esc(m.id)}">삭제</button>`:''}</div>`:'';
     if(!has){box.innerHTML=tools;return}
-    box.innerHTML=`<figure class="peakfig"><div class="mu" style="padding:14px;color:var(--muted);font-size:13px">정상석 사진 불러오는 중…</div></figure>`+tools;
+    box.innerHTML=tools;
     const data=await peakData(m.id);const b2=$('#peakBox');if(!b2||b2.dataset.pk!==m.id)return;
-    b2.innerHTML=(data?`<figure class="peakfig"><img src="${esc(data)}" alt="${esc(m.name)} 정상석"><figcaption>${esc(m.name.replace(/\(.*\)/,''))}${m.peak&&m.peak!=='정상'?' '+esc(m.peak):''} 정상석</figcaption></figure>`:'')+tools}
+    if(data)mtTop(m)}
   async function setPeak(id,file){const m=mtById(id);if(!m||!isStaff())return;
     try{const data=await shrinkImage(file);const ver=Date.now();
       await FB.set('meta/peak_'+id,{data,ver,by:meId,byName:(me()||{}).name||'',at:new Date().toISOString()});
@@ -1957,7 +1961,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.0.0';
       peakIdx={...peakIdx,[id]:ver};peakMem[id]={ver,data};cachePut(cacheKey('peak_'+id,ver),data);logAct('정상석 사진 올림: '+m.name);toast('정상석 사진을 올렸어요');fillPeak(m)}
     catch(e){toast('정상석 사진 올리기 실패: '+(e&&e.message||e))}}
   async function removePeak(id){const m=mtById(id);if(!m||!isStaff())return;if(!confirm(m.name+' 정상석 사진을 지울까요?'))return;
-    try{await FB.update('meta/peaks',{['v.'+id]:FB.deleteField()});await FB.del('meta/peak_'+id);const n={...peakIdx};delete n[id];peakIdx=n;delete peakMem[id];logAct('정상석 사진 삭제: '+m.name);toast('정상석 사진을 지웠어요');fillPeak(m)}
+    try{await FB.update('meta/peaks',{['v.'+id]:FB.deleteField()});await FB.del('meta/peak_'+id);const n={...peakIdx};delete n[id];peakIdx=n;delete peakMem[id];logAct('정상석 사진 삭제: '+m.name);toast('정상석 사진을 지웠어요');mtTop(m);fillPeak(m)}
     catch(e){toast('삭제 실패: '+(e&&e.message||e))}}
   const canSummit=h=>canEdit&&(isStaff()||(h.attendees||[]).includes(meId));
   const summitPics=h=>{const ps=h.photos||[];const up=canSummit(h);
@@ -2034,12 +2038,14 @@ import {createVault,PASS_MIN} from './vault.js?v=3.0.0';
   const viaList=sec=>(sec||'').split(/\s*(?:→|->|=>|＞)\s*/).map(x=>x.trim()).filter(Boolean);
   // 산불조심기간(산림보호법 시행령: 통상 봄 2.1~5.15, 가을 11.1~12.15)에만 보이는 안내 — 실제 통제 구간·기간은 기관마다 달라 단정하지 않는다
   const fireSeasonNote=m=>{const nw=new Date(),md=(nw.getMonth()+1)*100+nw.getDate();if(!((md>=201&&md<=515)||(md>=1101&&md<=1215)))return '';const nm=m.name.replace(/\(.*\)/,'');return `<div class="box" style="border-color:color-mix(in srgb,var(--sun) 50%,var(--line));margin-bottom:8px"><b>지금은 산불조심기간이에요</b><div class="mu" style="margin-top:4px;font-size:13px">통상 봄 2.1~5.15 · 가을 11.1~12.15에 ${m.park&&m.park!=='일반'?esc(m.park)+'공원 관리기관·':''}지자체가 탐방로 일부를 통제합니다. 기간과 구간은 해마다 달라 이 앱이 단정하지 않으니, 출발 전 <b>${esc(nm)}</b> 통제 여부를 아래에서 확인해 주세요.</div></div>`};
+  function mtTop(m){const el=$('#mtTop');if(!el)return;const pm=peakMem[m.id],pk=pm&&pm.data&&peakIdx[m.id]===pm.ver,o=picHike(m.id);const src=pk?pu(pm.data):o?srcOf(o.photos[0]):'';
+    if(!src){el.innerHTML='';return}const cap=pk?m.name.replace(/\(.*\)/,'')+(m.peak&&m.peak!=='정상'?' '+m.peak:'')+' 정상석':`${pd(o.date).getFullYear()}년 ${fmt(o.date).replace(/ \(.*/,'')} 우리 크루`;el.innerHTML=`<button type="button" class="cv mtcv" aria-label="${esc(m.name)} 사진 크게 보기"><img src="${esc(src)}" alt=""><span class="cap">${esc(cap)}</span></button>`;el.firstChild.addEventListener('click',e=>viewPic(src,m.name,cap,e.currentTarget.querySelector('img')))}
   function drawMt(m){
     const q=m.addr&&m.addr.length>4?m.name.replace(/\(.*\)/,'')+' '+m.addr.split(' ').slice(0,2).join(' '):m.name.replace(/\(.*\)/,'');
     const cs=m.courses.slice().sort((a,b)=>a.no-b.no);
     const nm=m.name.replace(/\(.*\)/,'');
     $('#mtAct').innerHTML=`<button class="ib" type="button" id="copyBtn" aria-label="이 산 링크 복사">${I('link')}</button><button class="ib" type="button" id="favBtn" aria-label="즐겨찾기" aria-pressed="${isFav(m.id)}">${I('heart',isFav(m.id)?'on':'')}</button>`;
-    $('#mtBody').innerHTML=`<div class="bigname">${esc(m.name)}</div><div class="mut">${esc(m.addr)}</div><div class="stline" style="margin-top:10px">${bacTag(m.bac)}${m.park&&m.park!=='일반'?`<span class="tag">${esc(m.park)}공원${m.parkV?'':' · 확인 중'}</span>`:''}</div>
+    $('#mtBody').innerHTML=`<div id="mtTop"></div><div class="bigname">${esc(m.name)}</div><div class="mut">${esc(m.addr)}</div><div class="stline" style="margin-top:10px">${bacTag(m.bac)}${m.park&&m.park!=='일반'?`<span class="tag">${esc(m.park)}공원${m.parkV?'':' · 확인 중'}</span>`:''}</div>
       <div id="peakBox" data-pk="${esc(m.id)}"></div>
       ${(()=>{const d=distKm(m);const vs=S.hikes.filter(h=>h.mtId===m.id&&h.status==='done').length;return `<div class="fact3" style="margin-top:14px"><div><b>${esc(m.height)}</b><span>높이</span></div><div><b>${vs?vs+'회':'아직'}</b><span>우리 크루 완등</span></div>${d!=null?`<div><b>${Math.round(d)}km</b><span>집합지에서 직선</span></div>`:''}</div><p class="mut" style="margin:12px 0 0;font-size:15px">인증지 ${esc(m.peak)}</p>`})()}
       ${crewDoneSec(m)}
@@ -2064,7 +2070,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.0.0';
       ${fireSeasonNote(m)}
       <div class="linkrow"><a class="lbtn" href="https://www.knps.or.kr" target="_blank" rel="noopener">국립공원 통제 안내 ↗</a><a class="lbtn" href="https://search.naver.com/search.naver?query=${encodeURIComponent(nm+' 입산통제')}" target="_blank" rel="noopener">지역 통제 검색 ↗</a><a class="lbtn" href="https://www.weather.go.kr/w/index.do" target="_blank" rel="noopener">기상청 날씨 ↗</a><a class="lbtn" href="https://bac.blackyak.com/BAC/ChallengeProgram/" target="_blank" rel="noopener">BAC 공식 인증 안내 ↗</a></div>
       <div class="warn">현재 통제 여부와 날씨를 실시간 확인한 화면이 아닙니다. 출발 전 관리기관 안내를 확인하세요.</div>`;
-    fillPeak(m);
+    mtTop(m);fillPeak(m);
     $('#favBtn').addEventListener('click',()=>{toggleFav(m.id);drawMt(m);renderBook()});
     document.querySelectorAll('#mtBody [data-copy-addr]').forEach(b=>b.addEventListener('click',()=>copyText(b.dataset.copyAddr)));
     document.querySelectorAll('#mtBody .clamp').forEach(p=>p.addEventListener('click',()=>{p.classList.toggle('open');const b=p.nextElementSibling;if(b&&b.dataset.more!==undefined)b.textContent=p.classList.contains('open')?'접기 ▴':'더 보기 ▾'}));
