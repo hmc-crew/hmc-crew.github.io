@@ -31,7 +31,7 @@
   - 산행지 변경 기록: mtHist [{from, to, at, by}] (최근 10건). 산행지만 바꿔도 참석자·운전자 수·개인 이동·경유지는 유지
 - `members/{uid}` — 크루원 (role: owner/staff/member, status: pending/active/rest/out)
 - `pins/{uid}` — 비밀번호 보관(v2.8.0): `{enc, kv, at}` 공개키로 잠근 값만 저장. `pins/_key` 는 관리 암호로 잠긴 열쇠(개설자만), `meta/pinkey` 는 공개키. 관리 암호는 저장하지 않으며, 새로 정하면 회원이 다음에 로그인할 때 다시 채워짐
-- 백업: 개설자의 '비밀번호 보관·자료 백업'에서 잠긴 파일(.txt)로 저장. 새 컬렉션을 만들면 `vault.js` 의 `COLS` 에 추가할 것. 되살린 글에는 `restored: true` 가 붙음
+- 백업: 개설자의 '비밀번호 보관·자료 백업'에서 잠긴 파일(.txt)로 저장. 저장 창·공유 창·내려받기 중 되는 방법을 쓰고, 저장된 파일이 만든 것과 같은지 확인된 뒤에만 `pins/_key.backupOk` 에 날짜를 적음(v2.8.1). 새 컬렉션을 만들면 `vault.js` 의 `COLS` 에 추가할 것. 되살린 글에는 `restored: true` 가 붙음
 - `mtx/{mtId}` — 산 도감 덧붙임(크루 메모, 직접 추가한 코스)
 - `meta/hero` — 홈 대표 사진(base64), `media/bgm_N` — 주제곡 조각
 - `meta/peak_{산ID}` — 도감 정상석 사진(base64, 산당 1장·운영진만 올림), `meta/peaks` — 정상석 사진 목록(`v{산ID:버전}`)
