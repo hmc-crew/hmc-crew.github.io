@@ -584,6 +584,12 @@ body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:ca
 .phst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.phst button{border:0;padding:0;background:none;border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:4/3}.phst img{width:100%;height:100%;object-fit:cover;display:block}
 .fold .btn,.fold .maps a{min-height:48px}.allf{width:100%;justify-content:center;margin-bottom:14px}.allf svg.i{width:18px;height:18px;transform:rotate(90deg);margin-left:4px}.allf[aria-pressed=true] svg.i{transform:rotate(-90deg)}
 .fh{font-size:16px;font-weight:700;margin:22px 0 8px}.outrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}.outrow .btn{flex:none;min-width:120px}
+:root{--phr:4/5}.sheet.pg>div:has(>.savebar){padding-bottom:0}.sheet.pg .savebar{margin-top:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}/* 완등사진 칸과 맞추기 틀의 비율은 여기 한 곳에서 */
+.grid45{display:grid;grid-template-columns:1fr 1fr;gap:8px}.t45{position:relative;display:block;aspect-ratio:var(--phr);width:100%;min-width:0;border:0;padding:0;border-radius:12px;overflow:hidden;background:var(--soft);cursor:pointer}.t45 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.t45 .cap{position:absolute;inset:auto 0 0;padding:26px 10px 8px;color:#fff;font-size:15px;font-weight:700;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+#fit_box{position:relative;flex:none;aspect-ratio:var(--phr);width:min(100%,calc((100dvh - 430px)*.8));min-width:210px;margin:0 auto;border-radius:var(--r);overflow:hidden;background:#111;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#fit_box:active{cursor:grabbing}#fit_box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}#fit_box::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);background:linear-gradient(90deg,transparent 33.2%,rgba(255,255,255,.35) 33.2% 33.5%,transparent 33.5% 66.5%,rgba(255,255,255,.35) 66.5% 66.8%,transparent 66.8%),linear-gradient(transparent 33.2%,rgba(255,255,255,.35) 33.2% 33.5%,transparent 33.5% 66.5%,rgba(255,255,255,.35) 66.5% 66.8%,transparent 66.8%)}
+#fitSheet>div>*{flex:none}[data-upsum]{display:none}.upw{width:100%}.fitz{display:flex;align-items:center;gap:8px;margin:14px 0}.fitz .btn{flex:none;min-width:48px;min-height:48px;padding:0 12px}.fitz input{flex:1;min-width:0;height:48px;padding:0;border:0;background:none;accent-color:#111}.fitt{grid-template-columns:repeat(3,64px);margin-bottom:12px}.fitt [aria-pressed=true]{outline:3px solid #111;outline-offset:2px}
+.fitw{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}.fitw div{width:128px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;flex:none;background:var(--soft)}.fitw img{width:100%;height:100%;object-fit:cover;display:block}
+.phth{padding:0;border:0;background:var(--soft);height:95px!important}button.phth{cursor:pointer}.phth i{left:0;top:0;bottom:auto!important;border-radius:0 0 8px 0!important}.phth em{position:absolute;inset:auto 0 0;font-style:normal;font-size:13px;font-weight:700;color:#fff;background:rgba(0,0,0,.68);padding:3px 0;text-align:center}.cv,.phst button{overflow:hidden}
 @media(min-width:700px){#whoChip:has(.go){margin-right:0}}
 </style>
 
@@ -989,14 +995,6 @@ body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:ca
   <div id="pendlist" style="display:grid;gap:12px"></div>
 </div></div>
 
-<!-- 산행 사진 바꾸기 -->
-<div class="sheet pg" id="phSheet" hidden><div>
-  <h3><span>사진 바꾸기</span><button class="x" type="button" id="ph_close" aria-label="뒤로">×</button></h3>
-  <p class="pgt" id="ph_t"></p><p class="note" style="margin:2px 0 14px">1번 사진이 홈과 일정, 산행 안내에 크게 나와요.</p>
-  <div id="ph_list"></div><p class="note" id="ph_msg" role="status"></p>
-  <div class="savebar"><button class="btn primary" type="button" id="ph_save" style="width:100%">저장</button></div>
-</div></div>
-
 <!-- 참석과 타는 곳 -->
 <div class="sheet pg" id="attSheet" hidden><div>
   <h3><span id="as_h">참석과 타는 곳</span><button class="x" type="button" id="as_close" aria-label="뒤로">×</button></h3>
@@ -1118,6 +1116,25 @@ body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:ca
 <!-- 사진 크게 보기(채팅방·산행사진·완등사진 공용) — 다른 창 위에 뜨도록 맨 뒤에 둔다 -->
 <div class="sheet phview" id="phView" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden><figure class="pvbox" id="pv_box"><img id="pv_img" alt="크게 본 사진" draggable="false"></figure><p class="pvtop"><span id="pv_who"></span><button type="button" id="pv_close" aria-label="닫기">×</button></p><p class="pvmsg" id="pv_msg" hidden></p></div>
 
+<!-- 산행 사진 바꾸기 -->
+<div class="sheet pg" id="phSheet" hidden><div>
+  <h3><span>사진 바꾸기</span><button class="x" type="button" id="ph_close" aria-label="뒤로">×</button></h3>
+  <p class="pgt" id="ph_t"></p><p class="note" style="margin:2px 0 14px">1번 사진이 홈과 일정, 산행 안내에 크게 나와요.</p>
+  <div id="ph_list"></div><p class="note" id="ph_msg" role="status"></p>
+  <div class="savebar"><button class="btn primary" type="button" id="ph_save" style="width:100%">저장</button></div>
+</div></div>
+
+<!-- 사진 보일 부분 맞추기 -->
+<div class="sheet pg" id="fitSheet" hidden><div>
+  <h3><span>보일 부분 맞추기</span><button class="x" type="button" id="fit_close" aria-label="뒤로">×</button></h3>
+  <p class="note" style="margin:0 0 10px">끌어서 옮기고, 두 손가락이나 막대로 키워요.</p>
+  <div id="fit_box" tabindex="0" role="group" aria-label="사진 틀. 화살표 키로 옮길 수 있어요"><img id="fit_img" alt="" draggable="false"></div>
+  <div class="fitz"><button class="btn sm ghost" type="button" data-fz="-0.2" aria-label="작게">−</button><input type="range" id="fit_z" min="1" max="3" step="0.01" value="1" aria-label="사진 크기"><button class="btn sm ghost" type="button" data-fz="0.2" aria-label="크게">+</button><button class="btn sm ghost" type="button" id="fit_mid">처음으로</button></div>
+  <div class="grid45 fitt" id="fit_tabs" hidden></div>
+  <div class="fitw"><span>홈과 산행 안내에서는</span><div><img id="fit_wide" alt=""></div></div>
+  <div class="savebar"><button class="btn primary" type="button" id="fit_ok" style="width:100%">넣기</button></div>
+</div></div>
+
 <script type="module">
 import {create as fbCreate} from './fb.js?v=3.2.0';
 import {createVault,PASS_MIN} from './vault.js?v=3.2.0';
@@ -1215,19 +1232,22 @@ import {createVault,PASS_MIN} from './vault.js?v=3.2.0';
   const titleOf=h=>{const k=kindOf(h);return k==='sport'?(h.sport||'운동'):k==='social'?(h.title||'친목 모임'):h.mountain};
   const urlMem=new Map();
   const pu=src=>{if(!src||!src.startsWith('data:'))return src||'';const k=src.length+src.slice(-48);if(urlMem.has(k))return urlMem.get(k);let u=src;try{const c=src.indexOf(','),b=atob(src.slice(c+1)),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);u=URL.createObjectURL(new Blob([a],{type:(src.slice(5,c).split(';')[0])||'image/jpeg'}))}catch(e){}urlMem.set(k,u);return u};
+  // 보이는 부분(p.fit): 원본은 그대로 두고 위치 x·y(0~1)와 배율 z(1~3)만 저장. 없으면 가운데
+  const fitCss=f=>f?`object-position:${+(f.x*100).toFixed(1)}% ${+(f.y*100).toFixed(1)}%;transform:scale(${f.z});transform-origin:${+(f.x*100).toFixed(1)}% ${+(f.y*100).toFixed(1)}%`:'';
+  const fitSt=p=>p&&p.fit?` style="${fitCss(p.fit)}"`:'';
   const srcOf=p=>p?pu(p.data||p.url||''):'';
-  const phStrip=h=>{const ps=(h.photos||[]).map((p,i)=>[p,i]).filter(x=>x[1]&&(h.status!=='done'||x[0].pre));return ps.length?`<div class="phst">${ps.map(([p,i])=>`<button type="button" data-phbig="${esc(h.id)}" data-i="${i}" aria-label="${i+1}번 사진 크게 보기"><img src="${esc(srcOf(p))}" alt=""></button>`).join('')}</div>`:''};
+  const phStrip=h=>{const ps=(h.photos||[]).map((p,i)=>[p,i]).filter(x=>x[1]&&(h.status!=='done'||x[0].pre));return ps.length?`<div class="phst">${ps.map(([p,i])=>`<button type="button" data-phbig="${esc(h.id)}" data-i="${i}" aria-label="${i+1}번 사진 크게 보기"><img src="${esc(srcOf(p))}" alt=""${fitSt(p)}></button>`).join('')}</div>`:''};
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-phbig]');if(!b)return;const h=S.hikes.find(x=>x.id===b.dataset.phbig),p=h&&(h.photos||[])[+b.dataset.i];if(p)viewPic(srcOf(p),kindOf(h)==='hike'?cleanMt(h.mountain):titleOf(h),[p.byName,fmt(h.date)].filter(Boolean).join(' · '),b)});
   const donePh=h=>(h.photos||[]).filter(p=>!p.pre);
   const picHike=mtId=>doneHikes().find(x=>x.mtId===mtId&&kindOf(x)==='hike'&&donePh(x).length);
-  function coverOf(h,wide){const own=(h.photos||[])[0];if(own)return {src:srcOf(own),cap:''};if(kindOf(h)!=='hike')return null;const id=h.mtId;
+  function coverOf(h,wide){const own=(h.photos||[])[0];if(own)return {src:srcOf(own),fit:own.fit,cap:''};if(kindOf(h)!=='hike')return null;const id=h.mtId;
     if(id){const pm=peakMem[id];if(pm&&pm.data&&peakIdx[id]===pm.ver)return {src:pu(pm.data),cap:'정상석 사진'};if(wide&&peakIdx[id]&&!(pm&&pm.ver===peakIdx[id]))peakData(id).then(d=>{if(d)render()});
-      const o=picHike(id);if(o)return {src:srcOf(donePh(o)[0]),cap:`${pd(o.date).getFullYear()}년 ${fmt(o.date).replace(/ \(.*/,'')} 산행 사진`}}
-    if(wide&&!isPast(h)){const ps=doneHikes().filter(x=>kindOf(x)==='hike'&&donePh(x).length),at=upHikes().filter(x=>kindOf(x)==='hike').findIndex(x=>x.id===h.id),o=ps[Math.max(0,at)%(ps.length||1)];if(o)return {src:srcOf(donePh(o)[0]),cap:`사진은 지난 ${cleanMt(o.mountain)} 산행`,other:1}}
+      const o=picHike(id);if(o)return {src:srcOf(donePh(o)[0]),fit:donePh(o)[0].fit,cap:`${pd(o.date).getFullYear()}년 ${fmt(o.date).replace(/ \(.*/,'')} 산행 사진`}}
+    if(wide&&!isPast(h)){const ps=doneHikes().filter(x=>kindOf(x)==='hike'&&donePh(x).length),at=upHikes().filter(x=>kindOf(x)==='hike').findIndex(x=>x.id===h.id),o=ps[Math.max(0,at)%(ps.length||1)];if(o)return {src:srcOf(donePh(o)[0]),fit:donePh(o)[0].fit,cap:`사진은 지난 ${cleanMt(o.mountain)} 산행`,other:1}}
     return null}
   const cleanMt=n=>String(n||'').replace(/\s*\[[^\]]*\]/g,'').replace(/\(.*\)/,'').trim();
-  const cover=(h,inner)=>{const c=coverOf(h,true);return `<div class="cv">${c?`<img src="${esc(c.src)}" alt="">`:RIDGE}${inner}${c&&c.cap?`<span class="cap">${esc(c.cap)}</span>`:''}</div>`};
-  const shot=(h,p,a)=>`<button type="button" class="cv shot" ${a||`data-open="${esc(h.id)}"`} aria-label="${esc(cleanMt(h.mountain))} ${fmt(h.date)} 산행"><img src="${esc(srcOf(p))}" alt="" loading="lazy"><b>${esc(cleanMt(h.mountain))}</b><small>${pd(h.date).getFullYear()}년 ${fmt(h.date).replace(/ \(.*/,'')}</small></button>`;
+  const cover=(h,inner)=>{const c=coverOf(h,true);return `<div class="cv">${c?`<img src="${esc(c.src)}" alt=""${fitSt(c)}>`:RIDGE}${inner}${c&&c.cap?`<span class="cap">${esc(c.cap)}</span>`:''}</div>`};
+  const shot=(h,p,a)=>`<button type="button" class="cv shot" ${a||`data-open="${esc(h.id)}"`} aria-label="${esc(cleanMt(h.mountain))} ${fmt(h.date)} 산행"><img src="${esc(srcOf(p))}" alt="" loading="lazy"${fitSt(p)}><b>${esc(cleanMt(h.mountain))}</b><small>${pd(h.date).getFullYear()}년 ${fmt(h.date).replace(/ \(.*/,'')}</small></button>`;
   const more=(href,t,attr)=>`<a class="more" href="${href}"${attr||''}>${t||'모두 보기'}${I('go')}</a>`;
   const skel='<div role="status" aria-label="불러오는 중"><i class="sk" style="height:216px"></i><i class="sk" style="height:24px;width:62%"></i><i class="sk" style="height:18px;width:80%"></i><i class="sk" style="height:54px"></i></div>';
   const failBox='<div class="empty"><b>일정을 불러오지 못했어요</b>인터넷 연결을 확인하고 다시 열어 주세요.<button class="btn primary" type="button" data-reload>다시 불러오기</button></div>';
@@ -1476,7 +1496,6 @@ import {createVault,PASS_MIN} from './vault.js?v=3.2.0';
     $('#memTools').hidden=!isStaff(); $('#addNote').hidden=canEdit; $('#tabAdd').hidden=!canEdit;$('#editHint').hidden=canEdit;$('#bootNote').hidden=!(crewLoaded&&!remote.crew);$('#noCrewBox').hidden=IS_ROOT||!(crewLoaded&&!remote.crew);$('#noCrewId').textContent=CID;
     $('#memGuest').hidden=true;applyGate();
     renderBook(); renderMembers();
-    document.querySelectorAll('[data-phed]').forEach(b=>b.addEventListener('click',()=>{hideSheetsSilently();openPhotos(b.dataset.phed)}));
     document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openHike(b.dataset.edit)));
     document.querySelectorAll('[data-chmt]').forEach(b=>b.addEventListener('click',()=>{$('#hkMenu').hidden=true;openChMt(b.dataset.chmt)}));
     document.querySelectorAll('[data-mt]').forEach(b=>b.addEventListener('click',()=>openMt(b.dataset.mt,b.dataset.no?Number(b.dataset.no):null)));
@@ -1808,7 +1827,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.2.0';
     // 다녀온 산은 일정 한 줄 크기로만. 누르면 100칸 산이 펼쳐지고, 오른쪽 단추는 완등사진
     const fx=!plus&&d>0&&coneFx(d);if(fx&&coneNew.until!==coneSeen){coneSeen=coneNew.until;book.open=true}
     const q0=book.q.trim(),row=(!!canEdit&&ready.hikes)&&all.length&&(plus||d),open=row?!!book.open:true;$('#bacSeg').hidden=!!q0;pc.hidden=!!q0||!!book.map;el.hidden=!!q0||!!book.map||!open;
-    pc.innerHTML=row?`<div class="rw dnr"><button type="button" id="dnTog" aria-expanded="${open}" aria-controls="prog"><span class="th">${pics.length?`<img src="${esc(srcOf(donePh(pics[0])[0]))}" alt="">`:I('mt')}</span><span class="tx"><b>${d}곳 완등</b><small>${plus?`${all.length}곳 중`:d>=100?'모두 올랐어요':`정상까지 ${100-d}곳`}${I('go')}</small></span></button>${doneHikes().length?`<button class="btn sm dnb" type="button" data-sum>${I('cam')}완등사진</button>`:''}</div>`:'';
+    pc.innerHTML=row?`<div class="rw dnr"><button type="button" id="dnTog" aria-expanded="${open}" aria-controls="prog"><span class="th">${pics.length?`<img src="${esc(srcOf(donePh(pics[0])[0]))}" alt=""${fitSt(donePh(pics[0])[0])}>`:I('mt')}</span><span class="tx"><b>${d}곳 완등</b><small>${plus?`${all.length}곳 중`:d>=100?'모두 올랐어요':`정상까지 ${100-d}곳`}${I('go')}</small></span></button>${doneHikes().length?`<button class="btn sm dnb" type="button" data-sum>${I('cam')}완등사진</button>`:''}</div>`:'';
     const tg=$('#dnTog');if(tg)tg.addEventListener('click',()=>{book.open=!book.open;renderProg();$('#dnTog').focus({preventScroll:true})});
     const pk=all.filter(m=>peakIdx[m.id]).length;const foot=doneHikes().length?`<button class="more" type="button" id="doneBtn" style="margin-top:6px">산행별 완등 기록 보기${I('go')}</button>`:'';
     if(!all.length||!ready.hikes&&canEdit)el.innerHTML='<div role="status" aria-label="불러오는 중"><i class="sk" style="height:28px;width:70%"></i><i class="sk" style="height:150px"></i></div>';
@@ -1824,7 +1843,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.2.0';
     const all=filtered(); const show=all.slice(0,book.limit);
     $('#listCount').textContent=`${all.length}곳${book.q.trim()?' · 두 목록에서 찾았어요':book.fav?' · 즐겨찾기':book.bac==='명산100+'?' · 명산100과 별개':''}`;const noBase=book.sort==='near'&&!base();$('#sortNote').hidden=!noBase;$('#sortNote').textContent=noBase?'집합 장소 좌표가 아직 없어 가나다순으로 보여요. 크루 탭의 장소 메뉴에서 집합 장소를 등록하면 가까운 순으로 정렬돼요.':'';
     const fn=!!book.park+!!book.acc+book.fav+(book.sort!=='name');$('#fltN').textContent=fn;$('#fltN').hidden=!fn;
-    $('#mtlist').innerHTML=(show.length?show.map(m=>{const d=distKm(m),o=picHike(m.id),on=v.has(m.id);return `<button class="rw" type="button" data-mt="${m.id}">${o?`<span class="th"><img src="${esc(srcOf(donePh(o)[0]))}" alt="" loading="lazy"></span>`:`<span class="th">${I('mt')}</span>`}<span class="tx"><b>${esc(m.name)}${on?' <span class="tag dn">완등</span>':''}${isFav(m.id)?' <span class="tag off">즐겨찾기</span>':''}</b><small>${esc(m.addr.split(' ').slice(0,2).join(' '))} · ${esc(m.height)}${book.q.trim()||book.fav?' · '+esc(m.bac):''}${m.park&&m.park!=='일반'?` · ${esc(m.park)}공원`:''}</small><small>${TDOT(mtTier(m))}${m.courses.length?`코스 ${m.courses.length}개`:'코스 자료 없음'}${d!=null?` · 직선 ${Math.round(d)}km`:''}${peakIdx[m.id]?' · 정상석 사진':''}</small></span>${I('go')}</button>`}).join(''):`<div class="empty" style="margin-top:12px"><b>찾는 산이 없어요</b>${fn||book.zone?'고른 조건을 풀면 더 보일 수 있어요.':'이름이나 지역을 다르게 적어 보세요.'}${fn||book.zone?'<button class="btn primary" type="button" id="fltOff">조건 모두 풀기</button>':''}</div>`)
+    $('#mtlist').innerHTML=(show.length?show.map(m=>{const d=distKm(m),o=picHike(m.id),on=v.has(m.id);return `<button class="rw" type="button" data-mt="${m.id}">${o?`<span class="th"><img src="${esc(srcOf(donePh(o)[0]))}" alt="" loading="lazy"${fitSt(donePh(o)[0])}></span>`:`<span class="th">${I('mt')}</span>`}<span class="tx"><b>${esc(m.name)}${on?' <span class="tag dn">완등</span>':''}${isFav(m.id)?' <span class="tag off">즐겨찾기</span>':''}</b><small>${esc(m.addr.split(' ').slice(0,2).join(' '))} · ${esc(m.height)}${book.q.trim()||book.fav?' · '+esc(m.bac):''}${m.park&&m.park!=='일반'?` · ${esc(m.park)}공원`:''}</small><small>${TDOT(mtTier(m))}${m.courses.length?`코스 ${m.courses.length}개`:'코스 자료 없음'}${d!=null?` · 직선 ${Math.round(d)}km`:''}${peakIdx[m.id]?' · 정상석 사진':''}</small></span>${I('go')}</button>`}).join(''):`<div class="empty" style="margin-top:12px"><b>찾는 산이 없어요</b>${fn||book.zone?'고른 조건을 풀면 더 보일 수 있어요.':'이름이나 지역을 다르게 적어 보세요.'}${fn||book.zone?'<button class="btn primary" type="button" id="fltOff">조건 모두 풀기</button>':''}</div>`)
       +(all.length>show.length?`<button class="btn ghost fg" type="button" id="moreBtn" style="width:100%;margin-top:12px">더 보기 (${all.length-show.length}곳)</button>`:'');
     const mb=$('#moreBtn'); if(mb) mb.addEventListener('click',()=>{book.limit+=40;renderBook()});const fo=$('#fltOff');if(fo)fo.addEventListener('click',()=>{Object.assign(book,{park:'',acc:'',fav:false,sort:'name',zone:''});renderBook()});
     bindMt(); updateMap(all);
@@ -2141,7 +2160,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.2.0';
     const mt=mtById(h.mtId),n=(h.attendees||[]).length;const lines=[];if(n)lines.push(n>1?`${n}명이 함께 올랐어요`:'1명이 올랐어요');
     if(mt&&mt.bac){const old=S.hikes.filter(x=>x.id!==id&&x.status==='done'&&kindOf(x)==='hike');const again=old.filter(x=>x.mtId===mt.id).length;const cnt=new Set(old.map(x=>x.mtId).filter(q=>{const m=mtById(q);return m&&m.bac===mt.bac})).size;if(!again&&mt.bac==='명산100'){try{const c='hmc_cone_'+CID;if(localStorage.getItem(c)===null)localStorage.setItem(c,String(cnt))}catch(e){}} // 다음에 도감을 열면 방금 채운 칸이 떨어지도록
       lines.push(again?`우리 크루가 이 산에 오른 ${again+1}번째 산행이에요`:`우리 크루 ${mt.bac}, ${cnt}곳에서 ${cnt+1}곳으로`)}
-    {const t=`${String(h.mountain).replace(/\s*\[[^\]]*\]/g,'')} 완등했어요`;let i=0;$('#cele_t').setAttribute('aria-label',t);$('#cele_t').innerHTML=t.split(' ').map(w=>`<span style="white-space:nowrap" aria-hidden="true">${[...w].map(x=>`<b style="animation-delay:${.15+.09*i++}s">${esc(x)}</b>`).join('')}</span>`).join(' ');let c=coverOf(h);if(!c){const o=doneHikes().find(x=>x.id!==id&&kindOf(x)==='hike'&&donePh(x).length);if(o)c={src:srcOf(donePh(o)[0]),cap:`사진은 지난 ${cleanMt(o.mountain)} 산행`}}$('#cele_bg').innerHTML=c?`<img src="${esc(c.src)}" alt="">`:RIDGE;$('#cele_cap').textContent=c&&c.cap||''}$('#cele_p').innerHTML=lines.map(esc).join('<br>');$('#celeSheet').hidden=false;burst()}
+    {const t=`${String(h.mountain).replace(/\s*\[[^\]]*\]/g,'')} 완등했어요`;let i=0;$('#cele_t').setAttribute('aria-label',t);$('#cele_t').innerHTML=t.split(' ').map(w=>`<span style="white-space:nowrap" aria-hidden="true">${[...w].map(x=>`<b style="animation-delay:${.15+.09*i++}s">${esc(x)}</b>`).join('')}</span>`).join(' ');let c=coverOf(h);if(!c){const o=doneHikes().find(x=>x.id!==id&&kindOf(x)==='hike'&&donePh(x).length);if(o)c={src:srcOf(donePh(o)[0]),fit:donePh(o)[0].fit,cap:`사진은 지난 ${cleanMt(o.mountain)} 산행`}}$('#cele_bg').innerHTML=c?`<img src="${esc(c.src)}" alt=""${fitSt(c)}>`:RIDGE;$('#cele_cap').textContent=c&&c.cap||''}$('#cele_p').innerHTML=lines.map(esc).join('<br>');$('#celeSheet').hidden=false;burst()}
   $('#cele_x').addEventListener('click',()=>{$('#celeSheet').hidden=true});$('#celeSheet').addEventListener('click',e=>{if(e.target.id==='celeSheet')e.target.hidden=true});
   function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=document.createElement('canvas');c.className='cfx';c.setAttribute('aria-hidden','true');document.body.appendChild(c);const w=c.width=innerWidth*2,h=c.height=innerHeight*2,g=c.getContext('2d'),col=['#ffffff','#d9d9d9','#ffe75a','#bdbdbd','#ffffff'];
     const p=Array.from({length:110},(_,i)=>{const a=-Math.PI/2+(Math.random()-.5)*2.6,v=14+Math.random()*24;return {x:w/2,y:h*.42,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:9+Math.random()*10,r:Math.random()*6,k:col[i%5]}});const t0=performance.now();let last=t0;
@@ -2171,9 +2190,11 @@ import {createVault,PASS_MIN} from './vault.js?v=3.2.0';
     try{await FB.update('meta/peaks',{['v.'+id]:FB.deleteField()});await FB.del('meta/peak_'+id);const n={...peakIdx};delete n[id];peakIdx=n;delete peakMem[id];logAct('정상석 사진 삭제: '+m.name);toast('정상석 사진을 지웠어요');mtTop(m);fillPeak(m)}
     catch(e){toast('삭제 실패: '+(e&&e.message||e))}}
   const canSummit=h=>canEdit&&(isStaff()||(h.attendees||[]).includes(meId));
+  // 고칠 수 있는 사진: 운영진은 모두, 회원은 자기가 올린 것, 주관자는 산행 전에 넣은 것까지
+  const canPh=(h,p)=>canEdit&&(isStaff()||(!!p.by&&p.by===meId)||(mayEdit(h)&&(p.pre||!p.by)));
   const summitPics=h=>{const all=h.photos||[],ps=donePh(h);const up=canSummit(h);
-    return (ps.length?`<div class="photos${ps.length===1?' sum':''}">${ps.map((p,i)=>`<div style="position:relative"><img src="${esc(p.data||p.url)}" alt="정상 단체사진" loading="lazy">${(isStaff()||(p.by&&p.by===meId))?`<button type="button" data-rmsum="${esc(h.id)}" data-i="${all.indexOf(p)}" title="사진 삭제" style="position:absolute;top:4px;right:4px;border:0;border-radius:50%;width:22px;height:22px;background:rgba(0,0,0,.6);color:#fff;cursor:pointer">×</button>`:''}</div>`).join('')}</div>`:'')
-      +(up&&ps.length<3?`<div class="linkrow" style="margin-top:8px"><label class="btn sm ghost fg" style="cursor:pointer">정상 단체사진 올리기<input type="file" accept="image/*" multiple data-upsum="${esc(h.id)}" hidden></label></div>`:'')};
+    return (ps.length?`<div class="grid45" style="margin-top:8px">${ps.map(p=>`<button type="button" class="t45" data-phbig="${esc(h.id)}" data-i="${all.indexOf(p)}" aria-label="정상 단체사진 크게 보기"><img src="${esc(srcOf(p))}" alt="" loading="lazy"${fitSt(p)}></button>`).join('')}</div>`:'')
+      +(up&&ps.length<3?`<div class="linkrow" style="margin-top:8px"><label class="btn ghost upw">정상 단체사진 올리기<input type="file" accept="image/*" multiple data-upsum="${esc(h.id)}" hidden></label></div>`:'')+(all.some(p=>canPh(h,p))?`<button class="btn ghost" type="button" data-phed="${esc(h.id)}" style="width:100%;margin-top:8px">사진 맞추기와 바꾸기</button>`:'')};
   // 산행 상세(완료된 등산 일정)
   const summitSec=h=>{if(!canEdit||h.status!=='done'||kindOf(h)!=='hike')return '';const ps=donePh(h);
     return `<div class="sec" style="margin-top:14px">정상 단체사진 <span style="font-size:12px;font-weight:500;color:var(--muted);margin-left:auto">최대 3장 · 크루원 공개</span></div>${ps.length||canSummit(h)?summitPics(h):''}${!ps.length?`<div class="box" style="margin-top:${canSummit(h)?8:0}px"><div class="mu">${canSummit(h)?'정상석 앞에서 함께 찍은 사진을 올리면 도감의 이 산 화면에도 완등 기록으로 남아요.':'아직 올린 단체사진이 없어요. 참석자와 운영진이 올릴 수 있어요.'}</div></div>`:''}`};
@@ -2202,20 +2223,18 @@ import {createVault,PASS_MIN} from './vault.js?v=3.2.0';
   let sumOpen='',sumView='mt';
   const sumGroups=()=>{const g={};for(const h of doneHikes()){if(kindOf(h)!=='hike')continue;const k=h.mtId||('n:'+h.mountain);(g[k]=g[k]||[]).push(h)}return Object.entries(g).map(([k,hs2])=>({k,hs:hs2,mt:mtById(hs2[0].mtId),name:(mtById(hs2[0].mtId)||{}).name||hs2[0].mountain,last:hs2[0].date,n:hs2.reduce((a,h)=>a+donePh(h).length,0)})).sort((a,b)=>b.last.localeCompare(a.last))};
   // 모아 보기: 두 줄 가운데 짧은 줄에 이어 붙여 높이가 다른 사진을 빈틈없이 쌓는다(최근 산행부터)
-  function drawMasonry(gs){const all=[];gs.forEach(x=>x.hs.forEach(h=>donePh(h).forEach(p=>all.push({h,name:x.name,src:p.data||p.url||''}))));const list=all.filter(p=>p.src).sort((a,b)=>b.h.date.localeCompare(a.h.date));
+  function drawWall(gs){const all=[];gs.forEach(x=>x.hs.forEach(h=>donePh(h).forEach(p=>all.push({h,name:x.name,src:p.data||p.url||'',fit:p.fit}))));const list=all.filter(p=>p.src).sort((a,b)=>b.h.date.localeCompare(a.h.date));
     const none=gs.filter(x=>!x.n).length;$('#sum_note').textContent=`사진 ${list.length}장 · 산 ${gs.length-none}곳${none?` · 사진이 없는 산 ${none}곳은 '산별로 보기'에서 올릴 수 있어요`:''}`;
-    const later=()=>{clearTimeout(drawMasonry.t);drawMasonry.t=setTimeout(()=>{if(!$('#sumSheet').hidden&&sumView==='pic')drawSummits()},60)};const H=[0,0],cols=[[],[]];
-    list.forEach((p,i)=>{const d=picSize(p.src,later);const r=Math.max(.5,Math.min(1.6,d?d.h/d.w:1));const c=H[0]<=H[1]?0:1;H[c]+=r+.05;cols[c].push(`<button type="button" data-pic="${i}" style="aspect-ratio:1/${r.toFixed(3)}" aria-label="${esc(p.name)} ${esc(p.h.date)} 사진 크게 보기"><img src="${esc(pu(p.src))}" alt="" loading="lazy" draggable="false"><span class="cap">${esc(p.name)}</span></button>`)});
-    $('#sum_body').innerHTML=`<div class="mas"><div>${cols[0].join('')}</div><div>${cols[1].join('')}</div></div>`;
+    $('#sum_body').innerHTML=`<div class="grid45">${list.map((p,i)=>`<button type="button" class="t45" data-pic="${i}" aria-label="${esc(p.name)} ${esc(p.h.date)} 사진 크게 보기"><img src="${esc(pu(p.src))}" alt="" loading="lazy" draggable="false"${fitSt(p)}><span class="cap">${esc(p.name)}</span></button>`).join('')}</div>`;
     $('#sum_body').querySelectorAll('[data-pic]').forEach(b=>b.addEventListener('click',()=>{const p=list[Number(b.dataset.pic)];const n=(p.h.attendees||[]).length;viewPic(p.src,p.name,[fmt(p.h.date).replace(/^/,p.h.date.slice(0,4)+'년 '),n?n+'명 참석':''].filter(Boolean).join(' · '),b)}))}
   document.querySelectorAll('[data-sumv]').forEach(b=>b.addEventListener('click',()=>{sumView=b.dataset.sumv;drawSummits();$('#sumSheet').firstElementChild.scrollTop=0}));
   function drawSummits(){const gs=sumGroups();const withPic=gs.filter(x=>x.n).length;
     $('#sum_seg').hidden=!withPic;if(!withPic)sumView='mt';document.querySelectorAll('[data-sumv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sumv===sumView)));$('#sum_seg').style.setProperty('--at',sumView==='pic'?1:0);
-    if(sumView==='pic'){drawMasonry(gs);return}
+    if(sumView==='pic'){drawWall(gs);return}
     $('#sum_note').textContent=gs.length?`완등한 산 ${gs.length}곳 · 사진 있는 산 ${withPic}곳 — 산을 누르면 사진을 보고 올릴 수 있어요(참석자·운영진, 산행당 3장).`:'';
     $('#sum_body').innerHTML=gs.length?gs.map(x=>{const open=sumOpen===x.k;const th=x.hs.map(h=>donePh(h)[0]).find(Boolean);
       return `<div class="box" style="margin-bottom:8px;padding:0;overflow:hidden"><button type="button" data-sumk="${esc(x.k)}" style="display:flex;gap:10px;align-items:center;width:100%;padding:10px 12px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer">
-        ${th?`<img src="${esc(th.data||th.url)}" alt="" class="th" style="object-fit:cover">`:`<span class="th" style="background:#e8e8e8">${I('mt')}</span>`}
+        ${th?`<span class="th"><img src="${esc(srcOf(th))}" alt=""${fitSt(th)}></span>`:`<span class="th" style="background:#e8e8e8">${I('mt')}</span>`}
         <span style="flex:1;min-width:0"><b style="display:block;font-size:15px">${esc(x.name)}${x.mt&&x.mt.bac?` <span style="font-size:11.5px;font-weight:500;color:var(--muted)">${esc(x.mt.bac)}</span>`:''}</b><span style="font-size:12.5px;color:var(--muted)">${esc(x.last)}${x.hs.length>1?` 외 ${x.hs.length-1}회`:''} · ${x.n?'사진 '+x.n+'장':'사진 없음'}</span></span><span style="color:var(--muted)">${open?'▴':'▾'}</span></button>
         ${open?`<div style="padding:0 12px 12px">${x.hs.map(h=>{const atts=(h.attendees||[]).map(memById).filter(Boolean);const body=summitPics(h);
           return `<div style="border-top:1px solid var(--line);padding-top:10px;margin-top:2px"><div style="font-size:15px;font-weight:700">${esc(h.date)} 완료</div><div style="font-size:13px;color:var(--muted);margin-top:2px">참석 ${(h.attendees||[]).length}명${atts.length?' · '+atts.map(a=>esc(a.name)).join(', '):''}</div>${body||`<div class="mu" style="margin-top:6px;color:var(--muted);font-size:13px">아직 올린 사진이 없어요. 이 산행 참석자와 운영진이 올릴 수 있어요.</div>`}</div>`}).join('')}
@@ -2232,12 +2251,9 @@ import {createVault,PASS_MIN} from './vault.js?v=3.2.0';
       // 자리가 없으면 다녀오기 전에 넣은 사진을 먼저 물어보고 뺀다
       const need=Math.min(files.length,3)-(3-next.length),pre=next.filter(p=>p.pre);if(need>0&&pre.length){const cut=pre.slice(-need);if(!await new Promise(ok=>openConfirm(`사진은 3장까지예요. 산행 전에 넣은 사진 ${cut.length}장을 빼고 단체사진을 넣을까요?`,()=>ok(true),()=>ok(false))))return;next=next.filter(p=>!cut.includes(p))}
       for(const f of files){if(next.length>=3){toast('단체사진은 산행당 3장까지');break}try{next.push({data:await shrink(f),by:meId,byName:(me()||{}).name||'',at:new Date().toISOString()});added++}catch(err){toast('사진 처리 실패: '+(err&&err.message||err))}}
-      if(!added)return;
+      if(!added)return;{const old=next.slice(0,next.length-added),nw=await fitPhotos(next.slice(-added),'올리기');if(!nw)return;next=old.concat(nw)}
       try{await setHikePhotos(hid,next);logAct('정상 단체사진 올림: '+titleOf(h));toast('단체사진을 올렸어요');redrawSummit()}catch(err){toast('올리기 실패: '+(err&&err.message||err))}}});
-  document.addEventListener('click',async e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-rmsum],[data-rmpeak]');if(!b)return;
-    if(b.dataset.rmpeak){e.preventDefault();removePeak(b.dataset.rmpeak);return}
-    e.preventDefault();const hid=b.dataset.rmsum,i=Number(b.dataset.i);const h=S.hikes.find(x=>x.id===hid);if(!h)return;const ps=h.photos||[];const p=ps[i];if(!p||!(isStaff()||(p.by&&p.by===meId)))return;if(!confirm('이 단체사진을 지울까요?'))return;
-    try{await setHikePhotos(hid,ps.filter((_,k)=>k!==i));logAct('정상 단체사진 삭제: '+titleOf(h));redrawSummit()}catch(err){toast('삭제 실패: '+(err&&err.message||err))}});
+  document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-rmpeak]');if(!b)return;e.preventDefault();removePeak(b.dataset.rmpeak)});
 
   // 코스명 괄호의 방향 표기(왕복·원점회귀·편도·종주)를 칩으로 분리, 구간 문자열(→)을 경유지 목록으로
   const DIRS=['원점회귀','왕복','편도','종주','횡단','연계'];
@@ -2623,21 +2639,45 @@ ${isStaff()?`<button class="btn sm ghost fg" type="button" id="mtMemoBtn" style=
   async function shrink(file,cap=220000){const bmp=await createImageBitmap(file);const sc=Math.min(1,900/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);let q=0.8,d=c.toDataURL('image/jpeg',q);while(d.length>cap&&q>0.35){q-=0.1;d=c.toDataURL('image/jpeg',q)}return d}
   const newPhoto=async(f,pre)=>{phAdd++;try{return {data:await shrink(f,160000),by:meId,byName:(me()||{}).name||'',at:new Date().toISOString(),...(pre?{pre:true}:{})}}finally{phAdd--}};
   // el 안에 사진 목록을 그린다. get()/set(목록)으로 읽고 쓰며, 저장은 부르는 쪽에서 한다
-  function drawPhEd(el,get,set,pre){const ps=get();
-    el.innerHTML=ps.map((p,i)=>`<div class="phrow"><span class="phth"><img src="${esc(srcOf(p))}" alt="${i+1}번 사진"><i>${i+1}</i></span>${i?`<button class="btn sm ghost" type="button" data-pf="${i}">메인으로</button>`:'<span class="phm">메인 사진</span>'}<label class="btn sm ghost">바꾸기<input type="file" accept="image/*" data-pc="${i}" aria-label="${i+1}번 사진 바꾸기"></label><button class="btn sm ghost" type="button" data-px="${i}" aria-label="${i+1}번 사진 빼기">빼기</button></div>`).join('')
+  function drawPhEd(el,get,set,pre,can=()=>true,all=true){const ps=get();
+    el.innerHTML=(ps.length?'<p class="note" style="margin:0 0 6px">사진을 누르면 보일 부분을 맞출 수 있어요.</p>':'')+ps.map((p,i)=>`<div class="phrow">${can(p)?`<button type="button" class="phth" data-pt="${i}" aria-label="${i+1}번 사진 보일 부분 맞추기"><img src="${esc(srcOf(p))}" alt=""${fitSt(p)}><i>${i+1}</i><em>맞추기</em></button>`:`<span class="phth"><img src="${esc(srcOf(p))}" alt=""${fitSt(p)}><i>${i+1}</i></span>`}${i?(all?`<button class="btn sm ghost" type="button" data-pf="${i}">메인으로</button>`:''):'<span class="phm">메인 사진</span>'}${can(p)?`<label class="btn sm ghost">바꾸기<input type="file" accept="image/*" data-pc="${i}" aria-label="${i+1}번 사진 바꾸기"></label><button class="btn sm ghost" type="button" data-px="${i}" aria-label="${i+1}번 사진 빼기">빼기</button>`:`<span class="phm">${esc(p.byName||'다른 크루원')}님이 올림</span>`}</div>`).join('')
       +(ps.length<3?`<label class="btn ghost phadd">${I('cam')}${ps.length?'사진 더 넣기':'사진 넣기'} <small>${ps.length}/3</small><input type="file" accept="image/*" multiple data-pa aria-label="사진 넣기"></label>`:'');
-    const go=a=>{set(a);drawPhEd(el,get,set,pre)},bad=()=>toast('이 사진은 열 수 없어요. 다른 사진으로 해 주세요');
+    const go=a=>{set(a);drawPhEd(el,get,set,pre,can,all)},bad=()=>toast('이 사진은 열 수 없어요. 다른 사진으로 해 주세요');
+    el.querySelectorAll('[data-pt]').forEach(b=>b.addEventListener('click',async()=>{const p=get()[+b.dataset.pt],n=await fitPhotos([p],'맞추기 완료');if(n)go(get().map(x=>x===p?n[0]:x))}));
     el.querySelectorAll('[data-pf]').forEach(b=>b.addEventListener('click',()=>{const a=get().slice(),[x]=a.splice(+b.dataset.pf,1);go([x,...a])}));
     el.querySelectorAll('[data-px]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.px,p=get()[i],yes=()=>go(get().filter(x=>x!==p));if(p.by&&p.by!==meId)openConfirm(`${p.byName||'다른 크루원'}님이 올린 사진이에요. 뺄까요?`,yes);else yes()}));
-    el.querySelectorAll('[data-pc]').forEach(t=>t.addEventListener('change',async()=>{const f=t.files[0],p=get()[+t.dataset.pc];if(!f)return;try{const n=await newPhoto(f,pre());go(get().map(x=>x===p?n:x))}catch(e){bad()}}));
-    const ad=el.querySelector('[data-pa]');if(ad)ad.addEventListener('change',async()=>{const fs=[...ad.files];let over=false;ad.parentNode.firstElementChild.nextSibling.textContent='사진을 넣고 있어요 ';for(const f of fs){if(get().length>=3){over=true;break}try{const n=await newPhoto(f,pre());if(get().length<3)set(get().concat(n))}catch(e){bad()}}drawPhEd(el,get,set,pre);if(over)toast('사진은 3장까지 넣을 수 있어요')})}
-  function renderPhotos(){drawPhEd($('#photoList'),()=>curPhotos,a=>{curPhotos=a;phDirty=true},()=>$('#h_status').value!=='done')}
+    el.querySelectorAll('[data-pc]').forEach(t=>t.addEventListener('change',async()=>{const f=t.files[0],p=get()[+t.dataset.pc];if(!f)return;let n;try{n=await newPhoto(f,pre())}catch(e){bad();return}const k=await fitPhotos([n],'이 사진으로 바꾸기');if(k)go(get().map(x=>x===p?k[0]:x))}));
+    const ad=el.querySelector('[data-pa]');if(ad)ad.addEventListener('change',async()=>{const fs=[...ad.files],room=3-get().length,nw=[];if(!fs.length)return;ad.parentNode.firstElementChild.nextSibling.textContent='사진을 넣고 있어요 ';for(const f of fs.slice(0,room)){try{nw.push(await newPhoto(f,pre()))}catch(e){bad()}}if(fs.length>room)toast('사진은 3장까지 넣을 수 있어요');const k=nw.length?await fitPhotos(nw,'넣기'):null;go(k?get().concat(k).slice(0,3):get())})}
+  // ---------- 보일 부분 맞추기: 끌어서 옮기고, 두 손가락·막대·단추로 키운다. 맞춘 목록을 돌려주고, 뒤로 가면 null ----------
+  let fitS=null;
+  function fitPhotos(list,label){return new Promise(res=>{fitS={list:list.map(p=>({...p})),i:0,res,f:null,w:0,h:0};$('#fit_ok').textContent=label;fitShow();$('#fitSheet').hidden=false;requestAnimationFrame(fitPaint)})}
+  function fitShow(){const p=fitS.list[fitS.i];fitS.f=p.fit?{...p.fit}:{x:.5,y:.5,z:1};fitS.w=fitS.h=0;const im=$('#fit_img');im.onload=()=>{if(!fitS)return;fitS.w=im.naturalWidth;fitS.h=im.naturalHeight;fitPaint()};im.src=srcOf(p);$('#fit_wide').src=im.src;
+    const n=fitS.list.length;$('#fit_tabs').hidden=n<2;$('#fit_tabs').innerHTML=n<2?'':fitS.list.map((q,i)=>`<button type="button" class="t45" data-fi="${i}" aria-pressed="${i===fitS.i}" aria-label="${i+1}번 사진 맞추기"><img src="${esc(srcOf(q))}" alt=""${fitSt(q)}></button>`).join('');fitPaint()}
+  function fitKeep(){const f=fitS.f,p=fitS.list[fitS.i],o={x:+f.x.toFixed(3),y:+f.y.toFixed(3),z:+f.z.toFixed(2)};if(o.x===.5&&o.y===.5&&o.z===1)delete p.fit;else p.fit=o}
+  function fitPaint(){if(!fitS)return;const c=fitCss(fitS.f);$('#fit_img').style.cssText=c;$('#fit_wide').style.cssText=c;const z=$('#fit_z');z.value=fitS.f.z;z.setAttribute('aria-valuetext',Math.round(fitS.f.z*100)+'%')}
+  // 틀 안에서 dx,dy만큼 옮기고 (cx,cy)를 붙잡은 채 배율을 바꾼다
+  function fitMove(dx,dy,z2,cx,cy){const B=$('#fit_box'),W=B.clientWidth,H=B.clientHeight,f=fitS.f;if(!fitS.w||!W)return;const k=Math.max(W/fitS.w,H/fitS.h),iw=fitS.w*k,ih=fitS.h*k;z2=Math.min(3,Math.max(1,z2||f.z));if(cx==null){cx=W/2;cy=H/2}
+    const ax=(L,l,p,c,d)=>{const o=p*(L-l*f.z),no=c+d-(c-o)/f.z*z2,room=L-l*z2;return room>-.5?p:Math.min(1,Math.max(0,no/room))};fitS.f={x:ax(W,iw,f.x,cx,dx),y:ax(H,ih,f.y,cy,dy),z:z2};fitPaint()}
+  (()=>{const B=$('#fit_box'),P=new Map();const mid=()=>{const v=[...P.values()];return v.length>1?{x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2,d:Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)}:{x:v[0].x,y:v[0].y,d:0}};
+    B.addEventListener('pointerdown',e=>{P.set(e.pointerId,{x:e.clientX,y:e.clientY});try{B.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+    B.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!fitS)return;const a=mid();P.set(e.pointerId,{x:e.clientX,y:e.clientY});const b=mid(),q=B.getBoundingClientRect();fitMove(b.x-a.x,b.y-a.y,a.d&&b.d?fitS.f.z*b.d/a.d:0,a.x-q.left,a.y-q.top)});
+    for(const t of ['pointerup','pointercancel','lostpointercapture'])B.addEventListener(t,e=>P.delete(e.pointerId));
+    B.addEventListener('wheel',e=>{if(!fitS)return;e.preventDefault();const q=B.getBoundingClientRect();fitMove(0,0,fitS.f.z*(e.deltaY<0?1.08:.926),e.clientX-q.left,e.clientY-q.top)},{passive:false});
+    B.addEventListener('keydown',e=>{const d={ArrowLeft:[12,0],ArrowRight:[-12,0],ArrowUp:[0,12],ArrowDown:[0,-12]}[e.key];if(d&&fitS){e.preventDefault();fitMove(d[0],d[1])}});
+    $('#fit_z').addEventListener('input',e=>fitS&&fitMove(0,0,+e.target.value));document.querySelectorAll('[data-fz]').forEach(b=>b.addEventListener('click',()=>fitS&&fitMove(0,0,fitS.f.z+ +b.dataset.fz)));
+    $('#fit_mid').addEventListener('click',()=>{if(fitS){fitS.f={x:.5,y:.5,z:1};fitPaint()}});
+    $('#fit_tabs').addEventListener('click',e=>{const b=e.target.closest('[data-fi]');if(b&&fitS){fitKeep();fitS.i=+b.dataset.fi;fitShow()}});
+    $('#fit_close').addEventListener('click',()=>{$('#fitSheet').hidden=true});
+    $('#fit_ok').addEventListener('click',()=>{if(!fitS)return;fitKeep();const q=fitS;fitS=null;$('#fitSheet').hidden=true;q.res(q.list)});
+    new MutationObserver(()=>{if($('#fitSheet').hidden&&fitS){const q=fitS;fitS=null;P.clear();q.res(null)}}).observe($('#fitSheet'),{attributes:true,attributeFilter:['hidden']})})();
+  function renderPhotos(){drawPhEd($('#photoList'),()=>curPhotos,a=>{curPhotos=a;phDirty=true},()=>$('#h_status').value!=='done',p=>canPh({hostId:$('#h_hostId').value||meId,id:$('#h_id').value},p)||!p.by||p.by===meId)}
   // 등록된 일정의 사진만 바꾸기(주관자·운영진)
-  const phSig=a=>JSON.stringify((a||[]).map(p=>[p.at||'',(p.data||p.url||'').length]));
-  function openPhotos(id){const h=S.hikes.find(x=>x.id===id);if(!h||!mayEdit(h))return;phS={id,list:(h.photos||[]).slice(),sig:phSig(h.photos),dirty:false};$('#ph_t').textContent=`${kindOf(h)==='hike'?cleanMt(h.mountain):titleOf(h)} · ${fmt(h.date)}`;$('#ph_msg').textContent='';phDraw();$('#phSheet').hidden=false}
-  function phDraw(){const b=$('#ph_save');b.disabled=!phS.dirty;drawPhEd($('#ph_list'),()=>phS.list,a=>{phS.list=a;phS.dirty=true;b.disabled=false},()=>(S.hikes.find(x=>x.id===phS.id)||{}).status!=='done')}
+  const phSig=a=>JSON.stringify((a||[]).map(p=>[p.at||'',(p.data||p.url||'').length,p.fit||0]));
+  function openPhotos(id){const h=S.hikes.find(x=>x.id===id);if(!h||!(mayEdit(h)||(h.photos||[]).some(p=>canPh(h,p))))return;phS={id,list:(h.photos||[]).slice(),sig:phSig(h.photos),dirty:false};$('#ph_t').textContent=`${kindOf(h)==='hike'?cleanMt(h.mountain):titleOf(h)} · ${fmt(h.date)}`;$('#ph_msg').textContent='';phDraw();$('#phSheet').hidden=false}
+  function phDraw(){const b=$('#ph_save');b.disabled=!phS.dirty;drawPhEd($('#ph_list'),()=>phS.list,a=>{phS.list=a;phS.dirty=true;b.disabled=false},()=>(S.hikes.find(x=>x.id===phS.id)||{}).status!=='done',p=>canPh(S.hikes.find(x=>x.id===phS.id)||{},p),mayEdit(S.hikes.find(x=>x.id===phS.id)||{}))}
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-phed]');if(!b)return;const k=!$('#sumSheet').hidden;if(!k)hideSheetsSilently();openPhotos(b.dataset.phed)});
   $('#ph_close').addEventListener('click',()=>{$('#phSheet').hidden=true});
-  $('#ph_save').addEventListener('click',async()=>{if(phAdd){$('#ph_msg').textContent='사진을 넣고 있어요. 잠시 뒤 다시 눌러 주세요';return}const h=phS&&S.hikes.find(x=>x.id===phS.id),b=$('#ph_save'),m=$('#ph_msg');if(!h||!mayEdit(h)){m.textContent='이 일정의 사진을 바꿀 수 없어요';return}
+  $('#ph_save').addEventListener('click',async()=>{if(phAdd){$('#ph_msg').textContent='사진을 넣고 있어요. 잠시 뒤 다시 눌러 주세요';return}const h=phS&&S.hikes.find(x=>x.id===phS.id),b=$('#ph_save'),m=$('#ph_msg');if(!h||!(mayEdit(h)||phS.list.concat(h.photos||[]).some(p=>canPh(h,p)))){m.textContent='이 일정의 사진을 바꿀 수 없어요';return}
     if(phSig(h.photos)!==phS.sig){phS={id:h.id,list:(h.photos||[]).slice(),sig:phSig(h.photos),dirty:false};phDraw();m.textContent='그사이 다른 분이 사진을 바꿨어요. 지금 사진을 확인하고 다시 바꿔 주세요';return}
     b.disabled=true;b.textContent='저장하고 있어요';try{await setHikePhotos(h.id,phS.list);logAct('산행 사진 바꿈: '+titleOf(h));phS.dirty=false;$('#phSheet').hidden=true;toast('사진을 저장했어요');redrawSummit()}catch(e){m.textContent='저장하지 못했어요. 잠시 뒤 다시 눌러 주세요';b.disabled=false}b.textContent='저장'});
   async function save(){
