@@ -11,6 +11,7 @@
 - `firestore.rules` — Firestore 보안 규칙 (콘솔 > Firestore > 규칙에 붙여넣어 게시)
 - `mountains.json` — 산 도감 자료 (BAC 213곳 + 코스)
 - `manifest.webmanifest`, `icon-*.png` — 홈 화면 추가(PWA)
+- `hmc-sans.woff2`, `hmc-sans-LICENSE.txt` — 화면 글꼴(Pretendard에서 자주 쓰는 한글 2,351자만 추린 것, SIL OFL 1.1)과 라이선스. 없는 글자는 Noto Sans KR로 보임
 - `mascot.jpg`, `bgm.mp3`, `mv.mp4`, `poster.jpg` — 홈 화면 미디어
 
 ## 여러 산악회(크루) 운영 — v2.0
@@ -24,9 +25,17 @@
 - 로그인 계정은 크루별로 분리됩니다(크루 문서 `authNs`). 루트 크루 기존 회원의 계정은 그대로입니다.
 - 새 크루는 `icon-generic-*.png` 와 즉석 manifest(크루 이름·시작 주소)를 씁니다.
 
+## 화면 구성 — v3.0
+- 흰 바탕에 검정 포인트. 휴대폰이 어두운 화면이어도 밝게 보임. 다른 크루는 '크루 정보'의 테마색을 그대로 씀(예전 기본값 `pine`과 빈 값은 검정, 초록은 `forest`)
+- 아래 메뉴 5칸: 홈, 일정, 도감, 채팅, 크루. 등록은 일정·홈에서, 회칙·크루 소개(`#about`)·크루원과 참여 순위(`#people`)는 크루에서 들어감
+- 산행 관리(편집, 산행지 변경, 상태, 삭제)는 산행 안내 오른쪽 위 ⋯ (주관자·운영진만)
+- 카드 사진 순서(`coverOf`): 그 산행 단체사진 → 같은 산의 정상석·지난 산행 사진 → (예정 산행만) 최근 크루 산행 사진, 다른 산행 사진이면 어느 산행인지 적음 → 회색 산 그림. 만든 산 사진은 쓰지 않음
+- 명산100+는 명산100과 겹치지 않는 별개 목록. 찾기는 두 목록에서 함께 찾음
+
 ## 데이터 구조 (Firestore)
 - `meta/crew` — 크루 정보, `ownerUid`(개설자)
 - `hikes/{id}` — 산행 일정 (attendees: 회원 uid 배열, food: 하산 맛집 한 줄, recs: {uid: {up, down, lvl, park, at}} 참석자가 남기는 실측 기록 — 등산/하산 분, 체감 난이도, 실제 주차한 곳)
+  - 바뀐 내용 표시(v3.0): chg {date, time, meet} 편집하기 전 값. 산행이 끝날 때까지 화면에 형광펜으로 보이고, 원래대로 돌리면 지워짐
   - 경유지(v2.5.0): stops [{id, name, lat, lng, addr}] 가는 순서대로, board {uid: 경유지 id} 중간 탑승·하차 위치(없으면 모임 장소), legs 편도 구간별 km(모임 장소→경유지…→도착지). 경유지 탑승자가 있으면 유류비·통행료를 각자 탄 거리(왕복) 비율로 나눔, 운전자는 모임 장소 출발로 봄
   - 산행지 변경 기록: mtHist [{from, to, at, by}] (최근 10건). 산행지만 바꿔도 참석자·운전자 수·개인 이동·경유지는 유지
 - `members/{uid}` — 크루원 (role: owner/staff/member, status: pending/active/rest/out)
