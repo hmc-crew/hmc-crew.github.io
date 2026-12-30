@@ -610,6 +610,10 @@ body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:ca
 #fitSheet.pre #fit_box{aspect-ratio:10/7;width:100%}#fitSheet.pre .fitw{display:none}
 .edr{display:flex;align-items:center;gap:10px}.edr>div{flex:1;min-width:0}.edm{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:72px;min-height:48px;margin:-10px 0;padding:0 12px;border:1px solid var(--apl);border-radius:14px;background:var(--ap);color:var(--fg);font:700 15px/1 var(--body);cursor:pointer}.edm svg.i,.ebtn svg.i{width:18px;height:18px}.ebtn{width:100%;margin-top:14px;gap:8px}
 #ps_f{display:flex;gap:8px}#ps_f input{flex:1;min-width:0;font-size:17px;min-height:52px}#ps_f .btn{min-height:52px;padding:0 18px}#ps_now{padding:14px 16px}#ps_now small,#ps_cf small{display:block;font-size:14.5px;color:var(--muted)}#ps_now b,#ps_cf b{display:block;font-size:18px;line-height:1.35}.plr .tx b{white-space:normal}.plr .ad{color:var(--fg)!important;font-size:15.5px!important}#ps_cf{display:grid;gap:12px}#ps_cf .to{background:var(--me);border-radius:var(--r);padding:16px}#ps_cf .to small{color:#2f4a38}#ps_cf .fr b{font-weight:500;text-decoration:line-through;text-decoration-thickness:1px;color:var(--muted)}#ps_h{margin:6px 0 0;font-size:15px;font-weight:700}
+/* 고르기 버튼: 고른 쪽은 검정, 안 고른 쪽은 살구색 바탕에 테두리 */
+.sg,.seg{background:var(--ap);box-shadow:inset 0 0 0 1px var(--apl)}.sg>i,.seg>i{background:var(--pine);box-shadow:none}.sg button,.seg button{color:var(--fg);min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px}.sg [aria-pressed=true],.seg button[aria-pressed=true]{color:var(--pine-ink)}
+#viewSeg{width:204px;box-shadow:inset 0 0 0 2px var(--pt)}#viewSeg button{min-height:48px;font-size:17px;font-weight:800}#viewSeg svg.i{width:21px;height:21px;flex:none}#viewSeg [aria-pressed=false] svg.i{color:var(--pt)}
+#zones button:not([aria-pressed=true]){background:#fff;box-shadow:inset 0 0 0 1px #cfcfcf}/* 도감에서는 '목록 / 지도'가 가장 잘 보이게 지역 칩은 흰 바탕 */
 </style>
 
 </head><body data-tab="home">
@@ -726,7 +730,7 @@ body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:ca
   </div>
 
   <div id="tab-book" class="view" hidden>
-    <div class="tt"><h1 class="pt">산 도감</h1><div class="sg" id="viewSeg" role="group" aria-label="보는 방법"><i></i><button type="button" data-vw="0" aria-pressed="true">목록</button><button type="button" data-vw="1" aria-pressed="false">지도</button></div></div>
+    <div class="tt"><h1 class="pt">산 도감</h1><div class="sg" id="viewSeg" role="group" aria-label="보는 방법"><i></i><button type="button" data-vw="0" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>목록</button><button type="button" data-vw="1" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 0 0-14 0c0 4.9 7 11 7 11zM12 7.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg>지도</button></div></div>
     <section id="bookSec">
       <div class="qwrap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM16 16l4.5 4.5"/></svg><input id="q" type="search" placeholder="산 이름이나 지역 찾기" aria-label="산 이름이나 지역" autocomplete="off" enterkeyhint="search"><button class="ib" type="button" id="fltBtn" aria-label="조건 고르기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9M15.5 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM8.5 14.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg><em id="fltN" hidden></em></button></div>
       <div class="zn" id="zones"></div>
