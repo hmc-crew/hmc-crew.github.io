@@ -485,6 +485,8 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .roomwrap,.roomwrap.rt-all,.roomwrap.rt-staff,.roomwrap.rt-custom,.roomwrap.rt-hike{--rbg:#fff;--rtrack:#efefef;--rthumb:#bdbdbd;--rt:#2e8b57}.roomwrap.rt-all{--rt:#2d5fa8}.roomwrap.rt-staff{--rt:#8a5a2b}.roomwrap.rt-custom{--rt:#6b4a8a}
 #roomList_msgs{border-radius:0;border-top:4px solid var(--rt);background:#fff;padding-left:0;padding-right:0}.rdot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:#2e8b57}.rdot.t-all{background:#2d5fa8}.rdot.t-staff{background:#8a5a2b}.rdot.t-custom{background:#6b4a8a}
 .roomwrap .kmsg:not(.mine):not(.del) .kb:not(.kph){background:#f1f1f1}
+/* 백업: 저장 방법은 한 줄에 하나씩, 결과 글은 창 아래에 늘 보이게 */
+#bk_out{flex-direction:column}#bk_out .btn,#bk_chkgo{flex:none!important;width:100%;min-height:52px;font-size:16px}#bk_main:has(#bk_out:not([hidden])) #bk_make,#bk_main:has(#bk_chk:not([hidden])) #bk_make{background:#fff;color:#111}#bk_main:has(#bk_chk:not([hidden])) #bk_out .btn{background:#fff;color:#111}#bk_msg:not(:empty){position:sticky;bottom:-1px;background:#fff;padding:12px 0;margin:0!important;font-size:15px;line-height:1.5;z-index:2;box-shadow:0 34px 0 #fff}#bk_out .btn.ghost{background:#fff}
 </style>
 
 </head><body>
@@ -956,10 +958,11 @@ body.inroom{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   <div id="bk_main" hidden>
     <div class="box"><b>백업</b><p class="note" id="bk_last" style="margin:4px 0 10px"></p>
       <button class="btn primary" type="button" id="bk_make" style="width:100%">백업 파일 만들기</button>
-      <div id="bk_out" hidden style="display:none;gap:8px;margin-top:8px"><button class="btn sm ghost fg" type="button" id="bk_save" style="flex:1">이 기기에 저장</button><button class="btn sm ghost fg" type="button" id="bk_share" style="flex:1">다른 앱으로 보내기</button></div>
+      <div id="bk_out" hidden style="display:none;gap:8px;margin-top:8px"><button class="btn sm primary" type="button" id="bk_save" style="flex:1">위치 골라 저장</button><button class="btn sm ghost fg" type="button" id="bk_share" style="flex:1">다른 앱에 저장</button><button class="btn sm ghost fg" type="button" id="bk_dl" style="flex:1">내려받기</button></div>
+      <div id="bk_chk" hidden style="margin-top:10px"><p class="note" style="margin:0 0 6px">저장한 백업 파일을 골라 주세요. 제대로 저장됐는지 확인되면 백업이 끝나요. 파일을 열어 볼 필요는 없어요.</p><button class="btn sm primary" type="button" id="bk_chkgo" style="width:100%">저장한 파일 확인하기</button><input id="bk_chkfile" type="file" aria-label="확인할 백업 파일 고르기" hidden></div>
       <p class="note" style="margin-top:8px">일정, 크루원, 채팅, 사진, 기록이 잠긴 파일 하나에 들어가요. 파일은 드라이브처럼 본인만 보는 곳에 두세요.</p></div>
     <div class="box" style="margin-top:10px"><b>되살리기</b><p class="note" style="margin:4px 0 10px">파일을 열면 없어지거나 달라진 자료를 먼저 보여 드려요. 고른 것만 되살려요.</p>
-      <input id="bk_file" type="file" accept=".txt,text/plain" aria-label="백업 파일 고르기" style="width:100%">
+      <input id="bk_file" type="file" aria-label="백업 파일 고르기" style="width:100%">
       <div id="bk_fopen" hidden style="display:none;gap:6px;margin-top:8px"><input id="bk_fpass" type="password" placeholder="관리 암호" aria-label="백업 파일의 관리 암호" autocomplete="off" style="flex:1;min-width:0"><button class="btn sm primary" type="button" id="bk_fgo">열기</button></div>
       <p class="note" id="bk_fhint" style="margin-top:6px"></p>
       <div id="bk_plan"></div></div>
@@ -1848,14 +1851,14 @@ import {createVault,PASS_MIN} from './vault.js?v=3.0.0';
     const old=rows.filter(p=>p.pin!==undefined);const keepOpen=VT.unlocked()?PINS:{};PINS={...keepOpen,...Object.fromEntries(old.map(p=>[p.id,p.pin]))};await openPins();render();
     // 예전 방식으로 그대로 저장된 기록이 있으면 잠근 값으로 바꾼다
     if(VT.hasKey()&&key&&old.length&&!migrating){migrating=true;let ok=0;for(const p of old){if(await keepPin(p.id,p.pin))ok++}migrating=false;if(ok)toast(`회원 비밀번호 ${ok}개를 잠갔어요`,3500);if(ok<old.length)toast(`비밀번호 ${old.length-ok}개는 잠그지 못했어요. 앱을 다시 열어 주세요`,5000)}}
-  const bkDays=()=>{const t=Date.parse((VT.info()||{}).lastBackup||'');return t?Math.floor((Date.now()-t)/864e5):-1};
+  const bkDays=()=>{const t=Date.parse((VT.info()||{}).backupOk||'');return t?Math.floor((Date.now()-t)/864e5):-1};
   function bkLine(){const el=$('#bkLine');if(!el||$('#bkWrap').hidden)return;const d=bkDays();el.textContent=!VT.info()?'아직 관리 암호를 정하지 않아 비밀번호가 잠기지 않았고 백업도 없어요':d<0?'아직 백업한 적이 없어요':d===0?'오늘 백업했어요':`마지막 백업은 ${d}일 전이에요${d>=7?'. 새로 백업해 두는 게 좋아요':''}`;el.style.color=(!VT.info()||d<0||d>=7)?'var(--sun)':'var(--muted)'}
   const bkFlex=(el,on)=>{el.hidden=!on;el.style.display=on?'flex':'none'};
   let bkMode='new',bkFile=null,bkOpen=null; // bkOpen:{f,data,cur,plan}
   const bkMsg=(t,bad)=>{const m=$('#bk_msg');m.textContent=t||'';m.style.color=bad?'var(--sun)':'var(--muted)'};
   function bkForm(mode){bkMode=mode;$('#bk_setup').hidden=!mode;$('#bk_main').hidden=!!mode;$('#bk_oldWrap').hidden=mode!=='change';for(const i of ['bk_p1','bk_p2','bk_hint','bk_old'])$('#'+i).value='';$('#bk_set').textContent=mode==='change'?'바꾸기':'정하기'}
-  function bkDraw(){const c=VT.info(),d=bkDays();$('#bk_last').textContent=c?(d<0?'아직 백업한 적이 없어요':`마지막 백업: ${fmtLogin(c.lastBackup)}`):''}
-  $('#btnBackup').addEventListener('click',()=>{bkFile=null;bkOpen=null;$('#bk_file').value='';$('#bk_plan').innerHTML='';$('#bk_fhint').textContent='';bkFlex($('#bk_fopen'),false);bkFlex($('#bk_out'),false);bkMsg('');bkForm(VT.info()?'':'new');bkDraw();$('#bkSheet').hidden=false});
+  function bkDraw(){const c=VT.info(),d=bkDays();$('#bk_last').textContent=c?(d<0?'아직 백업한 적이 없어요':`마지막 백업: ${fmtLogin(c.backupOk)}`):''}
+  $('#btnBackup').addEventListener('click',()=>{bkFile=null;bkOpen=null;$('#bk_file').value='';$('#bk_plan').innerHTML='';$('#bk_fhint').textContent='';bkFlex($('#bk_fopen'),false);bkFlex($('#bk_out'),false);$('#bk_chk').hidden=!bkWait();bkMsg('');bkForm(VT.info()?'':'new');bkDraw();if(bkInApp())bkMsg(BK_INAPP,true);$('#bkSheet').hidden=false});
   $('#bk_close').addEventListener('click',()=>{$('#bkSheet').hidden=true;bkOpen=null;bkFile=null;$('#bk_plan').innerHTML=''});
   $('#bk_chg').addEventListener('click',()=>{bkMsg('');bkForm('change')});
   $('#bk_lost').addEventListener('click',()=>{const b=$('#bk_lost');if(b.dataset.on!=='1'){b.dataset.on='1';b.textContent='새로 정하기';bkMsg('새로 정하면 예전 백업 파일은 예전 암호로만 열려요. 보관된 회원 비밀번호는 회원이 다시 로그인할 때 저절로 채워져요. 계속하려면 한 번 더 눌러 주세요.',true);return}b.dataset.on='';b.textContent='관리 암호를 잊었어요';bkMsg('');bkForm('new')});
@@ -1868,15 +1871,32 @@ import {createVault,PASS_MIN} from './vault.js?v=3.0.0';
     b.disabled=false;bkForm('');bkDraw();render()});
   // 만들기 → 저장/보내기(파일을 다 만든 뒤 다시 눌러야 폰에서 저장·공유 창이 막히지 않음)
   const BKN={meta:'크루 정보·사진',media:'주제곡',hikes:'일정',members:'크루원',mtx:'산 메모',rooms:'채팅방',msgs:'채팅',comments:'댓글',photos:'산행 사진',dms:'1:1 대화',logs:'활동 로그',tracks:'GPS 기록',pins:'비밀번호',seal:'파일 잠그기'};
-  $('#bk_make').addEventListener('click',async()=>{const b=$('#bk_make');b.disabled=true;bkFlex($('#bk_out'),false);
+  // 저장: 저장 창(결과를 바로 확인할 수 있음) → 공유 창 → 내려받기. 뒤의 둘은 저장됐는지 앱이 알 수 없어, 저장한 파일을 다시 골라 확인해야만 백업한 것으로 적는다
+  const bkCanShare=f=>{try{return !!(navigator.canShare&&navigator.canShare({files:[f||new File(['x'],'a.txt',{type:'text/plain'})]}))}catch(e){return false}};
+  // 카카오톡 같은 앱 안 브라우저(웹뷰)는 blob 내려받기가 안 된다
+  const bkInApp=()=>/KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|Line\/|; wv\)/i.test(navigator.userAgent)&&!window.showSaveFilePicker&&!bkCanShare();
+  const BK_INAPP='지금 화면에서는 파일을 저장할 수 없어요. 오른쪽 위 메뉴(⋮)에서 "다른 브라우저로 열기"를 누르거나, 크롬·사파리에서 앱을 열어 주세요.';
+  const bkSha=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const BKW='hmc_bkwait_'+CID;const bkWait=()=>{try{return JSON.parse(localStorage.getItem(BKW)||'null')}catch(e){return null}}; // 확인을 기다리는 백업 {at,sha}
+  const bkAsk=t=>{try{localStorage.setItem(BKW,JSON.stringify({at:bkFile.at,sha:bkFile.sha}))}catch(e){}$('#bk_chk').hidden=false;bkMsg(t||'아직 끝나지 않았어요. 저장한 파일을 확인해 주세요.')};
+  $('#bk_make').addEventListener('click',async()=>{if(bkInApp())return bkMsg(BK_INAPP,true);const b=$('#bk_make');b.disabled=true;bkFlex($('#bk_out'),false);$('#bk_chk').hidden=true;
     try{const f=await VT.makeBackup(k=>bkMsg(`${BKN[k]||k} 모으는 중…`));const d=new Date(),p2=n=>String(n).padStart(2,'0');const name=`${crewShort().replace(/[\\/:*?"<>|\s]/g,'')||'크루'}-백업-${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}.txt`;
-      bkFile={at:f.at,file:new File([JSON.stringify(f)],name,{type:'text/plain'})};const c=f.counts;
-      bkMsg(`다 만들었어요. 크루원 ${c.members}명, 일정 ${c.hikes}개, 채팅 ${c.msgs}개 (${(bkFile.file.size/1048576).toFixed(1)}MB). 아래에서 저장해야 끝나요.`);bkFlex($('#bk_out'),true);
-      $('#bk_share').hidden=!(navigator.canShare&&navigator.canShare({files:[bkFile.file]}))}
+      bkFile={at:f.at,file:new File([JSON.stringify(f)],name,{type:'text/plain'})};bkFile.sha=await bkSha(bkFile.file);const c=f.counts;
+      bkMsg(`다 만들었어요. 크루원 ${c.members}명, 일정 ${c.hikes}개, 채팅 ${c.msgs}개 (${(bkFile.file.size/1048576).toFixed(1)}MB). 저장까지 해야 끝나요.`);bkFlex($('#bk_out'),true);
+      const pk=!!window.showSaveFilePicker,sh=bkCanShare(bkFile.file);$('#bk_save').hidden=!pk;$('#bk_share').hidden=!sh;const first=(id,on)=>{const c=$(id).classList;c.toggle('primary',on);c.toggle('ghost',!on);c.toggle('fg',!on)};first('#bk_share',!pk);first('#bk_dl',!pk&&!sh)}
     catch(e){bkMsg('백업을 만들지 못했어요: '+authMsg(e),true)}finally{b.disabled=false}});
-  async function bkDone(){try{await VT.markBackup(bkFile.at)}catch(e){}logAct('자료 백업');bkMsg('백업했어요.');bkDraw();render()}
-  $('#bk_save').addEventListener('click',()=>{if(!bkFile)return;const u=URL.createObjectURL(bkFile.file);const a=document.createElement('a');a.href=u;a.download=bkFile.file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);bkDone()});
-  $('#bk_share').addEventListener('click',async()=>{if(!bkFile)return;try{await navigator.share({files:[bkFile.file]});bkDone()}catch(e){if(e&&e.name!=='AbortError')bkMsg('보내지 못했어요. "이 기기에 저장"을 눌러 주세요',true)}});
+  async function bkDone(at){try{localStorage.removeItem(BKW)}catch(e){}$('#bk_chk').hidden=true;bkFlex($('#bk_out'),false);
+    try{await VT.markBackup(at)}catch(e){bkMsg('파일은 잘 저장됐는데 백업 날짜를 적지 못했어요: '+authMsg(e),true);return}logAct('자료 백업');bkMsg('백업이 끝났어요. 저장된 파일까지 확인했어요.');bkDraw();render()}
+  $('#bk_save').addEventListener('click',async()=>{if(!bkFile)return;const f=bkFile,b=$('#bk_save');b.disabled=true;
+    try{const h=await window.showSaveFilePicker({suggestedName:f.file.name});bkMsg('저장하는 중이에요…');const w=await h.createWritable();await w.write(f.file);await w.close();
+      let same=false;try{same=await bkSha(await h.getFile())===f.sha}catch(e){bkAsk();return}
+      if(same)await bkDone(f.at);else bkMsg('파일이 끝까지 저장되지 않았어요. 다시 저장하거나 다른 방법을 눌러 주세요.',true)}
+    catch(e){if(e&&e.name==='AbortError')bkMsg('저장을 취소했어요. 아직 백업되지 않았어요.');else bkMsg('저장하지 못했어요. 다른 방법을 눌러 주세요.',true)}finally{b.disabled=false}});
+  $('#bk_share').addEventListener('click',async()=>{if(!bkFile)return;try{await navigator.share({files:[bkFile.file]});bkAsk()}catch(e){if(e&&e.name==='AbortError')bkMsg('저장을 취소했어요. 아직 백업되지 않았어요.');else bkMsg('보내지 못했어요. 다른 방법을 눌러 주세요.',true)}});
+  $('#bk_dl').addEventListener('click',()=>{if(!bkFile)return;const u=URL.createObjectURL(bkFile.file);const a=document.createElement('a');a.href=u;a.download=bkFile.file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),600000);bkAsk('내려받기를 시작했어요. 다 받은 뒤 파일을 확인해 주세요.')});
+  $('#bk_chkgo').addEventListener('click',()=>{$('#bk_chkfile').value='';$('#bk_chkfile').click()});
+  $('#bk_chkfile').addEventListener('change',async e=>{const f=e.target.files[0],w=bkWait()||bkFile;if(!f||!w)return;bkMsg('파일을 확인하는 중이에요…');
+    try{if(await bkSha(f)===w.sha)await bkDone(w.at);else bkMsg('방금 만든 백업 파일이 아니거나 끝까지 저장되지 않았어요. 다른 파일을 고르거나 다시 저장해 주세요.',true)}catch(x){bkMsg('파일을 읽지 못했어요. 파일이 이 기기에 있는지 확인해 주세요.',true)}});
   // 되살리기: 파일 열기 → 견주기 → 고르기 → 쓰기
   $('#bk_file').addEventListener('change',async e=>{const f=e.target.files[0];bkOpen=null;$('#bk_plan').innerHTML='';bkFlex($('#bk_fopen'),false);$('#bk_fhint').textContent='';if(!f)return;
     try{const o=VT.parse(await f.text());bkOpen={f:o};bkFlex($('#bk_fopen'),true);$('#bk_fpass').value='';$('#bk_fhint').textContent=`${fmtLogin(o.at)} 백업${o.key.hint?' · 힌트: '+o.key.hint:''}`;bkMsg('')}catch(x){bkMsg(x.message,true)}});

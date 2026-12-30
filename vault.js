@@ -39,7 +39,7 @@ export function createVault(FB){
     async setup(pass,hint){if(String(pass||'').length<PASS_MIN)throw new Error(`관리 암호는 ${PASS_MIN}글자 이상으로 정해 주세요`);
       const kp=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']);
       const spki=b64(await crypto.subtle.exportKey('spki',kp.publicKey));const raw=await crypto.subtle.exportKey('pkcs8',kp.privateKey);
-      const kv='k'+Date.now().toString(36);const w=await wrapPriv(raw,pass);const doc={kv,spki,...w,hint:String(hint||'').slice(0,60),at:new Date().toISOString(),lastBackup:(info&&info.lastBackup)||''};
+      const kv='k'+Date.now().toString(36);const w=await wrapPriv(raw,pass);const doc={kv,spki,...w,hint:String(hint||'').slice(0,60),at:new Date().toISOString(),backupOk:(info&&info.backupOk)||''};
       await unwrapPriv(doc,pass); // 저장 전에 실제로 열리는지 확인
       await FB.set('pins/_key',doc);await FB.set('meta/pinkey',{kv,spki});
       info=doc;pub={kv,spki,key:await importPub(spki)};privRaw=raw;priv=await crypto.subtle.importKey('pkcs8',raw,RSA,false,['decrypt'])},
@@ -74,7 +74,8 @@ export function createVault(FB){
       try{const raw=await crypto.subtle.decrypt({name:'RSA-OAEP'},r.key,unb64(f.ek));const ak=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
         let bytes=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(f.iv)},ak,unb64(f.data)));if(f.z==='gzip')bytes=await pipe(bytes,new DecompressionStream('gzip'));return JSON.parse(td.decode(bytes))}
       catch(e){throw new Error('파일이 손상돼 열 수 없어요')}},
-    async markBackup(at){if(!info)return;info={...info,lastBackup:at};await FB.update('pins/_key',{lastBackup:at})},
+    // 저장된 파일을 확인한 뒤에만 부른다(2.8.0 의 lastBackup 은 저장 여부와 상관없이 적혀서 쓰지 않음)
+    async markBackup(at){if(!info)return;await FB.update('pins/_key',{backupOk:at});info={...info,backupOk:at}},
 
     // ---------- 되살리기 ----------
     // 지금 자료와 견줘 '없어진 것'과 '달라진 것'을 찾는다. 아무것도 쓰지 않는다
