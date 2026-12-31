@@ -3,8 +3,8 @@
 <meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="하마크루">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <style>:root{color-scheme:only light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<script src="firebase-config.js?v=3.9.0" defer></script>
-<link rel="modulepreload" href="fb.js?v=3.9.0"><link rel="modulepreload" href="vault.js?v=3.9.0">
+<script src="firebase-config.js?v=3.9.1" defer></script>
+<link rel="modulepreload" href="fb.js?v=3.9.1"><link rel="modulepreload" href="vault.js?v=3.9.1">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="hmc-sans-1.woff2?v=1" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
@@ -1197,8 +1197,8 @@ body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:ca
 </div></div>
 
 <script type="module">
-import {create as fbCreate} from './fb.js?v=3.9.0';
-import {createVault,PASS_MIN} from './vault.js?v=3.9.0';
+import {create as fbCreate} from './fb.js?v=3.9.1';
+import {createVault,PASS_MIN} from './vault.js?v=3.9.1';
 (function(){
   const $=s=>document.querySelector(s);
   const S={crew:{},hikes:[],mountains:[],members:[]};
@@ -1990,7 +1990,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.9.0';
   function fmtDist(d){return d>=1000?(d/1000).toFixed(2)+'km':Math.round(d)+'m'}
   function fmtDur(ms){const s=Math.floor(ms/1000);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}시간 ${m}분`:`${m}분`}
   // 등산로 자료: 담아 둔 산은 앱 파일(trail/산.json)에서, 나머지는 자료 서버에 한 번만 묻고 휴대폰에 두 달 담아 둔다
-  const TRSET=new Set('m001 m002 m003 m004 m005 m006 m007 m008 m009 m010 m011 m012 m013 m014 m015 m016 m017 m018 m019 m020 m021 m022 m023 m024 m025 m026 m027 m028 m029 m030'.split(' ')),trMem={},trKey=id=>location.origin+'/trail-live/'+id;let cmSeq=0;
+  const TRSET=new Set('m001 m002 m003 m004 m005 m006 m007 m008 m009 m010 m011 m012 m013 m014 m015 m016 m017 m018 m019 m020 m021 m022 m023 m024 m025 m026 m027 m028 m029 m030 m041 m066'.split(' ')),trMem={},trKey=id=>location.origin+'/trail-live/'+id;let cmSeq=0;
   const dePoly=t=>{const o=[];let i=0,a=0,b=0;const g=()=>{let r=0,h=0,c;do{c=t.charCodeAt(i++)-63;r|=(c&31)<<h;h+=5}while(c>=32);return r&1?~(r>>1):r>>1};while(i<t.length){a+=g();b+=g();o.push([a/1e5,b/1e5])}return o};
   const trOpen=async id=>{try{const r=await (await caches.open('hmc-v2')).match(trKey(id));const j=r&&await r.json();return j&&Date.now()-j.at<6048e5*9?j:null}catch(e){return null}};
   async function loadTrail(m,box){if(trMem[m.id])return trMem[m.id];
@@ -2004,7 +2004,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.9.0';
   // 코스의 지점을 가는 순서대로. 위치를 확인한 것만 좌표(ll)를 갖는다
   const ckSec=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h.toString(16)};
   const nmKey=t=>String(t||'').replace(/\(.*?\)/g,'').replace(/[\s\d.,m·'"]/g,'');
-  function ptsOf(m,k,tr){const nm=String(k.sec||'').split(/→|~|➝|⇒|▶|\s*[-–]\s*(?=[가-힣(*])/).map(x=>x.trim()).filter(Boolean),peak=m.lat&&m.lng?[+m.lat,+m.lng]:null,mk=nmKey(m.name),pn=String(m.peak||'').split(/[·,\/(){}]/).map(nmKey).filter(x=>x.length>1);const tc=tr&&tr.c[k.no],tp=tc&&tc.s===ckSec(k.sec||'')&&tc.p.length===nm.length?tc:null;
+  function ptsOf(m,k,tr){let nm=String(k.sec||'').split(/→|~|➝|⇒|▶|\s*[-–]\s*(?=[가-힣(*])/).map(x=>x.trim()).filter(Boolean),peak=m.lat&&m.lng?[+m.lat,+m.lng]:null,mk=nmKey(m.name),pn=String(m.peak||'').split(/[·,\/(){}]/).map(nmKey).filter(x=>x.length>1);const tc=tr&&tr.c[k.no];if(tc&&tc.n&&tc.s===ckSec(k.sec||''))nm=tc.n;const tp=tc&&tc.s===ckSec(k.sec||'')&&tc.p.length===nm.length?tc:null;
     const st=k.startLat&&k.startLng?[+k.startLat,+k.startLng]:null,pk=k.parkLat&&k.parkLng?[+k.parkLat,+k.parkLng]:null;const P=nm.map((n,i)=>{const p={n,i,ll:null};
       if(tp&&tp.p[i]){const q=tp.p[i];p.ll=[q[0],q[1]];if(q[2]==='^')p.top=1;else if(q[2]){p.at=q[2];p.nt='같은 곳인지 확인 전'}}
       else if(i===0&&(st||pk)){p.ll=st||pk;if(!st&&nmKey(k.park)!==nmKey(n)){p.at=k.park||'주차장'}}
@@ -3058,7 +3058,9 @@ ${isStaff()?`<button class="btn sm ghost fg" type="button" id="mtMemoBtn" style=
   let unsubMembers=null,unsubPins=null;
   let unsubHikes=null,unsubMtx=null,unsubDms=null,unsubRooms=null;
   // early: 이 기기에서 지난번에 크루원으로 확인된 계정이면 회원 확인과 동시에 일정을 부른다. 권한이 없으면 서버가 거절하고, 확인이 끝나기 전에는 화면에 그리지 않는다
-  function watchHikes(early){if(!unsubHikes)unsubHikes=FB.listenCol('hikes',arr=>{const first=!ready.hikes;remote.hikes=Object.fromEntries(arr.map(h=>[h.id,h]));S.hikes=arr.map(h=>({...h}));ready.hikes=true;S.lite=[];hikesErr=false;if(S.rooms&&S.rooms.length)syncHikeRooms();render();if(first)setTimeout(afterHome,canEdit?60:1200)},()=>{if(early&&!canEdit){unsubHikes=null;return}hikesErr=true;render();toast('일정을 불러오지 못했어요')})}
+  // 월출산·지리산은 공단 좌표가 도분초를 붙여 쓴 꼴로 들어가 있었다. 그 좌표로 이미 등록된 일정도 바른 자리로 보여 준다(저장된 자료는 건드리지 않음)
+  const BADLL={'34.46268574,126.4385187':['34.774127','126.719033'],'34.44496766,126.42302247':['34.747132','126.708396'],'34.45137176,126.3940224':['34.75381','126.661173'],'35.18247,127.44952':['35.304117','127.7492'],'35.21305968,127.40467428':['35.358499','127.679651'],'35.2130596,127.40467428':['35.358499','127.679651'],'35.1701365,127.43192575':['35.283713','127.722016'],'35.21482724,127.47485016':['35.363409','127.796806']},fixLL=h=>{const v=BADLL[h.destLat+','+h.destLng];return v?{...h,destLat:v[0],destLng:v[1]}:h};
+  function watchHikes(early){if(!unsubHikes)unsubHikes=FB.listenCol('hikes',arr=>{arr=arr.map(fixLL);const first=!ready.hikes;remote.hikes=Object.fromEntries(arr.map(h=>[h.id,h]));S.hikes=arr.map(h=>({...h}));ready.hikes=true;S.lite=[];hikesErr=false;if(S.rooms&&S.rooms.length)syncHikeRooms();render();if(first)setTimeout(afterHome,canEdit?60:1200)},()=>{if(early&&!canEdit){unsubHikes=null;return}hikesErr=true;render();toast('일정을 불러오지 못했어요')})}
   const afterHome=()=>{Promise.resolve(loadMts()).then(()=>setTimeout(loadL,1500))};
   function watchData(){watchHikes();
     if(!unsubMtx)unsubMtx=FB.listenCol('mtx',arr=>{remote.mtx=Object.fromEntries(arr.map(x=>[x.id,x]));applyMtx();render()},()=>{});
