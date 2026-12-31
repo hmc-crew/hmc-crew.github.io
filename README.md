@@ -13,7 +13,7 @@
 - `trail/산ID.json` — 코스 지도용 등산로와 확인된 지점(지금 30곳). © OpenStreetMap contributors(ODbL). 없는 산은 볼 때 자료 서버에 한 번 묻고 휴대폰에 두 달 담아 둔다
 - `manifest.webmanifest`, `icon-*.png` — 홈 화면 추가(PWA)
 - `hmc-sans.woff2`, `hmc-sans-LICENSE.txt` — 화면 글꼴(Pretendard에서 자주 쓰는 한글 2,351자만 추린 것, SIL OFL 1.1)과 라이선스. 없는 글자는 Noto Sans KR로 보임
-- `mascot.jpg`, `bgm.mp3`, `mv.mp4`, `poster.jpg` — 홈 화면 미디어
+- `mascot.jpg`(화면에는 같은 그림을 가볍게 담은 `mascot.webp`를 먼저 씀), `bgm.mp3`, `mv.mp4`, `poster.jpg` — 홈 화면 미디어
 
 ## 여러 산악회(크루) 운영 — v2.0
 - 주소에 `?c=` 가 없으면 루트 크루(하이마운틴크루, `firebase-config.js` 의 `HMC_ROOT_CREW`)가 열리고, 최상위 컬렉션을 그대로 씁니다.
