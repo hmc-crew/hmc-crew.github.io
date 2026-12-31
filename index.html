@@ -3,8 +3,8 @@
 <meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="하마크루">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <style>:root{color-scheme:only light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<script src="firebase-config.js?v=3.9.2" defer></script>
-<link rel="modulepreload" href="fb.js?v=3.9.2"><link rel="modulepreload" href="vault.js?v=3.9.2">
+<script src="firebase-config.js?v=3.9.3" defer></script>
+<link rel="modulepreload" href="fb.js?v=3.9.3"><link rel="modulepreload" href="vault.js?v=3.9.3">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="hmc-sans-1.woff2?v=1" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
@@ -1198,8 +1198,8 @@ body:has(#cmapSheet:not([hidden])) .toast:not(.big){bottom:auto!important;top:ca
 </div></div>
 
 <script type="module">
-import {create as fbCreate} from './fb.js?v=3.9.2';
-import {createVault,PASS_MIN} from './vault.js?v=3.9.2';
+import {create as fbCreate} from './fb.js?v=3.9.3';
+import {createVault,PASS_MIN} from './vault.js?v=3.9.3';
 (function(){
   const $=s=>document.querySelector(s);
   const S={crew:{},hikes:[],mountains:[],members:[]};
@@ -1537,7 +1537,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.9.2';
     if(sec)out+='</details>';const el=$('#rulesFull');if(el.__h!==out){el.__h=out;el.innerHTML=out}} // 내용이 같으면 펼쳐 둔 묶음을 그대로 둔다
   const TIER={1:'공식 확인',2:'교차확인',3:'확인 부족'};const tierLabel=k=>/산림청 100대 명산 책자/.test(k.src||'')?'산림청 책자(문자 인식)':TIER[tierOf(k)];
   const mtTier=m=>{const cs=m.courses||[];if(!cs.length)return 4;return Math.min(...cs.map(tierOf))};
-  const tierOf=k=>k.tier||(k.src==='국립공원공단'?1:/산림청/.test(k.src||'')?2:/크루/.test(k.src||'')?2:3);
+  const tierOf=k=>k.tier||(/^국립공원공단( ·|$)/.test(k.src||'')?1:/산림청/.test(k.src||'')?2:/크루/.test(k.src||'')?2:3);
 
   // ---------- 렌더 ----------
   function renderWho(){const el=$('#whoChip');const m=me();
@@ -2007,12 +2007,15 @@ import {createVault,PASS_MIN} from './vault.js?v=3.9.2';
   // 코스의 지점을 가는 순서대로. 위치를 확인한 것만 좌표(ll)를 갖는다
   const ckSec=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h.toString(16)};
   const nmKey=t=>String(t||'').replace(/\(.*?\)/g,'').replace(/[\s\d.,m·'"]/g,'');
-  function ptsOf(m,k,tr){let nm=String(k.sec||'').split(/→|~|➝|⇒|▶|\s*[-–]\s*(?=[가-힣(*])/).map(x=>x.trim()).filter(Boolean),peak=m.lat&&m.lng?[+m.lat,+m.lng]:null,mk=nmKey(m.name),pn=String(m.peak||'').split(/[·,\/(){}]/).map(nmKey).filter(x=>x.length>1);const tc=tr&&tr.c[k.no];if(tc&&tc.n&&tc.s===ckSec(k.sec||''))nm=tc.n;const tp=tc&&tc.s===ckSec(k.sec||'')&&tc.p.length===nm.length?tc:null;
-    const st=k.startLat&&k.startLng?[+k.startLat,+k.startLng]:null,pk=k.parkLat&&k.parkLng?[+k.parkLat,+k.parkLng]:null;const P=nm.map((n,i)=>{const p={n,i,ll:null};
+  function ptsOf(m,k,tr){let nm=String(k.sec||'').split(/→|~|∼|➝|⇒|▶|\s*[-–]\s*(?=[가-힣(*])/).map(x=>x.trim()).filter(Boolean),peak=m.lat&&m.lng?[+m.lat,+m.lng]:null,mk=nmKey(m.name),pn=String(m.peak||'').split(/[·,\/(){}]/).map(nmKey).filter(x=>x.length>1);const tc=tr&&tr.c[k.no];if(tc&&tc.n&&tc.s===ckSec(k.sec||''))nm=tc.n;const tp=tc&&tc.s===ckSec(k.sec||'')&&tc.p.length===nm.length?tc:null;
+    const st=k.startLat&&k.startLng?[+k.startLat,+k.startLng]:null,pk=k.parkLat&&k.parkLng?[+k.parkLat,+k.parkLng]:null;
+    // 들머리 위치가 코스 글의 첫 지점이 아니라 뒤 지점(대전사, 신륵사, 보덕암)의 위치인 코스는 그 지점에 찍는다
+    const sn=nmKey(k.start),si=st&&nm.length&&nmKey(nm[0])!==sn?Math.max(0,nm.slice(0,-1).findIndex(n=>nmKey(n)===sn)):0;const P=nm.map((n,i)=>{const p={n,i,ll:null};
       if(tp&&tp.p[i]){const q=tp.p[i];p.ll=[q[0],q[1]];if(q[2]==='^')p.top=1;else if(q[2]){p.at=q[2];p.nt='같은 곳인지 확인 전'}}
-      else if(i===0&&(st||pk)){p.ll=st||pk;if(!st&&nmKey(k.park)!==nmKey(n)){p.at=k.park||'주차장'}}
+      else if(si&&i===si)p.ll=st;
+      else if(i===0&&(si?pk&&/주차장/.test(n):st||pk)){p.ll=si?pk:st||pk;if((si||!st)&&nmKey(k.park)!==nmKey(n)){p.at=k.park||'주차장'}}
       else if(peak&&(/정상/.test(n)||nmKey(n)===mk||pn.includes(nmKey(n)))){p.ll=peak}
-      if(peak&&p.ll&&!p.top&&p.ll[0]===peak[0]&&p.ll[1]===peak[1])p.top=1;return p});
+      if(peak&&p.ll&&!p.top&&nearM(p.ll,peak)<40)p.top=1;return p});
     const z=P.length-1,a=P[0],b=P[z];if(z>0&&(nmKey(a.n)===nmKey(b.n)||/역순|같은 길|원점/.test(b.n))){if(a.ll&&!b.ll){b.ll=a.ll;b.at=a.at;b.nt=a.nt}b.back=1}
     if(a){a.st=1;if(z>0&&!b.top&&!/정상/.test(b.n))b.en=1}
     let no=0;P.forEach(p=>{if(!p.ll)return;const q=P.find(x=>x.i<p.i&&x.no&&nearM(x.ll,p.ll)<40);p.no=q?q.no:++no;if(q)p.dup=q});
@@ -2071,7 +2074,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.9.2';
       const z=document.createElement('div');z.className='kz';z.innerHTML='<button type="button" aria-label="크게">+</button><button type="button" aria-label="작게">−</button>';[...z.children].forEach((b,i)=>b.addEventListener('click',()=>k.setLevel(Math.min(14,Math.max(1,k.getLevel()+(i?1:-1))),{animate:true})));el.append(z);
       const m={k,on(t,f){if(t==='dragstart')on(t,f);else{on('zoom_changed',f);on('idle',f)}return m},getSize:()=>({x:el.clientWidth,y:el.clientHeight}),latLngToContainerPoint:q=>k.getProjection().containerPointFromCoords(LL(q)),getZoom:()=>20-k.getLevel(),
         setView(q,v){const l=Math.min(14,Math.max(1,Math.round(20-v)));if(l!==k.getLevel())k.setLevel(l);k.setCenter(LL(q));return m},panTo(q){k.panTo(LL(q))},
-        fitBounds(b,o){const B=new kakao.maps.LatLngBounds();(b.a||b).forEach(q=>B.extend(LL(q)));const p=o.padding||[0,0],t=o.paddingTopLeft||p,e=o.paddingBottomRight||p;k.setBounds(B,t[1],e[0],e[1],t[0]);const min=20-(o.maxZoom||17);if(k.getLevel()<min){const c=k.getCenter();k.setLevel(min);k.setCenter(c)}else if(o.snug&&k.getLevel()>min){const l=k.getLevel(),c=k.getCenter(),q=b.a||b,la=q.map(x=>x[0]),ln=q.map(x=>x[1]),S=m.getSize();k.setLevel(l-1);k.setCenter(LL([(Math.min(...la)+Math.max(...la))/2,(Math.min(...ln)+Math.max(...ln))/2]));if(!q.every(x=>{const p=m.latLngToContainerPoint(x);return p.x>=20&&p.x<=S.x-20&&p.y>=24&&p.y<=S.y-46&&!(p.x<88&&p.y<140)})){k.setLevel(l);k.setCenter(c)}}}, // 한 단계 더 크게 보여도 코스가 다 들어오면 크게
+        fitBounds(b,o){const B=new kakao.maps.LatLngBounds();(b.a||b).forEach(q=>B.extend(LL(q)));const p=o.padding||[0,0],t=o.paddingTopLeft||p,e=o.paddingBottomRight||p;k.setBounds(B,t[1],e[0],e[1],t[0]);const min=20-(o.maxZoom||17);if(k.getLevel()<min){const c=k.getCenter();k.setLevel(min);k.setCenter(c)}else if(o.snug&&k.getLevel()>min){const l=k.getLevel(),c=k.getCenter(),q=b.a||b,la=q.map(x=>x[0]),ln=q.map(x=>x[1]),S=m.getSize();k.setLevel(l-1);k.setCenter(LL([(Math.min(...la)+Math.max(...la))/2,(Math.min(...ln)+Math.max(...ln))/2]));const Z=q.map(x=>m.latLngToContainerPoint(x)),f=[[0,0],[0,20],[0,36],[14,20],[14,36],[0,-16]].find(([a,b])=>Z.every(p=>{const x=p.x+a,y=p.y+b;return x>=20&&x<=S.x-20&&y>=24&&y<=S.y-46&&!(x<88&&y<140)}));if(!f){k.setLevel(l);k.setCenter(c)}else if(f[0]||f[1])k.setCenter(k.getProjection().coordsFromContainerPoint(new kakao.maps.Point(S.x/2-f[0],S.y/2-f[1])))}}, // 한 단계 더 크게 보여도 코스가 다 들어오면 크게
         near(q){const p=m.latLngToContainerPoint(q),S=m.getSize();return p.x>S.x*.15&&p.x<S.x*.85&&p.y>S.y*.15&&p.y<S.y*.85},
         distance:(a,b)=>nearM(a,b),invalidateSize(){const c=k.getCenter();k.relayout();k.setCenter(c)},remove(){el.replaceChildren()}};return m};
     return {map,polyline,marker,divIcon:o=>o,layerGroup:grp,latLngBounds}})();
