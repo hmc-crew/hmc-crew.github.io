@@ -3,19 +3,20 @@
 <meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="하마크루">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <style>:root{color-scheme:only light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<script src="firebase-config.js?v=3.10.0" defer></script>
-<link rel="modulepreload" href="fb.js?v=3.10.0"><link rel="modulepreload" href="vault.js?v=3.10.0">
+<script src="firebase-config.js?v=3.11.0" defer></script>
+<link rel="modulepreload" href="fb.js?v=3.11.0"><link rel="modulepreload" href="vault.js?v=3.11.0">
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <script>
-/* 첫 화면 정하기: 하루 안에 로그인한 기기나 다른 화면 주소로 들어온 때는 소개 화면을 그리지 않고 불러오는 칸부터 보여 준다.
-   하루 안에 로그인한 기록이 없으면 확인할 것이 없으니 로그인 화면(또는 소개 화면)을 바로 보여 준다 */
+/* 첫 화면 정하기: 로그인해 둔 기기나 다른 화면 주소로 들어온 때는 소개 화면을 그리지 않고 불러오는 칸부터 보여 준다.
+   로그인해 둔 기록이 없으면 확인할 것이 없으니 로그인 화면(또는 소개 화면)을 바로 보여 준다.
+   로그인은 로그아웃을 누르기 전까지 이어진다. hmc_login_at: 시각=로그인해 둔 기기, '0'=로그인이 풀려 있던 기기(다시 확인되면 그대로 이어 감), 없음=로그아웃했거나 로그인한 적 없음 */
 (function(){var d=document.documentElement,h=location.hash,q=location.search,at=0,ff='',W=window;try{at=Number(localStorage.getItem('hmc_login_at')||0);ff=localStorage.getItem('hmc_ff')||''}catch(e){}W.hmcHad=!!ff;
 var add=function(o){var l=document.createElement('link');for(var k in o)l[k]=o[k];document.head.appendChild(l);return l},near=W.hmcNear=function(n){add({rel:'preconnect',href:'https://'+n+'.googleapis.com',crossOrigin:''})};
 /* 글꼴: 이 기기에 이미 있으면 바로 쓰고, 처음 여는 기기에서는 첫 화면이 나온 뒤에 받는다(169KB가 일정보다 먼저 자리를 차지하지 않게) */
 var fd=0;W.hmcFont=function(){if(fd)return;fd=1;var go=function(){var s=document.getElementById('ff');if(!s){setTimeout(go,30);return}s.media='all';add({rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap',media:'print',onload:function(){this.media='all'}});
 if(document.fonts&&document.fonts.load)document.fonts.load('16px "HMC Sans"','가').then(function(a){if(a.length)try{localStorage.setItem('hmc_ff','1')}catch(e){}}).catch(function(){})};go()};
 if(ff){add({rel:'preload',as:'font',type:'font/woff2',href:'hmc-sans-1.woff2?v=1',crossOrigin:''});W.hmcFont()}else setTimeout(W.hmcFont,4000);
-if(/[?&]new\b/.test(q))return;var mem=!!at&&Date.now()-at<=864e5;if(mem||(h&&h!=='#home'))d.classList.add('boot');
+if(/[?&]new\b/.test(q))return;var mem=at>0;if(mem||(h&&h!=='#home'))d.classList.add('boot');
 if(mem){['securetoken','identitytoolkit'].forEach(near);if(ff)['app','auth','firestore'].forEach(function(n){add({rel:'modulepreload',href:'https://www.gstatic.com/firebasejs/11.0.1/firebase-'+n+'.js',crossOrigin:''})})}
 else if(/^#(book|add|schedule|mt|hk|members|people|diary|about|rules|chat|room)/.test(h))d.classList.add('gate0');
 else if(!h||h==='#home'){if(!/[?&]c=/.test(q)){d.classList.add('land0');add({rel:'preload',as:'image',href:'mascot.webp'})}}
@@ -754,7 +755,7 @@ body:is([data-tab=members],[data-tab=hk],[data-tab=people],[data-tab=rules],[dat
 
   <div id="tab-members" class="view" hidden>
     <div class="tt"><h1 class="pt">크루</h1></div>
-    <div class="box" id="gate" hidden><div><b>크루원 로그인</b><br><span class="mu" style="color:var(--muted);font-size:13px">가입 때 정한 닉네임과 비밀번호 4자리를 넣어 주세요. 이 기기에서 하루 동안 유지됩니다.</span></div>
+    <div class="box" id="gate" hidden><div><b>크루원 로그인</b><br><span class="mu" style="color:var(--muted);font-size:13px">가입 때 정한 닉네임과 비밀번호 4자리를 넣어 주세요. 로그아웃을 누르기 전까지 이 기기에서 로그인이 유지돼요.</span></div>
       <div class="grid2" style="margin-top:10px"><input id="gateNick" placeholder="닉네임" autocomplete="username"><input id="gateCode" type="password" inputmode="numeric" maxlength="4" placeholder="비밀번호 4자리" autocomplete="current-password"></div>
       <button class="btn primary" type="button" id="gateBtn" style="width:100%;margin-top:8px">로그인</button><p class="note" id="gateMsg"></p>
       <div class="linkrow" style="margin-top:10px"><a class="lbtn" href="#apply">가입 신청</a></div></div>
@@ -832,7 +833,7 @@ body:is([data-tab=members],[data-tab=hk],[data-tab=people],[data-tab=rules],[dat
     <div id="gateBox"><h2 style="font-size:26px;line-height:1.35;margin:12px 0 20px">닉네임과 비밀번호를<br>넣어 주세요</h2>
       <div class="gform"><div class="f"><label for="gateNick2">닉네임</label><input id="gateNick2" placeholder="예: 하마대장" autocomplete="username"></div>
       <div class="f"><label for="gateCode2">비밀번호 4자리</label><input id="gateCode2" type="password" inputmode="numeric" maxlength="4" placeholder="숫자 4자리" autocomplete="current-password"></div>
-      <p class="note" style="margin:0">이 기기에서 하루 동안 로그인이 유지돼요.</p><p class="note" id="gateMsg2" role="alert" style="margin:0"></p>
+      <p class="note" style="margin:0">로그아웃을 누르기 전까지 이 기기에서 로그인이 유지돼요.</p><p class="note" id="gateMsg2" role="alert" style="margin:0"></p>
       <button class="btn primary" type="button" id="gateBtn2">로그인</button><a class="btn ghost" href="#apply">아직 회원이 아니에요</a></div>
       <p class="note" style="margin-top:16px">가입 승인된 <span id="gateCrewName">크루</span> 크루원만 일정, 도감, 채팅을 볼 수 있어요.</p></div>
     <div class="box" id="gatePending" hidden style="border-color:var(--sun)"><div style="font-size:15px;line-height:1.7"><b><span id="gpName"></span>님, 가입 승인 대기 중이에요</b><br>운영진이 승인하면 로그인 때 회칙 안내로 이어지고, 회칙 확인 후 일정·도감·크루원 메뉴가 열립니다.<br><span class="mu">승인 전에는 홈 화면만 볼 수 있어요. 승인 소식은 카톡방에서 알려 드릴게요.</span></div>
@@ -1245,8 +1246,8 @@ body:is([data-tab=members],[data-tab=hk],[data-tab=people],[data-tab=rules],[dat
 </div></div>
 
 <script type="module">
-import {create as fbCreate} from './fb.js?v=3.10.0';
-import {createVault,PASS_MIN} from './vault.js?v=3.10.0';
+import {create as fbCreate} from './fb.js?v=3.11.0';
+import {createVault,PASS_MIN} from './vault.js?v=3.11.0';
 (function(){
   const $=s=>document.querySelector(s);
   const S={crew:{},hikes:[],mountains:[],members:[]};
@@ -1278,7 +1279,6 @@ import {createVault,PASS_MIN} from './vault.js?v=3.10.0';
   const pwOf=(key,pin)=>'hmc-'+pin+'-'+loginOf(key).key;
   // 계정을 명단에서 지울 때: 별칭 제거 + 원래 키 세대 올리기(같은 닉네임으로 새로 가입해도 옛 계정과 겹치지 않게)
   const releaseKey=k=>{const cur=loginOf(k);const alias=Object.assign({},S.crew.alias||{});if(alias[k])delete alias[k];S.crew.alias=alias;const gen=Object.assign({},S.crew.gen||{});gen[cur.key]=(gen[cur.key]||0)+1;S.crew.gen=gen};
-  const DAY=24*3600*1000;
   // 접속 기록 저장 실패 상태(개설자 화면 표시용) — render()보다 먼저 선언
   let loginErr='',loginErrAt=0,loginErrShown='';
   const loginErrMsg=c=>/permission-denied/.test(c)?'권한 거부 — Firebase 콘솔의 Firestore 규칙이 저장소 firestore.rules와 다른지 확인':/resource-exhausted/.test(c)?'Firestore 무료 할당량 초과 — 콘솔 사용량 탭 확인(태평양시 자정 초기화)':/unauthenticated/.test(c)?'로그인 만료 — 다시 로그인':/unavailable|network|deadline/.test(c)?'네트워크 오류 — 연결 확인':c;
@@ -1486,8 +1486,8 @@ import {createVault,PASS_MIN} from './vault.js?v=3.10.0';
   const placeRow=h=>{const nm=h.meet||'';const has=h.meetLat&&h.meetLng;const links=[has?`<a href="https://map.kakao.com/link/to/${encodeURIComponent(nm)},${h.meetLat},${h.meetLng}" target="_blank" rel="noopener">카카오맵 길찾기</a>`:'',nm?`<a href="https://map.naver.com/p/search/${encodeURIComponent(nm+(h.meetAddr?' '+h.meetAddr.split(' ').slice(0,2).join(' '):''))}" target="_blank" rel="noopener">네이버지도</a>`:'',has?'':(nm?`<a href="https://map.kakao.com/link/search/${encodeURIComponent(nm)}" target="_blank" rel="noopener">카카오맵</a>`:''),linkBtn(h.link)].filter(Boolean).join('');
     return esc([nm,h.time].filter(Boolean).join(' · '))+(h.meetAddr?`<div class="mu" style="font-size:12.5px">${esc(h.meetAddr)}</div>`:'')+(links?`<div class="maps">${links}</div>`:'')};
   let canEdit=false, isOwner=false, meId='', authReady=false, authBusy=false, hikesErr=false;
-  // 로그인 확인이 끝나기 전, 하루 안에 로그인한 기기면 크루원 화면 순서로 먼저 그려 화면이 뒤바뀌는 것을 줄인다
-  const likelyMember=()=>{try{const at=Number(localStorage.getItem('hmc_login_at')||0);return !!at&&Date.now()-at<=DAY}catch(e){return false}};
+  // 로그인 확인이 끝나기 전, 로그인해 둔 기기면 크루원 화면 순서로 먼저 그려 화면이 뒤바뀌는 것을 줄인다
+  const loginMark=()=>{try{return localStorage.getItem('hmc_login_at')}catch(e){return null}},likelyMember=()=>Number(loginMark())>0;
   const me=()=>memById(meId);
   const isStaff=()=>canEdit&&(isOwner||(me()&&(me().role==='owner'||me().role==='staff')));
   const mayEdit=h=>canEdit&&(isStaff()||h.hostId===meId);
@@ -2249,7 +2249,8 @@ import {createVault,PASS_MIN} from './vault.js?v=3.10.0';
   $('#gateBtn2').addEventListener('click',()=>{$('#gateNick').value=$('#gateNick2').value;$('#gateCode').value=$('#gateCode2').value;$('#gateBtn').click()});
   $('#gateCode2').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#gateBtn2').click()}});
   new MutationObserver(()=>{$('#gateMsg2').textContent=$('#gateMsg').textContent;$('#gateMsg2').style.color='var(--sun)'}).observe($('#gateMsg'),{childList:true,characterData:true,subtree:true});
-  $('#logoutBtn').addEventListener('click',async()=>{try{await FB.signOut()}catch(e){}try{localStorage.removeItem('hmc_login_at')}catch(e){}});
+  // 로그아웃: 표시부터 지운다. 그사이 앱을 닫거나 인터넷이 끊겨도 다음에 열 때 남은 로그인이 내보내진다
+  $('#logoutBtn').addEventListener('click',async()=>{try{localStorage.removeItem('hmc_login_at')}catch(e){}try{await FB.signOut()}catch(e){onUser(null)}});
   const ROLE={owner:'개설자',staff:'운영진',member:'회원'},STAT={active:'활동',rest:'휴식',out:'탈퇴',pending:'가입 대기'};
   function fmtLogin(iso){const d=new Date(iso);if(isNaN(d))return '';return `${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
   const CROWN=c=>`<svg class="crown ${c}" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>`;
@@ -2383,7 +2384,7 @@ import {createVault,PASS_MIN} from './vault.js?v=3.10.0';
   $('#btnBackup').addEventListener('click',()=>{bkFile=null;bkOpen=null;$('#bk_file').value='';$('#bk_plan').innerHTML='';$('#bk_fhint').textContent='';bkFlex($('#bk_fopen'),false);bkFlex($('#bk_out'),false);$('#bk_chk').hidden=!bkWait();bkMsg('');bkForm(VT.info()?'':'new');bkDraw();if(bkInApp())bkMsg(BK_INAPP,true);$('#bkSheet').hidden=false});
   $('#bk_close').addEventListener('click',()=>{$('#bkSheet').hidden=true;bkOpen=null;bkFile=null;$('#bk_plan').innerHTML=''});
   $('#bk_chg').addEventListener('click',()=>{bkMsg('');bkForm('change')});
-  $('#bk_lost').addEventListener('click',()=>{const b=$('#bk_lost');if(b.dataset.on!=='1'){b.dataset.on='1';b.textContent='새로 정하기';bkMsg('새로 정하면 예전 백업 파일은 예전 암호로만 열려요. 보관된 회원 비밀번호는 회원이 다시 로그인할 때 저절로 채워져요. 계속하려면 한 번 더 눌러 주세요.',true);return}b.dataset.on='';b.textContent='관리 암호를 잊었어요';bkMsg('');bkForm('new')});
+  $('#bk_lost').addEventListener('click',()=>{const b=$('#bk_lost');if(b.dataset.on!=='1'){b.dataset.on='1';b.textContent='새로 정하기';bkMsg('새로 정하면 예전 백업 파일은 예전 암호로만 열려요. 보관된 회원 비밀번호는 회원이 로그아웃했다가 다시 로그인할 때 채워져요. 계속하려면 한 번 더 눌러 주세요.',true);return}b.dataset.on='';b.textContent='관리 암호를 잊었어요';bkMsg('');bkForm('new')});
   $('#bk_set').addEventListener('click',async()=>{const p=$('#bk_p1').value,q=$('#bk_p2').value,h=$('#bk_hint').value.trim(),b=$('#bk_set');
     if(p.length<PASS_MIN)return bkMsg(`관리 암호는 ${PASS_MIN}글자 이상으로 정해 주세요`,true);if(p!==q)return bkMsg('두 번 적은 암호가 서로 달라요',true);if(h&&h.includes(p))return bkMsg('힌트에 암호를 그대로 적지 마세요',true);
     b.disabled=true;bkMsg('잠그는 중이에요…');
@@ -3182,12 +3183,13 @@ ${isStaff()?`<button class="btn sm ghost fg" type="button" id="mtMemoBtn" style=
   async function beat(){if(!meId||document.visibilityState!=='visible'||!needSave())return;try{const now=new Date().toISOString();await saveLogin({lastLoginAt:now});const me0=S.members.find(x=>x.id===meId);if(me0)me0.lastLoginAt=now}catch(e){noteLoginErr(e)}}
   function startHeartbeat(){if(beatTimer)return;beatTimer=setInterval(beat,BEAT_MS);tickTimer=setInterval(()=>{if(lastTab==='people')render()},TICK_MS);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')beat()})}
   function stopHeartbeat(){if(beatTimer){clearInterval(beatTimer);beatTimer=null}if(tickTimer){clearInterval(tickTimer);tickTimer=null}}
-  let welcomeNick='';const DAYOUT='하루가 지나 로그아웃됐어요. 다시 로그인해 주세요';
+  let welcomeNick='';
   async function onUser(u){
     authReady=true;
-    if(!u){meId='';canEdit=false;isOwner=false;authBusy=false;try{localStorage.removeItem('hmc_member');localStorage.removeItem(NMK)}catch(e){}stopHeartbeat();stopMembers();stopData();S.members=[];render();showTab();return}
-    let at=0;try{at=Number(localStorage.getItem('hmc_login_at')||0)}catch(e){}
-    if(!at||Date.now()-at>DAY){try{await FB.signOut()}catch(e){}toast(DAYOUT);return}
+    if(!u){if(likelyMember())try{localStorage.setItem('hmc_login_at','0')}catch(e){}meId='';canEdit=false;isOwner=false;authBusy=false;try{localStorage.removeItem('hmc_member');localStorage.removeItem(NMK)}catch(e){}stopHeartbeat();stopMembers();stopData();S.members=[];render();showTab();return}
+    // 로그인은 로그아웃을 누르기 전까지 이어진다. 표시가 없으면 로그아웃한 기기이니 남은 로그인을 내보낸다
+    if(loginMark()===null){try{await FB.signOut()}catch(e){}return}
+    if(!likelyMember())try{localStorage.setItem('hmc_login_at',String(Date.now()))}catch(e){}
     meId=u.uid;
     let m=null,bad=null;authBusy=true;const was=(()=>{try{return localStorage.getItem('hmc_member')===meId}catch(e){return false}})();if(was){peekHikes(meId);watchHikes(true)}
     for(let i=0;i<3;i++){try{m=await FB.get('members/'+meId);bad=null;break}catch(e){bad=e;if(meId!==u.uid)return;await new Promise(ok=>setTimeout(ok,900*(i+1)))}}
@@ -3221,8 +3223,8 @@ ${isStaff()?`<button class="btn sm ghost fg" type="button" id="mtMemoBtn" style=
     render();document.documentElement.classList.remove('boot');
     FB.listenDoc('meta/peaks',d=>{peakIdx=(d&&d.v)||{};const hs=location.hash||'';if(hs.startsWith('#mt-')){const m=mtById(hs.slice(4));if(m)fillPeak(m)}if(typeof renderBook==='function'&&lastTab==='book')renderBook()},()=>{});
     FB.listenDoc('meta/crew',d=>{remote.crew=d;S.crew=d?{...d}:{};crewLoaded=true;crewUp();isOwner=!!(d&&d.ownerUid===meId);render()},()=>{});
-    // 하루 안에 로그인한 기록이 없으면 확인을 기다리지 않고 로그인 화면을 보여 준다(남아 있던 로그인은 앱 도구가 오는 대로 내보낸다)
-    FB.onAuth(onUser,{none:!likelyMember(),stale:()=>toast(DAYOUT),err:()=>{if(!authReady){hikesErr=true;render()}}});
+    // 로그인해 둔 기록이 없으면 확인을 기다리지 않고 로그인 화면을 보여 준다(로그아웃했는데 남아 있던 로그인은 앱 도구가 오는 대로 내보낸다)
+    FB.onAuth(onUser,{none:!likelyMember(),drop:loginMark()===null,err:()=>{if(!authReady){hikesErr=true;render()}}});
     if(window.hmcTap)setTimeout(()=>$('#gateBtn2').click(),0);$('#gateBtn2').onclick=null;
     if(!likelyMember())setTimeout(window.hmcFont,300);
     // 닉네임을 쓰기 시작하면 로그인에 쓸 서버와 미리 이어 둔다

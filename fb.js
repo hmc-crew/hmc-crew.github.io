@@ -41,13 +41,13 @@ export function create(cfg,cid,rootCid,hold){
   let settled=Promise.resolve();
   return {
     cid, isRoot,
-    // o.none: 하루 안에 로그인한 기록이 없음 → '로그인 안 함'으로 먼저 알리고, 남아 있던 로그인은 내보낸 뒤(o.stale) 새 로그인을 받는다
+    // o.none: 로그인해 둔 기록이 없음 → '로그인 안 함'으로 먼저 알린다. o.drop: 로그아웃한 기기 → 남아 있던 로그인은 내보낸 뒤 새 로그인을 받는다
     onAuth(cb,o={}){let real=false,off=false,un=null;const say=u=>{told=u?u.uid:null;cb(u)};
       if(o.none)Promise.resolve().then(()=>{if(!real&&!off&&told===undefined)say(null)});
       else early.then(e=>{if(e&&e.member&&!real&&!off&&told===undefined)say({uid:e.uid,email:null})});
       let done;settled=new Promise(ok=>{done=ok});
       sdk().then(s=>{if(off)return;un=s.onAuthStateChanged(auth,async u=>{const first=!real;real=true;
-        if(first&&o.none&&u){try{await s.signOut(auth)}catch(e){}if(o.stale)o.stale();done();return}
+        if(first&&o.drop&&u){try{await s.signOut(auth)}catch(e){}done();return}
         if(first)done();const id=u?u.uid:null;if(first&&told!==undefined&&told===id)return;if(!first&&o.none&&told===null&&!u)return;say(u?{uid:u.uid,email:u.email}:null)})}).catch(e=>{done();if(o.err)o.err(e)});
       return()=>{off=true;if(un)un()}},
     uid(){return auth&&auth.currentUser?auth.currentUser.uid:told||''},
